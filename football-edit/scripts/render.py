@@ -116,7 +116,7 @@ def zexpr(fx, d):
     z = ["1"]
     if "whip" in fx: z.append("0.13*pow(max(0,1-t/0.12),2)")
     if "whip_out" in fx: z.append(f"0.13*pow(clip((t-({d:.4f}-0.12))/0.12,0,1),2)")
-    if "drift" in fx: z.append(f"0.05*t/{d:.4f}")
+    if "drift" in fx: z.append(f"0.035*(3*pow(t/{d:.4f},2)-2*pow(t/{d:.4f},3))")   # eased (smoothstep) push-in
     if "punch" in fx: z.append("0.12*pow(max(0,1-t/0.14),3)")
     if "punch_big" in fx: z.append("0.25*pow(max(0,1-t/0.30),3)")
     if "invert" in fx: z.append("0.20*pow(max(0,1-t/0.20),3)")
@@ -125,8 +125,10 @@ def zexpr(fx, d):
 
 def post_chain(s, W, H, d, focus):
     fx = set(s["fx"])
+    K = 2   # supersample: scale/crop run on a 2x canvas so zoom steps are sub-pixel after the final downscale (no jitter)
+    W0, H0 = W, H; W, H = W * K, H * K
     ox = f"(iw-{W})*{focus}"; oy = f"(ih-{H})/2"
-    if "shake" in fx: ox += "+14*sin(t*95)*pow(max(0,1-t/0.45),2)"; oy += "+10*cos(t*83)*pow(max(0,1-t/0.45),2)"
+    if "shake" in fx: ox += f"+{14*K}*sin(t*95)*pow(max(0,1-t/0.45),2)"; oy += f"+{10*K}*cos(t*83)*pow(max(0,1-t/0.45),2)"
     wd = s.get("wd", 1)
     if "whip" in fx: ox += f"+{wd}*{0.14*W:.1f}*pow(max(0,1-t/0.12),2)"
     if "whip_out" in fx: ox += f"-{wd}*{0.14*W:.1f}*pow(clip((t-({d:.4f}-0.12))/0.12,0,1),2)"
@@ -140,7 +142,8 @@ def post_chain(s, W, H, d, focus):
     if s.get("crop_pre"): pre.append("crop={}:{}:{}:{}".format(*s["crop_pre"]))   # after delogo: its coordinates are in full-frame space
     if CFG.get("source_filter", {}).get(nm): pre.append(CFG["source_filter"][nm])
     f = pre + [f"scale=w='trunc(max({W}/iw,{H}/ih)*iw*({zexpr(fx, d)})/2)*2':h='trunc(max({W}/iw,{H}/ih)*ih*({zexpr(fx, d)})/2)*2':eval=frame:flags=lanczos",
-         f"crop={W}:{H}:x='{ox}':y='{oy}'"]
+         f"crop={W}:{H}:x='{ox}':y='{oy}'", f"scale={W0}:{H0}:flags=lanczos"]
+    W, H = W0, H0
     if nm and CFG.get("sharpen", 0): f.append(f"unsharp=5:5:{CFG['sharpen']}:5:5:0")
     if "whip" in fx:
         f += [f"avgblur=sizeX={int(W*0.060)}:sizeY=1:enable='lt(t,0.035)'", f"avgblur=sizeX={int(W*0.030)}:sizeY=1:enable='between(t,0.035,0.075)'",

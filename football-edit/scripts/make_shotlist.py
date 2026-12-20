@@ -283,7 +283,7 @@ def main():
             d_ = s_["frames"] / fps; f_ = cfg.get("ramp_to", 2.2); t1 = 0.42 * d_; x = (d_ - t1) * 2 / (f_ + 1); c_ = (f_ - 1) / (2 * x)
             s_["ramp"] = {"t1": round(t1, 4), "c": round(c_, 5)}; s_["speed"] = 1.0
     for s_ in shots:
-        if s_["kind"] == "video" and (s_["speed"] < 0.78 or s_.get("ramp")) and not s_.get("freeze"): s_["interp"] = "mci"   # tween only where time is stretched hard
+        if s_["kind"] == "video" and s_.get("ramp") and not s_.get("freeze"): s_["interp"] = "mci"   # tween only where time is stretched hard
     if shots and cfg.get("ending", "flash_cut") == "flash_cut": shots[-1]["fx"].append("end"); shots[-1]["ref"] = sorted(set(shots[-1]["ref"] + REF["end"]))
     # ---- text (only what the config contains) ------------------------------------------------------------------
     texts = []

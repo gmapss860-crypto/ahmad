@@ -183,9 +183,9 @@
   {
    "clip": "v1",
    "start": 28.4,
-   "end": 30.05,
-   "beats": 4,
-   "speed": 0.7,
+   "end": 30.12,
+   "beats": 3,
+   "speed": 0.95,
    "fx": [
     "fadein",
     "drift"
@@ -194,9 +194,9 @@
   {
    "clip": "v1",
    "start": 2.65,
-   "end": 3.37,
-   "beats": 2,
-   "speed": 0.6,
+   "end": 3.9,
+   "beats": 3,
+   "speed": 0.72,
    "fx": [
     "drift"
    ]
@@ -237,12 +237,12 @@
   {
    "type": "hook_stack",
    "at": 0.9,
-   "dur": 4.7
+   "dur": 2.1
   },
   {
    "type": "hook",
    "at": 1.3,
-   "dur": 4.2
+   "dur": 1.7
   },
   {
    "type": "leak",
@@ -300,6 +300,7 @@
    58
   ],
   "flash": [
+   3,
    24,
    40,
    56
