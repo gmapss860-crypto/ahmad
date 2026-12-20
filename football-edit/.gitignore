@@ -1,0 +1,8 @@
+input/music/*
+input/footage/*
+input/photos/*
+input/cutouts/*
+!input/*/.gitkeep
+work/
+output/
+__pycache__/

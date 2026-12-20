@@ -1,0 +1,46 @@
+{
+  "_readme": "Everything the pipeline is allowed to put on screen lives here. No text is ever invented: if 'texts' is empty there is no text.",
+  "start_bar": 0,
+  "bars": 16,
+  "height": 1920,
+  "fps": 60,
+  "seed": 7,
+  "intro_style": "photo",
+  "slowmo_low_energy": true,
+  "bw_pre_drop": true,
+  "fit": "cover",
+  "focus_x": 0.5,
+  "grade": {
+    "warm": 0.35,
+    "contrast": 1.07,
+    "saturation": 1.04,
+    "glow": 0.16,
+    "grain": 4,
+    "vignette": true
+  },
+  "ending": "flash_cut",
+  "font": "assets/fonts/display.ttf",
+  "texts": [],
+  "_texts_example": [
+    {
+      "words": [
+        "WORD ONE",
+        "WORD TWO"
+      ],
+      "at": "drop",
+      "style": "impact",
+      "every_beats": 1,
+      "red": [
+        "WORD TWO"
+      ]
+    },
+    {
+      "words": [
+        "YOU"
+      ],
+      "behind": true,
+      "_note": "text-behind-player: needs input/cutouts/<photo>.png"
+    }
+  ],
+  "_texts_styles": "impact | red | lyric | 3d ; at = bar:N | beat:N | drop"
+}
