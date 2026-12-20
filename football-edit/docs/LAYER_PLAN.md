@@ -1,34 +1,25 @@
-# Asset- & laagplan (v3) — 120 fps, 41 s, 68 beats @ 99.76 BPM (1 beat = 0.604 s)
+# Asset- & laagplan v4 — 41 s, 99.76 BPM (1 beat = 0.604 s), 120 fps
 
-**Bronnen (alleen jouw eigen media):** `v1`–`v4` (jouw 4 edits) en `song2.wav`. Er staan **geen losse foto's of cutouts** in `input/photos` / `input/cutouts`.
-Daarom komen alle "foto's" uit **stilstaande frames (stills) van jouw eigen clips**; cutouts kan ik alleen maken als je zelf foto's uploadt
-(achtergrond verwijderen zonder AI-model is niet netjes; ik maak geen AI-beelden). Geen verzonnen krantenartikel of statistieken: kaarten bevatten alleen wat zichtbaar is (naam, rugnummer 17, club op het shirt).
+Bronnen: alleen jouw eigen `v1`–`v4` en `song2.wav`. "Foto's" zijn stills uit jouw eigen clips. Geen AI-beeld, geen verzonnen feiten.
 
-| Laag | Wat | Referentie | Tracks |
-|---|---|---|---|
-| T1 | hoofdclip (dissolves rustig, harde beat-cuts + split-wipe/flash bij high) | alle | V1 |
-| T2 | foto-stapel: still + 2–3 schuine foto's met drop-shadow, lichte zoom | video_1 / video_10 | V2 |
-| T3 | editorial profielkaart met gele marker-highlight (alleen naam / #17 / Bayern) | video_8 | V3 |
-| T4 | sticker/icoon + ingekaderde still midden in tekstregel | video_5 | V4 |
-| T5 | contrast-clips: zwart-wit, invert-flits, kleur-dip | video_6 | V1 (tussen) |
-| T6 | tekst-accent: cursor `|`, 1 rood woord, poster-tekst | video_7 / video_10 | V5 |
-| T7 | grain, glow, lichtlek | alle | FX |
-
-## Per seconde (beat → tijd)
-| Tijd | Beat | Laag |
+## Wat er is weggehaald t.o.v. de vorige versie
+| Probleem in de vorige versie | Oorzaak | Nu |
 |---|---|---|
-| 0.0–1.2 | 0–2 | T1 intro-clip fade-in |
-| 1.2–3.0 | 2–5 | T2 foto-stapel: still 1 → +still 2 (schuin, rechts) → +still 3 (links), zoom; T6 "MICHAEL OLISE" lockup |
-| 3.0–5.4 | 5–9 | T1 dissolves, rustig |
-| 5.4–8.2 | 9–13.5 | T3 profielkaart (crème) + gele marker onder "nonchalant" |
-| 8.2–14.5 | 13.5–24 | T1 dissolves; T4 sticker bij 10.9 s + ingekaderde still bij 12.1 s |
-| 14.5–17.5 | 24–29 | lichtlek + T6 MICHAEL (wit) / OLISE (rood) |
-| 17.5–26.5 | 29–44 | T1 sneller; T5 zwart-wit shot 19.3 s + invert-flits 22.1 s |
-| 26.5–29.4 | 44–48.5 | T6 "17" met cirkel |
-| 29.4–38.0 | 48.5–63 | T1 harde cuts, split-wipes (wit) op 4 snares |
-| 38.0–41.0 | 63–68 | outro-lockup + fade |
+| Ghosting / dubbele belichting (≈0:04, 0:05, 0:21, 0:32) | cross-dissolves + berekende tussenbeelden | **geen dissolves**; harde beat-cuts, richtings-blur-whips, flash en één split-wipe |
+| Smeren/vervormen van achtergrond en shirts | 120 fps-tussenbeelden over élke clip | schone frames; tussenbeelden alleen bij sterk vertraagde shots (intro + speed-ramps) |
+| Witte/grijze verticale balken (0:22, 0:33, 0:37) | mijn witte wipe-panelen | vervangen door één echte `vertopen` split-wipe (harde rand, geen panelen) |
+| Lange stilstaande woordenboek-/polaroid-kaarten | 4,6 beats stilstaande kaarten | één kaart van ~1 s met typende cursor, boven de gedimde clip |
+| Hook-overlay keert terug aan het eind | tweede lockup | geen herhaling: einde = shirt-close-up (#17) + fade |
+| Dezelfde shots 2–3× | kleine bronpool met rewind | 27 verschillende bronshots, geen rewind; overzicht in `SHOTLIST.md` |
+| Groezelige groene waas | vlakke zwarten + glow | S-curve (diepere zwarten), groen iets terug, halation alleen op highlights |
 
-## Techniek 120 fps (gratis)
-- Alle cuts/effecten op 120-fps raster (frame = 1/120 s). Slow-mo & speed-ramps met `minterpolate` (optical flow, gratis ffmpeg). RIFE vraagt GPU + modeldownload: niet beschikbaar hier.
-- Bronnen zijn 30 fps: 120 fps maakt overgangen/tekst/zoom veel vloeiender, maar de beweging van de spelers zelf wordt "gesimuleerd".
-- 4K×120 fps = 2× zoveel frames: renderen duurt ~20–30 min en het bestand wordt groot (~1 GB). Eerst 1080p120-preview, daarna 4K.
+## Lagen
+| Laag | Wat | Referentie |
+|---|---|---|
+| V1 | hoofdclips, beat-cuts (low 2 beats, mid 1–2 beats, high 1 beat) | alle |
+| V2 | hook: 3 schuine stills met schaduw + `MICHAEL / OLISE` (beat 0.9–5.6) | video_6 / video_10 |
+| V3 | `nonchalant`-kaart ± 1 s met cursor, clip eronder gedimd (beat 19.7) | video_4 |
+| V4 | `17` + getekende cirkel op de drop (beat 40) | video_5 |
+| V5 | grid-zoom-out: freeze → 3×3 wand van echte momenten (beat 59.5) | video_4 |
+| FX | whips (9), witte flash (3), split-wipe (2), BW-shots (2), invert + stutter op de drop, 4 speed-ramps, lichtlekken | video_2/3/6/7 |
+| Grade | S-curve, warme highlights, amber halation, fijne grain | video_3 |

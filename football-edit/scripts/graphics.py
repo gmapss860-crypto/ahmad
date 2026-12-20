@@ -312,6 +312,88 @@ def faster(el, sp):
     el.draw = lambda t, c: d0(t * sp, c); el.key = lambda t: k0(t * sp); return el
 
 
+
+# ------------------------------------------------------------------------------------------ v2 hook / card / grid ---
+STILLS.update({"H1": ("v1", 10.4, (0.0, 0.04, 1.0, 0.76)), "H2": ("v1", 50.65, (0.0, 0.04, 1.0, 0.76)), "H3": ("v1", 20.9, (0.0, 0.04, 1.0, 0.76))})
+GRID = [("v1", 9.3), ("v1", 14.6), ("v1", 19.4), ("v1", 22.5), ("v1", 26.1), ("v1", 31.3), ("v1", 34.0), ("v1", 45.1), ("v1", 47.5)]
+
+
+def hook_title(F, dur, sub="MICHAEL", big="OLISE"):
+    """short poster lockup for the hook: tracked first name, red rule draws on, giant surname rises through blur"""
+    w, h = 1080, 460
+    def key(t): return ("a", int(t * 120)) if t < 1.4 else "hold"
+    def draw(t, c):
+        p1 = ease_out(t / 0.45); p2 = ease_out((t - 0.12) / 0.6)
+        L = text_layer(F, sub, "anton", 70, CREAM, track=30)
+        paste_c(c, L, 540, 70 + (1 - p1) * 30, alpha=p1, blur=(1 - p1) * 8)
+        d = ImageDraw.Draw(c); rw = int(240 * ease_out((t - 0.1) / 0.6)); d.rectangle((540 - rw // 2, 142, 540 + rw // 2, 147), fill=RED + (255,))
+        B = text_layer(F, big, "anton", 330, WHITE)
+        paste_c(c, B, 540, 300 + (1 - p2) * 70, alpha=p2, blur=(1 - p2) * 14)
+    return Element("hook", 0, 830, w, h, dur, draw, key, fade_out=0.2)
+
+
+def hook_stack(P, F, dur, beat):
+    """video_6 / video_10 pattern, kept low on the screen so the face stays free: slanted photos drop in on beats 1-2-3, soft shadow, slow zoom"""
+    items = [("H1", 280, 1390, 420, -6, 0.0), ("H2", 800, 1450, 400, 5, beat), ("H3", 520, 1570, 380, -2, 2 * beat)]
+    imgs = [with_shadow(framed(P, k, w), rot) for k, cx, cy, w, rot, ti in items]
+    last = max(i[5] for i in items) + 0.5
+    def key(t): return ("a", int(t * 120)) if t < last + 0.5 else "hold"
+    def draw(t, c):
+        for img, (k, cx, cy, w, rot, ti) in zip(imgs, items):
+            p = (t - ti) / 0.3
+            if p < 0: continue
+            e = ease_back(p, 1.6); z = 1 + 0.04 * clamp01((t - ti) / 1.6)
+            paste_c(c, img, cx, cy - (1 - ease_out(p)) * 170, alpha=clamp01(p * 2.5), scale=(1.12 - 0.12 * e) * z if p < 1 else z)
+    return Element("hook_stack", 0, 0, 1080, 1920, dur, draw, key, fade_out=0.18)
+
+
+def card_flash(F, dur, word="nonchalant", sub="adjective  ·  calm, unbothered"):
+    """video_4 pattern: a slightly tilted editorial card pops over the dimmed clip, the word types in with a cursor"""
+    w, h = 1080, 900
+    cw, ch = 880, 540
+    base = Image.new("RGBA", (cw, ch), CREAM + (255,)); bd = ImageDraw.Draw(base)
+    bd.rectangle((18, 18, cw - 18, ch - 18), outline=INK + (255,), width=3); bd.rectangle((30, 30, cw - 30, ch - 30), outline=INK + (110,), width=1)
+    sparkle(bd, cw / 2, 60, 18, RED)
+    full_w = F.get("playfair_i", 150).getlength(word)
+    def key(t): return ("a", int(t * 120)) if t < 0.75 else "hold"
+    def draw(t, c):
+        card = base.copy(); d = ImageDraw.Draw(card)
+        n = min(len(word), int(max(0.0, t - 0.08) * 55)); typing = n < len(word)
+        txt = word[:n] + ("|" if typing or int(t * 5) % 2 == 0 else "")
+        if txt:
+            T_ = text_layer(F, txt, "playfair_i", 150, INK, shadow=False)
+            card.alpha_composite(T_, (int(cw / 2 - full_w / 2 - 38), 150))
+        u = ease_out((t - 0.32) / 0.25)
+        if u > 0: d.rectangle((cw // 2 - 280, 345, cw // 2 - 280 + int(560 * u), 351), fill=RED + (255,))
+        sa = clamp01((t - 0.42) / 0.2)
+        if sa > 0: paste_c(card, text_layer(F, sub, "playfair", 38, (70, 62, 54), shadow=False), cw / 2, 420, alpha=sa)
+        pop = ease_back(t / 0.16, 1.7)
+        paste_c(c, with_shadow(card, -3.5, blur=22, off=16), w / 2, h / 2, alpha=clamp01(t / 0.06), scale=0.86 + 0.14 * pop if t < 0.16 else 1.0)
+    return Element("card", 0, 510, w, h, dur, draw, key, fade_out=0.1)
+
+
+def grid(P, F, dur, beat):
+    """video_4 pattern: freeze frame zooms out into a 3x3 wall of moments, then holds for a beat"""
+    import subprocess
+    cw, chh, gap = 352, 626, 12; K = 3
+    cells = []
+    for n, (clip, t) in enumerate(GRID):
+        out = P.work / "stills" / f"grid{n}.png"; out.parent.mkdir(exist_ok=True)
+        if not out.exists():
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", str(P.root / "input/footage" / f"{clip}.mp4"), "-frames:v", "1",
+                            "-vf", f"crop=iw*1.0:ih*0.80:0:ih*0.03,crop=ih*9/16*1.0:ih,scale={cw*K}:{chh*K}", str(out)], check=True)
+        cells.append(Image.open(out).convert("RGB"))
+    def key(t): return ("a", int(t * 120)) if t < 0.55 else "hold"
+    def draw(t, c):
+        z = 1 + 2.0 * (1 - ease_out(t / 0.5)); c.paste((12, 10, 9, 255), (0, 0, c.width, c.height))
+        for n, im in enumerate(cells):
+            r, q = divmod(n, 3); cx = 540 + (q - 1) * (cw + gap) * z; cy = 960 + (r - 1) * (chh + gap) * z
+            sw, sh = int(cw * z), int(chh * z)
+            if cx + sw / 2 < 0 or cx - sw / 2 > 1080 or cy + sh / 2 < 0 or cy - sh / 2 > 1920: continue
+            c.paste(im.resize((max(2, sw), max(2, sh)), Image.LANCZOS), (int(cx - sw / 2), int(cy - sh / 2)))
+    return Element("grid", 0, 0, 1080, 1920, dur, draw, key, fade_out=0.05)
+
+
 # ------------------------------------------------------------------------------------------ assets --------------
 def paper(W, H, S):
     """off-white paper with grain, thin inked frame"""
@@ -364,6 +446,12 @@ def build(P, cfg, sl, W, H, fps, beat):
                 chains.append(f"{last}[g{gi}{nm}]overlay=x='{base}+{sgn}*{W//2}*pow(clip((t-{a_:.4f})/{opn},0,1),2)':y=0:enable='between(t,{a_-pre:.4f},{a_+opn:.4f})':eof_action=pass[o{gi}{nm}]")
                 last = f"[o{gi}{nm}]"; n_in += 1
             continue
+        if typ == "dim":   # darken the clip under a card
+            inputs += ["-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r={fps}:d={dur+0.1}"]
+            al = g.get("args", {}).get("alpha", 0.5)
+            chains.append(f"[{n_in}:v]format=rgba,colorchannelmixer=aa={al},fade=t=in:st=0:d=0.06:alpha=1,fade=t=out:st={max(dur-0.08,0):.3f}:d=0.08:alpha=1,setpts=PTS-STARTPTS+{t0:.4f}/TB[g{gi}]")
+            chains.append(f"{last}[g{gi}]overlay=0:0:enable='between(t,{t0:.4f},{t0+dur:.4f})':eof_action=pass[o{gi}]")
+            last = f"[o{gi}]"; n_in += 1; continue
         if typ == "paper":
             png = root / "paper.png"
             if not png.exists(): paper(W, H, S).save(png)
@@ -371,8 +459,9 @@ def build(P, cfg, sl, W, H, fps, beat):
             chains.append(f"[{n_in}:v]format=rgba,fade=t=in:st=0:d=0.18:alpha=1,fade=t=out:st={dur-0.2:.3f}:d=0.2:alpha=1,setpts=PTS-STARTPTS+{t0:.4f}/TB[g{gi}]")
             chains.append(f"{last}[g{gi}]overlay=0:0:enable='between(t,{t0:.4f},{t0+dur:.4f})':eof_action=pass[o{gi}]")
             last = f"[o{gi}]"; n_in += 1; continue
-        el = {"lockup": lambda: lockup(F, dur, **g.get("args", {})), "kinetic": lambda: kinetic(F, dur, beat=beat, **g.get("args", {})),
-              "circled": lambda: circled(F, dur, **g.get("args", {})), "photostack": lambda: photostack(P, F, dur, beat), "profile": lambda: faster(profile(P, F, dur, beat), 1.6),
+        el = {"hook": lambda: hook_title(F, dur, **g.get("args", {})), "hook_stack": lambda: hook_stack(P, F, dur, beat), "card": lambda: card_flash(F, dur, **g.get("args", {})),
+              "grid": lambda: grid(P, F, dur, beat), "lockup": lambda: lockup(F, dur, **g.get("args", {})), "kinetic": lambda: kinetic(F, dur, beat=beat, **g.get("args", {})),
+              "circled": lambda: faster(circled(F, dur, **g.get("args", {})), 1.6), "photostack": lambda: photostack(P, F, dur, beat), "profile": lambda: faster(profile(P, F, dur, beat), 1.6),
               "frameline": lambda: frameline(P, F, dur, beat), "sticker": lambda: sticker(P, F, dur, beat), "dictionary": lambda: faster(dictionary(F, dur, **g.get("args", {})), 1.6)}[typ]()
         d = root / f"{gi:02d}_{typ}_{g['f0']}"; d.mkdir(exist_ok=True)
         nfr = int(math.ceil(dur * fps)) + 1; cache = {}; made = {}

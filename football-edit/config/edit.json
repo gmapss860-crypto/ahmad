@@ -11,10 +11,11 @@
  "fit": "cover",
  "focus_x": 0.5,
  "grade": {
-  "warm": 0.2,
-  "contrast": 1.08,
+  "warm": 0.25,
+  "contrast": 1.1,
   "saturation": 1.0,
-  "glow": 0.12,
+  "halation": 0.55,
+  "glow": 0,
   "grain": 3,
   "vignette": true
  },
@@ -45,18 +46,33 @@
  "_texts_styles": "impact | red | lyric | 3d ; at = bar:N | beat:N | drop",
  "pool": {
   "v1": [
-   5,
-   14,
-   18
+   "f18",
+   "f24",
+   "f26",
+   "f28",
+   "f32",
+   "f35",
+   "f40",
+   "f41",
+   "f43",
+   "f53",
+   "f54",
+   "f47",
+   "f57",
+   "f59",
+   "t11.35-12.30",
+   "f21",
+   "f31"
   ],
   "v2": [
    7,
    8,
    11,
    14,
-   15,
    21,
-   23
+   23,
+   "f19",
+   "f26"
   ],
   "v3": [
    "f1",
@@ -76,7 +92,6 @@
    20,
    28,
    29,
-   30,
    31,
    32,
    33,
@@ -85,7 +100,6 @@
    36,
    40,
    41,
-   42,
    43,
    44,
    45,
@@ -93,8 +107,7 @@
    47,
    48,
    49,
-   50,
-   51
+   "f41"
   ]
  },
  "bottom_crop": {},
@@ -192,10 +205,10 @@
  "outro": [
   {
    "clip": "v1",
-   "start": 29.6,
-   "end": 29.9,
+   "start": 36.8,
+   "end": 40.0,
    "beats": 4,
-   "freeze": true,
+   "speed": 0.85,
    "fx": [
     "drift",
     "fadeout"
@@ -203,8 +216,12 @@
   }
  ],
  "pace": {
-  "low": 6,
-  "mid": 6,
+  "low": 8,
+  "mid": [
+   4,
+   4,
+   8
+  ],
   "high": 4,
   "drop": 4,
   "build": 2
@@ -212,89 +229,102 @@
  "min_speed": 0.8,
  "min_shot": 0.5,
  "dissolve": {
-  "low": 0.36,
-  "mid": 0.24,
-  "high": 0.1
+  "low": 0,
+  "mid": 0,
+  "high": 0
  },
  "graphics": [
   {
-   "type": "lockup",
-   "at": 1.2,
-   "dur": 5.2
+   "type": "hook_stack",
+   "at": 0.9,
+   "dur": 4.7
   },
   {
-   "type": "paper",
-   "at": 9,
-   "dur": 4.6
-  },
-  {
-   "type": "dictionary",
-   "at": 9.2,
-   "dur": 4.4
+   "type": "hook",
+   "at": 1.3,
+   "dur": 4.2
   },
   {
    "type": "leak",
-   "at": 23.5,
-   "dur": 3
+   "at": 23.6,
+   "dur": 2.0
   },
   {
-   "type": "kinetic",
-   "at": 24,
-   "dur": 5
+   "type": "dim",
+   "at": 19.7,
+   "dur": 1.7,
+   "args": {
+    "alpha": 0.55
+   }
   },
   {
-   "type": "paper",
-   "at": 30,
-   "dur": 5
-  },
-  {
-   "type": "profile",
-   "at": 30.2,
-   "dur": 4.8
+   "type": "card",
+   "at": 19.7,
+   "dur": 1.7
   },
   {
    "type": "leak",
-   "at": 39.5,
-   "dur": 3
+   "at": 39.6,
+   "dur": 2.0
   },
   {
    "type": "circled",
-   "at": 44,
-   "dur": 4
+   "at": 40.0,
+   "dur": 2.2
   },
   {
-   "type": "lockup",
-   "at": 63.3,
-   "dur": 4.7,
-   "args": {
-    "number": "17",
-    "script": "nonchalant."
-   }
+   "type": "grid",
+   "at": 59.5,
+   "dur": 1.5
   }
  ],
  "contrast": {
   "bw": [
-   33,
+   18,
    52
   ],
   "invert": [
-   40,
-   56
+   40
   ]
  },
- "wipes": [
-  36,
-  48.5,
-  54,
-  58,
-  61
+ "transitions": {
+  "whip": [
+   6,
+   12,
+   16,
+   21,
+   28,
+   33,
+   44,
+   49,
+   58
+  ],
+  "flash": [
+   24,
+   40,
+   56
+  ],
+  "split": [
+   36,
+   52
+  ]
+ },
+ "split_s": 0.16,
+ "stutter": [
+  40
  ],
- "whips": [
-  26,
-  30,
-  38,
-  50,
+ "ramps": [
+  12.5,
+  29,
+  45,
+  54
+ ],
+ "impact_beats": [
+  47.5,
+  51,
+  54.5,
   57,
-  60
+  59.5,
+  61
  ]
 }

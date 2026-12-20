@@ -114,7 +114,8 @@ def make_text(P, cfg, t, W, H):
 # ------------------------------------------------------------------ segments ---------------------------------
 def zexpr(fx, d):
     z = ["1"]
-    if "whip" in fx: z.append("0.13")
+    if "whip" in fx: z.append("0.13*pow(max(0,1-t/0.12),2)")
+    if "whip_out" in fx: z.append(f"0.13*pow(clip((t-({d:.4f}-0.12))/0.12,0,1),2)")
     if "drift" in fx: z.append(f"0.05*t/{d:.4f}")
     if "punch" in fx: z.append("0.12*pow(max(0,1-t/0.14),3)")
     if "punch_big" in fx: z.append("0.25*pow(max(0,1-t/0.30),3)")
@@ -126,7 +127,9 @@ def post_chain(s, W, H, d, focus):
     fx = set(s["fx"])
     ox = f"(iw-{W})*{focus}"; oy = f"(ih-{H})/2"
     if "shake" in fx: ox += "+14*sin(t*95)*pow(max(0,1-t/0.45),2)"; oy += "+10*cos(t*83)*pow(max(0,1-t/0.45),2)"
-    if "whip" in fx: ox += f"+{1 if s['i'] % 2 else -1}*{0.12*W:.1f}*pow(max(0,1-t/0.12),2)"
+    wd = s.get("wd", 1)
+    if "whip" in fx: ox += f"+{wd}*{0.14*W:.1f}*pow(max(0,1-t/0.12),2)"
+    if "whip_out" in fx: ox += f"-{wd}*{0.14*W:.1f}*pow(clip((t-({d:.4f}-0.12))/0.12,0,1),2)"
     nm = s.get("src_name"); pre = []
     bc = CFG.get("bottom_crop", {}).get(nm, 0)          # removes creator watermarks / UI strips along the bottom edge
     if bc: pre.append(f"crop=iw:trunc(ih*{1-bc}/2)*2:0:0")
@@ -140,7 +143,11 @@ def post_chain(s, W, H, d, focus):
          f"crop={W}:{H}:x='{ox}':y='{oy}'"]
     if nm and CFG.get("sharpen", 0): f.append(f"unsharp=5:5:{CFG['sharpen']}:5:5:0")
     if "whip" in fx:
-        f += ["avgblur=sizeX=81:sizeY=1:enable='lt(t,0.05)'", "avgblur=sizeX=31:sizeY=1:enable='between(t,0.05,0.1)'"]
+        f += [f"avgblur=sizeX={int(W*0.060)}:sizeY=1:enable='lt(t,0.035)'", f"avgblur=sizeX={int(W*0.030)}:sizeY=1:enable='between(t,0.035,0.075)'",
+              f"avgblur=sizeX={int(W*0.012)}:sizeY=1:enable='between(t,0.075,0.115)'"]
+    if "whip_out" in fx:
+        f += [f"avgblur=sizeX={int(W*0.012)}:sizeY=1:enable='between(t,{d-0.115:.4f},{d-0.075:.4f})'", f"avgblur=sizeX={int(W*0.030)}:sizeY=1:enable='between(t,{d-0.075:.4f},{d-0.035:.4f})'",
+              f"avgblur=sizeX={int(W*0.060)}:sizeY=1:enable='gte(t,{d-0.035:.4f})'"]
     if "ca" in fx: f.append("rgbashift=rh=6:bh=-6:enable='lt(t,0.12)'")
     if "invert" in fx: f.append("negate=enable='lt(t,0.05)'")
     if "bw" in fx: f.append("hue=s=0,eq=contrast=1.15:brightness=-0.02")
@@ -183,9 +190,14 @@ def render_segment(P, cfg, sl, s, W, H, fps, photos, hres):
         if s.get("freeze"):   # still-like hold: one frame, slow push-in
             vf = f"fps={fps},trim=end_frame=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d+1:.2f}," + post_chain(s, W, H, d, focus)
         else:
-            sm = f"fps=30,setpts=PTS/{s['speed']},minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"   # 30 fps source -> motion-compensated 120 fps (also for speed ramps)
+            if s.get("ramp"):
+                rp = s["ramp"]; stretch = f"setpts='(T+if(gt(T,{rp['t1']}),{rp['c']}*pow(T-{rp['t1']},2),0))/TB'"
+            else: stretch = f"setpts=PTS/{s['speed']}"
+            tw = f"minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1" if s.get("interp") == "mci" else f"fps={fps}"
+            sm = f"fps=30,{stretch},{tw}"
+            if "stutter" in s["fx"]: sm += ",loop=loop=2:size=10:start=0"
             vf = sm + "," + post_chain(s, W, H, d, focus) + ",tpad=stop_mode=clone:stop_duration=2"
-        tlen = d * s["speed"] + 0.5
+        tlen = d * (1.0 if s.get("ramp") else s["speed"]) + 0.5
         if "src_out" in s: tlen = max(0.05, min(tlen, s["src_out"] - s["src_in"]))   # never read into the next scene; last frame is held instead
         run(["ffmpeg", "-y", "-v", "error", "-ss", s["src_in"], "-t", tlen, "-i", src, "-vf", vf] + enc)
     else:
@@ -226,7 +238,7 @@ def assemble(P, sl, segs, W, H, fps, base):
                 lp = shots[i - 1]["frames"]
                 fc = (f"[0:v]trim=start_frame={lp-hh},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop={hh},fps={fps},settb=1/{fps}[a];"
                       f"[1:v]trim=end_frame={hh},setpts=PTS-STARTPTS,tpad=start_mode=clone:start={hh},fps={fps},settb=1/{fps}[b];"
-                      f"[a][b]xfade=transition=custom:expr='A*(1-P*P*(3-2*P))+B*(P*P*(3-2*P))':duration={2*hh/fps:.5f}:offset=0,format=yuv420p,tpad=stop_mode=clone:stop=3[o]")
+                      f"[a][b]xfade=transition={'vertopen' if shots[i].get('tr') == 'split' else 'fade'}:duration={2*hh/fps:.5f}:offset=0,format=yuv420p,tpad=stop_mode=clone:stop=3[o]")
                 t = x.with_suffix(".part.mp4")
                 run(["ffmpeg", "-y", "-v", "error", "-i", segs[i - 1], "-i", segs[i], "-filter_complex", fc, "-map", "[o]", "-frames:v", 2 * hh] + enc + [t])
                 t.replace(x)
@@ -262,11 +274,18 @@ def main():
     g = cfg.get("grade", {}); wm = g.get("warm", 0.3)
     gin, chains, last, nin = graphics.build(P, cfg, sl, W, H, fps, sl.get("beat_s", 0.6))
     inputs = ["-i", base] + gin
+    # grade: deeper blacks (no grey haze), pitch-green pulled back a little, warm highlights, amber halation on the brights only
     gr = [f"eq=contrast={g.get('contrast',1.06)}:saturation={g.get('saturation',1.04)}",
-          f"colorbalance=rm={0.06*wm:.3f}:bm={-0.06*wm:.3f}:rh={0.10*wm:.3f}:bh={-0.10*wm:.3f}:rs=0.01:bs=0.015"]
-    glow = g.get("glow", 0.15)
+          "curves=all='0/0 0.05/0.012 0.22/0.165 0.5/0.5 0.82/0.86 1/1'",
+          f"colorbalance=gs={g.get('green_shadows',-0.03)}:gm={g.get('green_mids',-0.05)}:rs=0.01:bs=0.012:rm={0.05*wm:.3f}:bm={-0.05*wm:.3f}:rh={0.10*wm:.3f}:bh={-0.10*wm:.3f}"]
     tail = ",".join(gr)
-    if glow: tail += f",split=2[g0][g1];[g1]scale=iw/4:ih/4,gblur=sigma=5,scale={W}:{H},eq=brightness=-0.06[gb];[g0][gb]blend=all_mode=screen:all_opacity={glow}"
+    halo = g.get("halation", 0.0)
+    if halo:
+        sg = max(2, W // 90)
+        tail += (f",split=2[g0][g1];[g1]curves=all='0/0 0.70/0 0.90/0.55 1/1',scale=iw/4:ih/4,gblur=sigma={sg},"
+                 f"colorchannelmixer=rr=0.34:rg=0.33:rb=0.33:gr=0.19:gg=0.18:gb=0.18:br=0.04:bg=0.04:bb=0.04,scale={W}:{H}[hb];[g0][hb]blend=all_mode=screen:all_opacity={halo}")
+    glow = g.get("glow", 0.0)
+    if glow: tail += f",split=2[h0][h1];[h1]scale=iw/4:ih/4,gblur=sigma=5,scale={W}:{H},eq=brightness=-0.06[hz];[h0][hz]blend=all_mode=screen:all_opacity={glow}"
     tail += (",vignette=PI/6" if g.get("vignette", True) else "") + (f",noise=alls={g['grain']}:allf=t" if g.get("grain") else "") + ",format=yuv420p"
     chains.append(f"{last}{tail}[vout]")
     dur = sl["total_frames"] / fps

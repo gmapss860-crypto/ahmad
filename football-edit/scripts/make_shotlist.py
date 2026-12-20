@@ -3,7 +3,7 @@
 Every cut / flash / text-drop is placed on the beat map (snapped to the real kick/snare transient when one is
 within 35 ms, else to the grid) and rounded to a 60 fps frame. Cut speed follows the song's energy:
 low = 1 cut/bar, mid = every 2 beats, high = every beat, last bar of a build-up = every 1/2 beat."""
-import random, bisect
+import os, random, bisect
 import numpy as np
 from common import *
 
@@ -15,7 +15,7 @@ TEXT_REF = {"impact": 4, "red": 4, "lyric": 8, "3d": 1, "drop": 9}
 def main():
     ap = base_parser(__doc__); a = ap.parse_args(); P = Project(a.project)
     cfg, bm, inv = P.config(), P.load("beatmap.json"), P.load("inventory.json")
-    rnd = random.Random(cfg.get("seed", 7)); fps = cfg.get("fps", FPS)
+    rnd = random.Random(cfg.get("seed", 7)); fps = int(os.environ.get("EDIT_FPS", cfg.get("fps", FPS)))
     T = bm["beat_s"]; downs = bm["downbeats"]; bars = bm["bars"]
     b0 = cfg.get("start_bar", 0); nb = min(cfg.get("bars", 16), len(downs) - 1 - b0)
     if nb < 1: raise SystemExit("not enough bars in the track for this start_bar/bars")
@@ -95,7 +95,9 @@ def main():
             clip = next(c for c in clips if c["name"] == name)
             for k in idxs:
                 if f"{name}:{k}" in fixed: continue
-                a_, b_ = sj["fine"][int(k[1:])] if isinstance(k, str) else sj["shots"][k]; pieces = [[a_, b_]]   # "f6" = fine segment 6
+                if isinstance(k, str) and k[0] == "t": a_, b_ = [float(v) * sfps for v in k[1:].split("-")]; k_is_f = True   # "t11.35-12.30" = explicit range in seconds
+                else: a_, b_ = sj["fine"][int(k[1:])] if isinstance(k, str) else sj["shots"][k]
+                pieces = [[a_, b_]]   # "f6" = fine segment 6
                 if not isinstance(k, str) and (b_ - a_) / sfps > 1.2:   # long shot that hides a soft cut: split on the colour-histogram cuts (pieces >= 0.6 s only)
                     cand = [[max(x, a_), min(y, b_)] for x, y in sj.get("fine", []) if y > a_ + 1 and x < b_ - 1]; merged = []
                     for p in cand:
@@ -123,7 +125,8 @@ def main():
                 t, hit = snap(tbeat(cur / Q)); f = frame(t); cuts.append(f); info[f] = (hit, cur / Q)
             curated.append((c_, st_, spd_, fx_, fr_, lim_)); cur += d_
         for item in cfg.get("intro", []): put_fixed(item)
-        main_end = nq - outro_q; rewound_at = -1
+        main_end = nq - outro_q; rewound_at = -1; nmain = 0; reused = 0; prev_q = 0
+        impact_q = sorted({int(round(bt * Q)) for bt in cfg.get("impact_beats", [])})
         while cur < main_end:
             bar = bar_of(cur / Q); nxt_bar = bar_of(min(cur / Q + 4, nbeats - 1))
             pc = cfg.get("pace", {"low": 8, "mid": 8, "high": 4, "drop": 4, "build": 4})   # quanta (16ths) per shot: 8 = 2 beats
@@ -132,8 +135,15 @@ def main():
             elif bar["level"] == "high": d = 8 if int(cur // (4 * Q)) % 4 == 3 else pc["high"]
             elif bar["level"] == "mid": d = pc["mid"]
             else: d = pc["low"]
+            if isinstance(d, list): d = d[nmain % len(d)]
             d = min(d, main_end - cur)
             if d < 1: break
+            if curated and d <= 4 and prev_q and not curated[-1][3] and any(cur <= q < cur + d for q in impact_q) and not (curated[-1][4]):
+                c_, st_, spd_, fx_, fr_, lim_ = curated[-1]    # impact frame: freeze the last frame of the previous shot, black & white + punch (no new footage)
+                last_t = st_ + prev_q * qdur * spd_ - 0.04
+                t, hit = snap(tbeat(cur / Q)); f = frame(t); cuts.append(f); info[f] = (hit, cur / Q)
+                curated.append((c_, min(last_t, lim_ - 0.03), 1.0, ["bw", "punch_big"], True, lim_)); cur += d; prev_q = 0; nmain += 1
+                continue
             best, bs = None, -1e9
             for key, src in sources.items():
                 nat = src["e"] - src["s"]; ts_, te_ = min(ts, 0.25 * nat), min(te, 0.15 * nat)
@@ -157,10 +167,11 @@ def main():
                 if d <= 2 and src["name"] == "v3": sc += 3
                 if d >= 8 and src["name"] == "v1": sc += 0.0
                 sc += 4.0 if not src.get("seen") else -2.2 * src["n"]   # touch every pooled shot before any gets reused
+                if nmain - src.get("last_n", -99) < 7: sc -= 9.0        # never the same scene twice within ~7 shots
                 if sc > bs: bs, best = sc, (key, src, fit, frz)
             if (best is None or best[2] < max(1, d // 2)) and rewound_at != cur:   # pool (nearly) exhausted -> second pass
                 for src in sources.values(): src["ptr"] = src["s"]; src["n"] += 1
-                rewound_at = cur
+                rewound_at = cur; reused += 1; print(f"  WARNING: source pool exhausted at quantum {cur}: footage repeats from here")
                 continue
             if best is None: break
             key, src, fit, frz = best
@@ -171,12 +182,12 @@ def main():
             spd = min(1.0, max(cfg.get('min_speed', 0.5), avail / (fit * qdur)))      # a shot a hair too short is played slightly slower, never padded
             if avail > fit * qdur * 2.2 and src["n"] == 0 and first:
                 st += (avail - fit * qdur) * 0.3  # long shot: skip the settle-in, keep the action
-            src["ptr"] = st + fit * qdur * spd; src["n"] += 1; src["seen"] = True; last_src = src["name"]
+            src["ptr"] = st + fit * qdur * spd; src["n"] += 1; src["seen"] = True; last_src = src["name"]; src["last_n"] = nmain
             t, hit = snap(tbeat(cur / Q)); f = frame(t)
             if cur > 0: cuts.append(f); info[f] = (hit, cur / Q)
             if frz: st = src["s"] + 0.3 * (src["e"] - src["s"]); spd = 1.0     # early in the shot: the end often holds the next scene
             curated.append((src["c"], st, spd, [], frz, src["e"] - te_))
-            cur += fit
+            cur += fit; nmain += 1; prev_q = fit
         for item in cfg.get("outro", []): put_fixed(item)
         cuts.append(total)
         cuts = cuts[: len(curated) + 1]; cuts[-1] = total
@@ -240,6 +251,39 @@ def main():
             f_ = frame(snap(tbeat(bt))[0]); cand = [s_ for s_ in shots if s_["f0"] >= f_ - 2 and s_["kind"] == "video"]
             if cand:
                 s_ = cand[0]; s_["fx"] = [x for x in s_["fx"] if x not in ("flash_soft",)] + [key]; s_.pop("dissolve", None); s_["ref"] = sorted(set(s_["ref"] + REF[key]))
+    # ---- transitions between clips (video_2 / video_6): directional whip, white flash, split-wipe; no cross-dissolves ----
+    def shot_at(bt, after=-2):
+        f_ = frame(snap(tbeat(bt))[0]); c_ = [s_ for s_ in shots if s_["f0"] >= f_ + after and s_["kind"] == "video" and s_["i"] > 0]; return c_[0] if c_ else None
+    for n_, bt in enumerate(cfg.get("transitions", {}).get("whip", [])):
+        s_ = shot_at(bt)
+        if s_:
+            dr = 1 if n_ % 2 == 0 else -1; s_["fx"] = [x for x in s_["fx"] if x not in ("punch",)] + ["whip"]; s_["wd"] = dr; prev_ = shots[s_["i"] - 1]
+            if prev_["kind"] == "video": prev_["fx"] = prev_["fx"] + ["whip_out"]; prev_["wd"] = dr
+            s_.pop("dissolve", None)
+    for bt in cfg.get("transitions", {}).get("flash", []):
+        s_ = shot_at(bt)
+        if s_: s_["fx"] = [x for x in s_["fx"] if x != "flash_soft"] + ["flash"]
+    sp = int(round(cfg.get("split_s", 0.16) * fps)); sp -= sp % 2
+    for bt in cfg.get("transitions", {}).get("split", []):
+        s_ = shot_at(bt)
+        if s_ and s_["frames"] >= 3 * sp and shots[s_["i"] - 1]["frames"] >= 3 * sp: s_["dissolve"] = sp; s_["tr"] = "split"
+    for bt in cfg.get("impacts", []):
+        s_ = shot_at(bt)
+        if s_ and s_["frames"] <= 0.8 * fps and shots[s_["i"] - 1]["kind"] == "video" and not shots[s_["i"] - 1].get("ramp"):
+            pv = shots[s_["i"] - 1]; last_t = pv["src_in"] + pv["frames"] / fps * pv["speed"] - 0.04
+            lim = pv.get("src_out", last_t + 0.1)
+            s_.update(src_name=pv["src_name"], src=pv["src"], src_w=pv["src_w"], src_h=pv["src_h"], src_in=round(min(last_t, lim - 0.03), 3), speed=1.0, freeze=True)
+            s_["src_out"] = round(lim, 3); s_["fx"] = [x for x in s_["fx"] if x not in ("whip", "whip_out", "drift")] + ["bw", "punch_big"]; s_.pop("dissolve", None)
+    for bt in cfg.get("stutter", []):   # impact micro-loop on a drop (first 5 frames repeat twice)
+        s_ = shot_at(bt)
+        if s_: s_["fx"] = s_["fx"] + ["stutter"]
+    for bt in cfg.get("ramps", []):     # speed ramp: normal speed, then eases down to ~0.45x
+        s_ = shot_at(bt)
+        if s_ and not s_.get("freeze") and s_["speed"] >= 0.9:
+            d_ = s_["frames"] / fps; f_ = cfg.get("ramp_to", 2.2); t1 = 0.42 * d_; x = (d_ - t1) * 2 / (f_ + 1); c_ = (f_ - 1) / (2 * x)
+            s_["ramp"] = {"t1": round(t1, 4), "c": round(c_, 5)}; s_["speed"] = 1.0
+    for s_ in shots:
+        if s_["kind"] == "video" and (s_["speed"] < 0.78 or s_.get("ramp")) and not s_.get("freeze"): s_["interp"] = "mci"   # tween only where time is stretched hard
     if shots and cfg.get("ending", "flash_cut") == "flash_cut": shots[-1]["fx"].append("end"); shots[-1]["ref"] = sorted(set(shots[-1]["ref"] + REF["end"]))
     # ---- text (only what the config contains) ------------------------------------------------------------------
     texts = []
@@ -270,7 +314,7 @@ def main():
             if sh_["kind"] == "video": sec[sh_["src_name"]] = sec.get(sh_["src_name"], 0) + sh_["dur"]
         for name, idxs in cfg["pool"].items():
             sj = P.load(f"shots_{name}.json"); allc = len(sj["shots"])
-            rng = lambda k: sj["fine"][int(k[1:])] if isinstance(k, str) else sj["shots"][k]
+            rng = lambda k: [float(v) * sj["fps"] for v in k[1:].split("-")] if isinstance(k, str) and k[0] == "t" else (sj["fine"][int(k[1:])] if isinstance(k, str) else sj["shots"][k])
             touched = {k for k in idxs if any(rng(k)[0] / sj["fps"] - 0.01 <= x["src_in"] <= rng(k)[1] / sj["fps"] for x in shots if x.get("src_name") == name)}
             print(f"  {name}: {len(touched)}/{len(idxs)} pooled shots used ({len(touched)/allc:.0%} of all {allc} shots in the video), {sec.get(name,0):.1f}s on screen")
     out = {"fps": fps, "total_frames": total, "t_start": round(t_start, 4), "t_end": round(t_end, 4), "audio": bm["audio"],
