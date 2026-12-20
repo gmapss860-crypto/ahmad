@@ -398,13 +398,19 @@ def grid(P, F, dur, beat):
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", str(P.root / "input/footage" / f"{clip}.mp4"), "-frames:v", "1",
                             "-vf", f"crop=iw*1.0:ih*0.80:0:ih*0.03,crop=ih*9/16*1.0:ih,scale={cw*K}:{chh*K}", str(out)], check=True)
         cells.append(Image.open(out).convert("RGB"))
-    def key(t): return ("a", int(t * 120)) if t < 0.55 else "hold"
+    def key(t): return ("a", int(t * 120))   # always animated: staggered pop-in, then a slow push while it holds
     def draw(t, c):
         z = 1 + 2.0 * (1 - ease_out(t / 0.5)); c.paste((12, 10, 9, 255), (0, 0, c.width, c.height))
-        for n, im in enumerate(cells):
-            r, q = divmod(n, 3); cx = 540 + (q - 1) * (cw + gap) * z; cy = 960 + (r - 1) * (chh + gap) * z
-            sw, sh = int(cw * z), int(chh * z)
+        push = 1 + 0.05 * clamp01((t - 0.5) / max(dur - 0.5, 0.1))
+        order = [4, 1, 7, 3, 5, 0, 2, 6, 8]
+        for rank, n in enumerate(order):
+            im = cells[n]; p_ = ease_back((t - 0.04 * rank) / 0.22, 1.5)
+            if p_ <= 0: continue
+            r, q = divmod(n, 3); cx = 540 + (q - 1) * (cw + gap) * z * push; cy = 960 + (r - 1) * (chh + gap) * z * push
+            sw, sh = int(cw * z * push * (0.8 + 0.2 * p_)), int(chh * z * push * (0.8 + 0.2 * p_))
             if cx + sw / 2 < 0 or cx - sw / 2 > 1080 or cy + sh / 2 < 0 or cy - sh / 2 > 1920: continue
+            sh_img = Image.new("RGBA", (sw + 40, sh + 40), (0, 0, 0, 0)); sh_img.paste((0, 0, 0, 150), (20, 26, sw + 20, sh + 26)); sh_img = sh_img.filter(ImageFilter.GaussianBlur(10))
+            c.alpha_composite(sh_img, (int(cx - sw / 2 - 20), int(cy - sh / 2 - 20)))
             c.paste(im.resize((max(2, sw), max(2, sh)), Image.LANCZOS), (int(cx - sw / 2), int(cy - sh / 2)))
     return Element("grid", 0, 0, 1080, 1920, dur, draw, key, fade_out=0.05)
 

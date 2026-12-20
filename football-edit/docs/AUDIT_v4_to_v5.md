@@ -16,3 +16,7 @@ Niet gedaan (eerlijk): RIFE/echte AI-interpolatie draait niet hier (geen GPU/Vul
 3. Shot-timecodes + bron: `output/SHOTLIST.md`.
 4. Laatste keyframes: pas zoom (Scale 100->104%, Ease in/out) per clip aan; geen Gaussian blur laag.
 5. Export 1080x1920, 120 fps (of 60), hoge bitrate.
+
+# v7 (zelfde bestand, aanvulling)
+- Pace: korte cuts (0.3–0.6 s) in bars 1–6, normaal daarna; grid animeert (gestaffelde pop, schaduw, langzame push) met witte flits naar de outro; SFX (whoosh/sub-thump/tick) gesynthetiseerd in `scripts/sfx.py`, beat-gelocked, limiter 0.9.
+- Bekend: bronpool is op vanaf ca. 0:35, dus daar kan beeld herhalen. Geen lyrics (tekst ontbreekt), geen krantkaart/extra B-roll (geen extra bronbeelden aanwezig).

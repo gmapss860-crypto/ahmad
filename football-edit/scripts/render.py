@@ -295,8 +295,10 @@ def main():
     chains.append(f"{last}{tail}[vout]")
     dur = sl["total_frames"] / fps
     inputs += ["-ss", sl["t_start"], "-t", dur, "-i", sl["audio"]]
+    from sfx import make_sfx
+    sfx_wav = P.work / "sfx.wav"; make_sfx(sl, sfx_wav); inputs += ["-i", sfx_wav]; si = nin + 1
     ai = nin; fo = 1.4 if cfg.get("ending") == "fade" else 0.08
-    chains.append(f"[{ai}:a]afade=t=out:st={dur-fo:.3f}:d={fo},aresample=48000[aout]")
+    chains.append(f"[{ai}:a]aresample=48000[mus];[{si}:a]volume={cfg.get('sfx_gain',0.55)}[fx];[mus][fx]amix=inputs=2:duration=first:normalize=0,afade=t=out:st={dur-fo:.3f}:d={fo}[aout]")
     codec = ["-c:v", "libx265", "-crf", "19", "-preset", "medium", "-tag:v", "hvc1", "-x265-params", f"vbv-maxrate={60 if H <= 1920 else 120}000:vbv-bufsize={120 if H <= 1920 else 240}000"] if a.hevc else \
             ["-c:v", "libx264", "-crf", "16" if not a.preview else "20", "-preset", ("medium" if H <= 1920 else "fast") if not a.preview else "veryfast", "-profile:v", "high",
              "-maxrate", f"{60 if H <= 1920 else 120}M", "-bufsize", f"{120 if H <= 1920 else 240}M"]
