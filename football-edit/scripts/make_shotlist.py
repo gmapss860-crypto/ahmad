@@ -126,26 +126,27 @@ def main():
         main_end = nq - outro_q; rewound_at = -1
         while cur < main_end:
             bar = bar_of(cur / Q); nxt_bar = bar_of(min(cur / Q + 4, nbeats - 1))
-            if bar["build"] and nxt_bar["drop"]: d = 2
-            elif bar["drop"]: d = 2 if (cur // Q) % 4 in (0, 1) else 4
-            elif bar["level"] == "high": d = 8 if int(cur // (4 * Q)) % 4 == 3 else 4
-            elif bar["level"] == "mid": d = 4
-            else: d = 8
-            if T > 0.5 and bar["level"] == "high" and not bar["drop"]: d = 8 if int(cur // (4 * Q)) % 4 == 3 else 2   # slow tempo: hype = half-beat cuts
+            pc = cfg.get("pace", {"low": 8, "mid": 8, "high": 4, "drop": 4, "build": 4})   # quanta (16ths) per shot: 8 = 2 beats
+            if bar["build"] and nxt_bar["drop"]: d = pc["build"]
+            elif bar["drop"]: d = pc["drop"]
+            elif bar["level"] == "high": d = 8 if int(cur // (4 * Q)) % 4 == 3 else pc["high"]
+            elif bar["level"] == "mid": d = pc["mid"]
+            else: d = pc["low"]
             d = min(d, main_end - cur)
             if d < 1: break
             best, bs = None, -1e9
             for key, src in sources.items():
-                nat = src["e"] - src["s"]; ts_, te_ = min(ts, 0.25 * nat), min(te, 0.15 * nat)   # tiny shots keep more of themselves
+                nat = src["e"] - src["s"]; ts_, te_ = min(ts, 0.25 * nat), min(te, 0.15 * nat)
+                if nat < cfg.get('min_shot', 0.7): continue
                 first = src["ptr"] <= src["s"] + 1e-6
                 avail = src["e"] - te_ - (src["ptr"] + (ts_ if first else 0.0))
-                qmax = int(avail / qdur + (0.4 if first and src["n"] == 0 else 0))
+                qmax = int(avail / (qdur * cfg.get('min_speed', 0.5)) + (0.4 if first and src["n"] == 0 else 0))
                 if qmax < 1: continue
                 fit = min(qmax, d); frz = False
                 key_ = f"{src['name']}:{src['k']}"
                 if d >= 8 and qmax < d and key_ in tags.get("calm", ()) and src["n"] == 0 and (src["e"] - src["s"]) >= 0.45:   # calm still-like shot: hold it
                     fit, frz = d, True
-                d_eff = 1 if (src["e"] - src["s"]) < 2 * qdur else d      # tiny flash shots are meant to be 1/16-note accents
+                d_eff = d      # tiny flash shots are meant to be 1/16-note accents
                 sc = -7.0 * (d_eff - min(fit, d_eff)) - (1.0 if frz else 0)
                 want = "calm" if bar["level"] == "low" else ("hype" if bar["level"] == "high" else None)
                 if want and key_ in tags.get(want, ()): sc += 2.5
@@ -167,7 +168,7 @@ def main():
             first = src["ptr"] <= src["s"] + 1e-6
             st = src["ptr"] + (ts_ if first else 0.0)
             avail = src["e"] - te_ - st
-            spd = min(1.0, max(0.55, avail / (fit * qdur)))      # a shot a hair too short is played slightly slower, never padded
+            spd = min(1.0, max(cfg.get('min_speed', 0.5), avail / (fit * qdur)))      # a shot a hair too short is played slightly slower, never padded
             if avail > fit * qdur * 2.2 and src["n"] == 0 and first:
                 st += (avail - fit * qdur) * 0.3  # long shot: skip the settle-in, keep the action
             src["ptr"] = st + fit * qdur * spd; src["n"] += 1; src["seen"] = True; last_src = src["name"]
@@ -216,11 +217,13 @@ def main():
         if manual: fx.extend(extra); s["ref"] += REF["drift"] + [9]
         elif i == 0: fx.append("punch_big"); s["ref"] += REF["punch"]
         elif bar["drop"] and (f0 == min(cuts[1:], key=lambda f: abs(f - frame(bm["downbeats"][bar["bar"]])))):
-            fx += ["flash", "invert", "shake", "ca"]; s["ref"] += REF["flash"] + REF["invert"] + REF["shake"]
-        elif bar["build"] and i > 0 and not is_photo and (bar_of(beatpos + 4)["drop"] or bar_of(beatpos + 8)["drop"]): fx.append("whip"); s["ref"] += REF["whip"]
-        elif hit and lvl in ("mid", "high") and (lvl == "high" or i % 2 == 0):
+            fx += ["flash_soft", "punch_big"]; s["ref"] += REF["flash"]
+        elif lvl == "high" and hit:
             fx.append("punch"); s["ref"] += REF["punch"]
-            if i % 5 == 0: fx.append("flash_soft"); s["ref"] += REF["flash"]
+            if i % 6 == 0: fx.append("flash_soft"); s["ref"] += REF["flash"]
+        elif lvl != "high" and i > 0 and not manual and (f1 - f0) >= 36:
+            dn = cfg.get("dissolve", {"low": 20, "mid": 12}).get(lvl, 0)   # calm sections melt into each other (cross-dissolve)
+            if dn: s["dissolve"] = dn - dn % 2
         if cfg.get("bw_pre_drop", True) and bar["build"] and bar_of(beatpos + 4)["drop"] and not is_photo and not manual:
             fx.append("bw"); s["ref"] += REF["bw"]
         if not fx and lvl != "high" and not is_photo: fx.append("drift"); s["ref"] += REF["drift"]
@@ -243,6 +246,10 @@ def main():
             f1 = min(frame(snap(tbeat(min(end_bt, nbeats)))[0]), total)
             texts.append({"word": w, "f0": f0, "f1": f1, "style": "red" if w in item.get("red", []) else style,
                           "rot": round(rnd.uniform(-3, 3), 2), "ref": [TEXT_REF.get(style, 4)]})
+    graphics = []
+    for item in cfg.get("graphics", []):
+        t0_, _ = snap(tbeat(item["at"])); t1_, _ = snap(tbeat(min(item["at"] + item["dur"], nbeats)))
+        graphics.append({"type": item["type"], "f0": frame(t0_), "f1": min(frame(t1_), total), "args": item.get("args", {})})
     if curated:
         sec = {}
         for sh_ in shots:
@@ -253,7 +260,7 @@ def main():
             touched = {k for k in idxs if any(rng(k)[0] / sj["fps"] - 0.01 <= x["src_in"] <= rng(k)[1] / sj["fps"] for x in shots if x.get("src_name") == name)}
             print(f"  {name}: {len(touched)}/{len(idxs)} pooled shots used ({len(touched)/allc:.0%} of all {allc} shots in the video), {sec.get(name,0):.1f}s on screen")
     out = {"fps": fps, "total_frames": total, "t_start": round(t_start, 4), "t_end": round(t_end, 4), "audio": bm["audio"],
-           "bpm": bm["bpm"], "shots": shots, "texts": texts, "photos": {p["name"]: p for p in photos}}
+           "bpm": bm["bpm"], "shots": shots, "texts": texts, "graphics": graphics, "beat_s": T, "photos": {p["name"]: p for p in photos}}
     P.save("shotlist.json", out)
     # ---- human readable ----------------------------------------------------------------------------------------
     L = [f"# Shotlist - {bm['bpm']:.2f} BPM, {nb} bars, {total} frames @ {fps} fps (track {t_start:.3f}s -> {t_end:.3f}s)\n",

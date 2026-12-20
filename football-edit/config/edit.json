@@ -46,7 +46,6 @@
  "pool": {
   "v1": [
    5,
-   8,
    14,
    18
   ],
@@ -202,6 +201,65 @@
     "drift",
     "fadeout"
    ]
+  }
+ ],
+ "pace": {
+  "low": 8,
+  "mid": 8,
+  "high": 4,
+  "drop": 4,
+  "build": 4
+ },
+ "min_speed": 0.5,
+ "min_shot": 0.7,
+ "dissolve": {
+  "low": 20,
+  "mid": 12
+ },
+ "graphics": [
+  {
+   "type": "lockup",
+   "at": 0.6,
+   "dur": 5.4
+  },
+  {
+   "type": "paper",
+   "at": 9,
+   "dur": 4.6
+  },
+  {
+   "type": "dictionary",
+   "at": 9.2,
+   "dur": 4.4
+  },
+  {
+   "type": "leak",
+   "at": 23.5,
+   "dur": 3
+  },
+  {
+   "type": "kinetic",
+   "at": 24,
+   "dur": 5
+  },
+  {
+   "type": "leak",
+   "at": 39.5,
+   "dur": 3
+  },
+  {
+   "type": "circled",
+   "at": 44,
+   "dur": 4
+  },
+  {
+   "type": "lockup",
+   "at": 63.3,
+   "dur": 4.7,
+   "args": {
+    "number": "17",
+    "script": "nonchalant."
+   }
   }
  ]
 }

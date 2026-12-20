@@ -4,7 +4,7 @@
  2. segments concatenated losslessly
  3. one final pass: text drops + grade (warm amber, contrast, glow, vignette, grain) + music mux
 Only your own footage/photos/cutouts are used. Text only comes from config/edit.json."""
-import hashlib, json, math, re, subprocess, textwrap
+import graphics, hashlib, json, math, re, subprocess, textwrap
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 from common import *
@@ -103,7 +103,7 @@ def make_text(P, cfg, t, W, H):
     else:
         fill = {"red": (225, 6, 0, 255), "impact": (255, 255, 255, 255), "lyric": (245, 245, 245, 255)}.get(style, (255, 255, 255, 255))
         if style != "lyric": draw_lines(d, 0, 0, fill, stroke=max(3, int(size * 0.055)), sfill=(0, 0, 0, 255))
-        else: draw_lines(d, 0, 0, fill)
+        else: draw_lines(d, 0, 0, fill, stroke=max(2, int(size * 0.03)), sfill=(0, 0, 0, 200))
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 170), (int(size * 0.02), int(size * 0.05)), img.getchannel("A"))
     sh = sh.filter(ImageFilter.GaussianBlur(size * 0.05)); sh.alpha_composite(img)
     sh = sh.rotate(t["rot"] if style != "lyric" else 0, expand=True, resample=Image.BICUBIC)
@@ -183,7 +183,8 @@ def render_segment(P, cfg, sl, s, W, H, fps, photos, hres):
         if s.get("freeze"):   # still-like hold: one frame, slow push-in
             vf = f"fps={fps},trim=end_frame=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d+1:.2f}," + post_chain(s, W, H, d, focus)
         else:
-            vf = f"fps={fps},setpts=PTS/{s['speed']},fps={fps}," + post_chain(s, W, H, d, focus) + ",tpad=stop_mode=clone:stop_duration=2"
+            sm = f"fps=30,setpts=PTS/{s['speed']},framerate=fps={fps}:scene=100" if s["speed"] < 0.97 else f"fps={fps},setpts=PTS/{s['speed']},fps={fps}"
+            vf = sm + "," + post_chain(s, W, H, d, focus) + ",tpad=stop_mode=clone:stop_duration=2"
         tlen = d * s["speed"] + 0.5
         if "src_out" in s: tlen = max(0.05, min(tlen, s["src_out"] - s["src_in"]))   # never read into the next scene; last frame is held instead
         run(["ffmpeg", "-y", "-v", "error", "-ss", s["src_in"], "-t", tlen, "-i", src, "-vf", vf] + enc)
@@ -209,6 +210,43 @@ def render_segment(P, cfg, sl, s, W, H, fps, photos, hres):
 CFG = {}
 
 
+def assemble(P, sl, segs, W, H, fps, base):
+    """hard cuts are joined losslessly; every shot with s['dissolve']=n melts out of the previous one: the frames around
+    the cut (n/2 either side, the outgoing shot frozen on its last frame, the incoming on its first) are cross-faded."""
+    shots = sl["shots"]; n = len(shots); parts = []
+    enc = ["-an", "-r", fps, "-c:v", "libx264", "-crf", "10", "-preset", "veryfast", "-pix_fmt", "yuv420p"]
+    tmp = P.work / "dis"; tmp.mkdir(exist_ok=True)
+    hs = [shots[i].get("dissolve", 0) // 2 for i in range(n)]       # half length at the start of shot i
+    for i in range(n):
+        L = shots[i]["frames"]; h0 = hs[i]; h1 = hs[i + 1] if i + 1 < n else 0
+        if h0 + h1 >= L: h0 = h1 = 0
+        if i > 0 and hs[i]:
+            hh = hs[i]; x = tmp / f"x{i:03d}_{hh}_{segs[i].stem}_{segs[i-1].stem}.mp4"
+            if not x.exists():
+                lp = shots[i - 1]["frames"]
+                fc = (f"[0:v]trim=start_frame={lp-hh},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop={hh},fps={fps},settb=1/{fps}[a];"
+                      f"[1:v]trim=end_frame={hh},setpts=PTS-STARTPTS,tpad=start_mode=clone:start={hh},fps={fps},settb=1/{fps}[b];"
+                      f"[a][b]xfade=transition=fade:duration={2*hh/fps:.5f}:offset=0,format=yuv420p,tpad=stop_mode=clone:stop=3[o]")
+                t = x.with_suffix(".part.mp4")
+                run(["ffmpeg", "-y", "-v", "error", "-i", segs[i - 1], "-i", segs[i], "-filter_complex", fc, "-map", "[o]", "-frames:v", 2 * hh] + enc + [t])
+                t.replace(x)
+            parts.append(x)
+        if h0 or h1:
+            b = tmp / f"b{i:03d}_{h0}_{h1}_{segs[i].stem}.mp4"
+            if not b.exists():
+                t = b.with_suffix(".part.mp4")
+                run(["ffmpeg", "-y", "-v", "error", "-i", segs[i], "-vf", f"trim=start_frame={h0}:end_frame={L-h1},setpts=PTS-STARTPTS", "-frames:v", L - h0 - h1] + enc + [t])
+                t.replace(b)
+            parts.append(b)
+        else: parts.append(segs[i])
+    total = 0
+    for p_ in parts:
+        total += int(run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", p_]).stdout.strip())
+    if total != sl["total_frames"]: raise SystemExit(f"assembly has {total} frames, shotlist says {sl['total_frames']}")
+    lst = P.work / "concat.txt"; lst.write_text("".join(f"file '{p_}'\n" for p_ in parts))
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
+
+
 def main():
     ap = base_parser(__doc__)
     ap.add_argument("--height", type=int, help="1920 (default) or 3840 for 4K; 960 for a quick preview")
@@ -219,21 +257,11 @@ def main():
     photos = sl["photos"]
     with ThreadPoolExecutor(2) as ex:
         segs = list(ex.map(lambda s: render_segment(P, cfg, sl, s, W, H, fps, photos, H), sl["shots"]))
-    lst = P.work / "concat.txt"; lst.write_text("".join(f"file '{p}'\n" for p in segs))
-    base = P.work / "base.mp4"
-    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", base])
+    base = P.work / "base.mp4"; assemble(P, sl, segs, W, H, fps, base)
     # ---- final pass: text + grade + audio ----
     g = cfg.get("grade", {}); wm = g.get("warm", 0.3)
-    inputs = ["-i", base]; chains = []; last = "[0:v]"
-    for k, t in enumerate(sl["texts"]):
-        png = make_text(P, cfg, t, W, H); a0, a1 = t["f0"] / fps, max(t["f1"], t["f0"] + 6) / fps
-        inputs += ["-loop", "1", "-framerate", fps, "-t", a1 - a0 + 0.1, "-i", png]
-        y = {"lyric": 0.78, "3d": 0.36}.get(t["style"], 0.5)
-        chains.append(f"[{k+1}:v]format=rgba,setpts=PTS-STARTPTS+{a0:.4f}/TB,"
-                      f"scale=w='trunc(iw*(1+0.30*pow(1-clip((t-{a0:.4f})/0.12,0,1),3))/2)*2':h=-2:eval=frame[t{k}]")
-        chains.append(f"{last}[t{k}]overlay=x='(W-w)/2':y='H*{y}-h/2+{H*0.02:.1f}*pow(1-clip((t-{a0:.4f})/0.12,0,1),2)':"
-                      f"enable='between(t,{a0:.4f},{a1:.4f})':eof_action=pass[v{k}]")
-        last = f"[v{k}]"
+    gin, chains, last, nin = graphics.build(P, cfg, sl, W, H, fps, sl.get("beat_s", 0.6))
+    inputs = ["-i", base] + gin
     gr = [f"eq=contrast={g.get('contrast',1.06)}:saturation={g.get('saturation',1.04)}",
           f"colorbalance=rm={0.06*wm:.3f}:bm={-0.06*wm:.3f}:rh={0.10*wm:.3f}:bh={-0.10*wm:.3f}:rs=0.01:bs=0.015"]
     glow = g.get("glow", 0.15)
@@ -243,7 +271,7 @@ def main():
     chains.append(f"{last}{tail}[vout]")
     dur = sl["total_frames"] / fps
     inputs += ["-ss", sl["t_start"], "-t", dur, "-i", sl["audio"]]
-    ai = len(sl["texts"]) + 1; fo = 1.4 if cfg.get("ending") == "fade" else 0.08
+    ai = nin; fo = 1.4 if cfg.get("ending") == "fade" else 0.08
     chains.append(f"[{ai}:a]afade=t=out:st={dur-fo:.3f}:d={fo},aresample=48000[aout]")
     codec = ["-c:v", "libx265", "-crf", "19", "-preset", "medium", "-tag:v", "hvc1", "-x265-params", f"vbv-maxrate={60 if H <= 1920 else 120}000:vbv-bufsize={120 if H <= 1920 else 240}000"] if a.hevc else \
             ["-c:v", "libx264", "-crf", "16" if not a.preview else "20", "-preset", "medium" if not a.preview else "veryfast", "-profile:v", "high",
