@@ -5,20 +5,22 @@ SR = 48000
 def _env(n, a, r):
     e = np.ones(n); na = max(1, int(a * SR)); e[:na] = np.linspace(0, 1, na); e[na:] = np.exp(-np.linspace(0, r, n - na)); return e
 
-def thump(dur=0.35):
+def thump(dur=0.32):
+    """one dry sub punch: low sine with a short pitch drop, soft attack, no click"""
     n = int(dur * SR); t = np.arange(n) / SR
-    f = 38 + 90 * np.exp(-t * 18); ph = 2 * np.pi * np.cumsum(f) / SR
-    return np.sin(ph) * _env(n, 0.004, 9) * 0.9
+    f = 46 + 34 * np.exp(-t * 28); ph = 2 * np.pi * np.cumsum(f) / SR
+    return np.sin(ph) * _env(n, 0.006, 7) * 0.8
 
-def whoosh(dur=0.32, rng=np.random.default_rng(5)):
+def whoosh(dur=0.4, rng=np.random.default_rng(5)):
+    """soft air swell: band-limited noise (300-2400 Hz), smooth in/out - nothing piercing"""
+    from scipy.signal import butter, sosfilt
     n = int(dur * SR); x = rng.standard_normal(n)
-    k = np.exp(-np.linspace(0, 1, n)); lp = np.cumsum(x) ; lp = x - np.convolve(x, np.ones(40) / 40, mode="same") * (0.5 + 0.5 * k)
-    e = np.sin(np.linspace(0, np.pi, n)) ** 2
-    return lp * e * 0.18
+    y = sosfilt(butter(2, [300, 2400], "bandpass", fs=SR, output="sos"), x)
+    e = np.sin(np.linspace(0, np.pi, n)) ** 3
+    return y * e * 0.22
 
-def tick(dur=0.09, rng=np.random.default_rng(9)):
-    n = int(dur * SR); x = rng.standard_normal(n)
-    x = x - np.convolve(x, np.ones(12) / 12, mode="same"); return x * _env(n, 0.001, 30) * 0.25
+def tick(dur=0.0):
+    return np.zeros(1)
 
 def make_sfx(sl, out):
     fps = sl["fps"]; dur = sl["total_frames"] / fps; buf = np.zeros(int(dur * SR) + SR)
