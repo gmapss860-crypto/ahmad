@@ -142,7 +142,7 @@ def post_chain(s, W, H, d, focus):
     if "whip" in fx:
         f += ["avgblur=sizeX=81:sizeY=1:enable='lt(t,0.05)'", "avgblur=sizeX=31:sizeY=1:enable='between(t,0.05,0.1)'"]
     if "ca" in fx: f.append("rgbashift=rh=6:bh=-6:enable='lt(t,0.12)'")
-    if "invert" in fx: f.append("negate=enable='lt(t,0.034)'")
+    if "invert" in fx: f.append("negate=enable='lt(t,0.05)'")
     if "bw" in fx: f.append("hue=s=0,eq=contrast=1.15:brightness=-0.02")
     br = []
     if "flash" in fx: br.append("0.85*max(0,1-t/0.09)")
@@ -183,7 +183,7 @@ def render_segment(P, cfg, sl, s, W, H, fps, photos, hres):
         if s.get("freeze"):   # still-like hold: one frame, slow push-in
             vf = f"fps={fps},trim=end_frame=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d+1:.2f}," + post_chain(s, W, H, d, focus)
         else:
-            sm = f"fps=30,setpts=PTS/{s['speed']},framerate=fps={fps}:scene=100" if s["speed"] < 0.97 else f"fps={fps},setpts=PTS/{s['speed']},fps={fps}"
+            sm = f"fps=30,setpts=PTS/{s['speed']},minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"   # 30 fps source -> motion-compensated 120 fps (also for speed ramps)
             vf = sm + "," + post_chain(s, W, H, d, focus) + ",tpad=stop_mode=clone:stop_duration=2"
         tlen = d * s["speed"] + 0.5
         if "src_out" in s: tlen = max(0.05, min(tlen, s["src_out"] - s["src_in"]))   # never read into the next scene; last frame is held instead
@@ -255,7 +255,7 @@ def main():
     a = ap.parse_args(); P = Project(a.project); cfg = P.config(); sl = P.load("shotlist.json"); CFG.update(cfg)
     H = 960 if a.preview else (a.height or cfg.get("height", 1920)); W = int(round(H * 9 / 16 / 2) * 2); fps = sl["fps"]
     photos = sl["photos"]
-    with ThreadPoolExecutor(2) as ex:
+    with ThreadPoolExecutor(4) as ex:
         segs = list(ex.map(lambda s: render_segment(P, cfg, sl, s, W, H, fps, photos, H), sl["shots"]))
     base = P.work / "base.mp4"; assemble(P, sl, segs, W, H, fps, base)
     # ---- final pass: text + grade + audio ----
@@ -274,7 +274,7 @@ def main():
     ai = nin; fo = 1.4 if cfg.get("ending") == "fade" else 0.08
     chains.append(f"[{ai}:a]afade=t=out:st={dur-fo:.3f}:d={fo},aresample=48000[aout]")
     codec = ["-c:v", "libx265", "-crf", "19", "-preset", "medium", "-tag:v", "hvc1", "-x265-params", f"vbv-maxrate={60 if H <= 1920 else 120}000:vbv-bufsize={120 if H <= 1920 else 240}000"] if a.hevc else \
-            ["-c:v", "libx264", "-crf", "16" if not a.preview else "20", "-preset", "medium" if not a.preview else "veryfast", "-profile:v", "high",
+            ["-c:v", "libx264", "-crf", "16" if not a.preview else "20", "-preset", ("medium" if H <= 1920 else "fast") if not a.preview else "veryfast", "-profile:v", "high",
              "-maxrate", f"{60 if H <= 1920 else 120}M", "-bufsize", f"{120 if H <= 1920 else 240}M"]
     out = P.output / f"{a.name}_{W}x{H}_{fps}fps.mp4"
     run(["ffmpeg", "-y", "-v", "error"] + inputs + ["-filter_complex", ";".join(chains), "-map", "[vout]", "-map", "[aout]",

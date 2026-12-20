@@ -221,14 +221,19 @@ def main():
         elif lvl == "high" and hit:
             fx.append("punch"); s["ref"] += REF["punch"]
             if i % 6 == 0: fx.append("flash_soft"); s["ref"] += REF["flash"]
-        elif lvl != "high" and i > 0 and not manual and (f1 - f0) >= 36:
-            dn = cfg.get("dissolve", {"low": 20, "mid": 12}).get(lvl, 0)   # calm sections melt into each other (cross-dissolve)
+        elif lvl != "high" and i > 0 and not manual and (f1 - f0) >= 0.6 * fps:
+            dn = int(round(cfg.get("dissolve", {"low": 0.22, "mid": 0.12}).get(lvl, 0) * fps))   # calm sections melt into each other (cross-dissolve)
             if dn: s["dissolve"] = dn - dn % 2
         if cfg.get("bw_pre_drop", True) and bar["build"] and bar_of(beatpos + 4)["drop"] and not is_photo and not manual:
             fx.append("bw"); s["ref"] += REF["bw"]
         if not fx and lvl != "high" and not is_photo: fx.append("drift"); s["ref"] += REF["drift"]
         s["ref"] = sorted(set(s["ref"]))
         shots.append(s)
+    for kind, key in (("bw", "bw"), ("invert", "invert"), ("whips", "whip")):   # video_6: contrast shots between the main clips
+        for bt in (cfg.get("whips", []) if kind == "whips" else cfg.get("contrast", {}).get(kind, [])):
+            f_ = frame(snap(tbeat(bt))[0]); cand = [s_ for s_ in shots if s_["f0"] >= f_ - 2 and s_["kind"] == "video"]
+            if cand:
+                s_ = cand[0]; s_["fx"] = [x for x in s_["fx"] if x not in ("flash_soft",)] + [key]; s_.pop("dissolve", None); s_["ref"] = sorted(set(s_["ref"] + REF[key]))
     if shots and cfg.get("ending", "flash_cut") == "flash_cut": shots[-1]["fx"].append("end"); shots[-1]["ref"] = sorted(set(shots[-1]["ref"] + REF["end"]))
     # ---- text (only what the config contains) ------------------------------------------------------------------
     texts = []
@@ -247,6 +252,9 @@ def main():
             texts.append({"word": w, "f0": f0, "f1": f1, "style": "red" if w in item.get("red", []) else style,
                           "rot": round(rnd.uniform(-3, 3), 2), "ref": [TEXT_REF.get(style, 4)]})
     graphics = []
+    for bt in cfg.get("wipes", []):   # white split-wipe on the first cut at/after this beat
+        f_ = frame(snap(tbeat(bt))[0]); cand = [s_["f0"] for s_ in shots if s_["f0"] >= f_ - 3 and s_["i"] > 0]
+        if cand: graphics.append({"type": "wipe", "f0": cand[0], "f1": cand[0] + int(0.3 * fps), "args": {}}); [s_.pop("dissolve", None) for s_ in shots if s_["f0"] == cand[0]]
     for item in cfg.get("graphics", []):
         t0_, _ = snap(tbeat(item["at"])); t1_, _ = snap(tbeat(min(item["at"] + item["dur"], nbeats)))
         graphics.append({"type": item["type"], "f0": frame(t0_), "f1": min(frame(t1_), total), "args": item.get("args", {})})

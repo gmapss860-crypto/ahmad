@@ -32,7 +32,7 @@ class Fonts:
         return self.cache[k]
 
 
-def text_layer(F, txt, font, size, fill, track=0.0, shadow=True, stroke=0):
+def text_layer(F, txt, font, size, fill, track=0.0, shadow=True, stroke=0, glow=True):
     """tight RGBA image of one line of text; track = extra letter spacing in px"""
     f = F.get(font, size)
     if track:
@@ -50,6 +50,10 @@ def text_layer(F, txt, font, size, fill, track=0.0, shadow=True, stroke=0):
         put(size * 0.02, size * 0.04, (0, 0, 0, 150)); d = d_bak
         sh = sh.filter(ImageFilter.GaussianBlur(max(1, size * 0.04))); im.alpha_composite(sh)
     put(0, 0, fill + (255,), stroke, (0, 0, 0, 255) if stroke else None)
+    if shadow and fill != INK and glow:   # cinematic bloom behind bright type (reference look)
+        gl = Image.new("RGBA", im.size, (0, 0, 0, 0)); gl.paste(fill + (255,), (0, 0), im.getchannel("A").point(lambda v: 255 if v > 200 else 0))
+        gl = gl.filter(ImageFilter.GaussianBlur(max(2, size * 0.07))); gl.putalpha(gl.getchannel("A").point(lambda v: int(v * 0.75)))
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.alpha_composite(gl); out.alpha_composite(im); im = out
     return im
 
 
@@ -80,7 +84,7 @@ class Element:
 
 def lockup(F, dur, big="OLISE", sub="MICHAEL", script="nonchalant.", number=None):
     w, h = 1080, 760
-    def key(t): return ("a", int(t * 60)) if t < 1.7 else "hold"
+    def key(t): return ("a", int(t * 120)) if t < 1.7 else "hold"
     def draw(t, c):
         # 'MICHAEL' small tracked cream, rule draws on, huge OLISE rises through blur, script overlaps bottom right
         p1 = ease_out((t - 0.00) / 0.55); p2 = ease_out((t - 0.18) / 0.75); p3 = ease_back((t - 0.75) / 0.55)
@@ -104,7 +108,7 @@ def lockup(F, dur, big="OLISE", sub="MICHAEL", script="nonchalant.", number=None
 def kinetic(F, dur, first="MICHAEL", second="OLISE", beat=0.604):
     w, h = 1080, 760
     t2 = beat * 2
-    def key(t): return ("a", int(t * 60)) if t < t2 + 1.0 else "hold"
+    def key(t): return ("a", int(t * 120)) if t < t2 + 1.0 else "hold"
     def draw(t, c):
         p1 = ease_back(t / 0.28); a1 = clamp01(t / 0.12)
         A = text_layer(F, first, "anton", 250, WHITE, stroke=0)
@@ -126,7 +130,7 @@ def kinetic(F, dur, first="MICHAEL", second="OLISE", beat=0.604):
 
 def circled(F, dur, text="17"):
     w, h = 1080, 720
-    def key(t): return ("a", int(t * 60)) if t < 1.2 else "hold"
+    def key(t): return ("a", int(t * 120)) if t < 1.2 else "hold"
     rnd = random.Random(4)
     wob = [rnd.uniform(-1, 1) for _ in range(40)]
     def draw(t, c):
@@ -152,7 +156,7 @@ def circled(F, dur, text="17"):
 def dictionary(F, dur, word="nonchalant", ph="non · sha · lant", pos="adjective", meaning="calm, unbothered, effortlessly at ease.", sign="Olise, 17"):
     w, h = 1080, 1100
     cps = 34.0
-    def key(t): return ("a", int(t * 60)) if t < 2.6 else "hold"
+    def key(t): return ("a", int(t * 120)) if t < 2.6 else "hold"
     def draw(t, c):
         p = ease_out(t / 0.5)
         W_ = text_layer(F, word, "playfair_i", 150, INK, shadow=False)
@@ -181,6 +185,7 @@ def dictionary(F, dur, word="nonchalant", ph="non · sha · lant", pos="adjectiv
             shown = 0
             for i, ln in enumerate(full):
                 part = ln[:max(0, n - shown)]; shown += len(ln) + 1
+                if part and n < len(meaning) + 12 and int(t * 2.5) % 2 == 0 and shown > n: part += '|'
                 if part:
                     L = text_layer(F, part, "playfair", 60, INK, shadow=False); c.alpha_composite(L, (int(540 - F.get("playfair", 60).getlength(ln) / 2 - L.width * 0 - 15), 600 + i * 92))
         sg = clamp01((t - 2.0) / 0.5)
@@ -188,6 +193,123 @@ def dictionary(F, dur, word="nonchalant", ph="non · sha · lant", pos="adjectiv
             S_ = text_layer(F, sign, "script", 120, RED, shadow=False); paste_c(c, S_, 540, 940, alpha=sg)
             sparkle(d, 840, 940, 22 * ease_back(sg), RED)
     return Element("dictionary", 0, 300, w, h, dur, draw, key, fade_in=0.0, fade_out=0.0)
+
+
+
+# ------------------------------------------------------------------------------------------ stills / photo stacks ---
+STILLS = {   # key: (clip, time s, crop (x,y,w,h) as fractions: removes scoreboards / creator names)
+    "A": ("v1", 29.0, (0.06, 0.10, 0.94, 0.86)), "B": ("v1", 3.0, (0.0, 0.15, 1.0, 0.72)),
+    "C": ("v4", 25.8, (0.0, 0.0, 1.0, 0.84)), "D": ("v4", 23.5, (0.12, 0.0, 0.76, 0.76))}
+
+
+def get_still(P, key):
+    import subprocess
+    clip, t, (x, y, w, h) = STILLS[key]; out = P.work / "stills" / f"{key}.png"; out.parent.mkdir(exist_ok=True)
+    if not out.exists():
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", str(P.root / "input/footage" / f"{clip}.mp4"), "-frames:v", "1",
+                        "-vf", f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y}", str(out)], check=True)
+    return Image.open(out).convert("RGB")
+
+
+def framed(P, key, width, border=14, tape=False):
+    im = get_still(P, key); r = width / im.width; im = im.resize((width, int(im.height * r)), Image.LANCZOS)
+    fr = Image.new("RGBA", (im.width + 2 * border, im.height + 2 * border), (246, 243, 236, 255)); fr.paste(im, (border, border))
+    if tape:
+        tp = Image.new("RGBA", (150, 44), (240, 220, 120, 215)); tp = tp.rotate(-4, expand=True)
+        fr2 = Image.new("RGBA", (fr.width, fr.height + 30), (0, 0, 0, 0)); fr2.alpha_composite(fr, (0, 22)); fr2.alpha_composite(tp, (fr.width // 2 - 75, 0)); fr = fr2
+    return fr
+
+
+def with_shadow(layer, rot, blur=22, off=16):
+    layer = layer.rotate(rot, expand=True, resample=Image.BICUBIC)
+    pad = blur * 3; im = Image.new("RGBA", (layer.width + 2 * pad, layer.height + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 170), (pad + 4, pad + off), layer.getchannel("A"))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur))); im.alpha_composite(layer, (pad, pad)); return im
+
+
+def photostack(P, F, dur, beat):
+    """video_1 / video_10 pattern: slanted photos with soft shadow land one after another on top of the clip, slight zoom"""
+    items = [("A", 215, 330, 360, -5, 0.0), ("B", 880, 560, 340, 6, 1.0 * beat), ("C", 235, 790, 340, -3, 2.0 * beat)]
+    imgs = [with_shadow(framed(P, k, w), rot) for k, cx, cy, w, rot, ti in items]
+    last = max(i[5] for i in items) + 0.6
+    def key(t): return ("a", int(t * 120)) if t < last + 0.3 else "hold"
+    def draw(t, c):
+        for img, (k, cx, cy, w, rot, ti) in zip(imgs, items):
+            p = (t - ti) / 0.38
+            if p < 0: continue
+            e = ease_back(p, 1.5); a = clamp01(p * 2.2); z = 1 + 0.035 * clamp01((t - ti) / 1.8)
+            sc = (1.28 - 0.28 * e) * z if p < 1 else z
+            off = (1 - ease_out(p)) * 220 * (1 if rot > 0 else -1)
+            paste_c(c, img, cx + off, cy - (1 - ease_out(p)) * 60, alpha=a, scale=sc, blur=(1 - clamp01(p)) * 6)
+    return Element("photostack", 0, 0, 1080, 1920, dur, draw, key, fade_out=0.3)
+
+
+def profile(P, F, dur, beat):
+    """video_8 pattern: editorial card, still taped on, yellow marker highlight sweeping over the key words"""
+    w, h = 1080, 1500
+    img = with_shadow(framed(P, "D", 600, tape=True), -3, blur=16, off=12)
+    def key(t): return ("a", int(t * 120)) if t < 2.2 else "hold"
+    def draw(t, c):
+        p = ease_back(t / 0.45, 1.3)
+        paste_c(c, img, 540, 430 + (1 - ease_out(t / 0.45)) * 120, alpha=clamp01(t / 0.2), scale=0.85 + 0.15 * p)
+        t1 = clamp01((t - 0.35) / 0.4)
+        H1 = text_layer(F, "MICHAEL OLISE", "anton", 120, INK, track=6, shadow=False); c.alpha_composite(H1.crop((0, 0, max(1, int(H1.width * ease_out(t1))), H1.height)), (int(540 - H1.width / 2), 800))
+        t2 = clamp01((t - 0.7) / 0.35)
+        if t2 > 0:
+            line = text_layer(F, "FC Bayern München  ·  #17", "playfair", 52, INK, shadow=False)
+            lx = int(540 - line.width / 2); ly = 990
+            mk = Image.new("RGBA", c.size, (0, 0, 0, 0)); md = ImageDraw.Draw(mk)
+            x0 = lx + int(line.width * 0.74); x1 = lx + line.width - 10
+            if t > 1.15: md.rounded_rectangle((x0, ly + 30, x0 + int((x1 - x0) * ease_out((t - 1.15) / 0.3)), ly + 86), 6, fill=(255, 226, 40, 205))
+            c.alpha_composite(mk); c.alpha_composite(line.crop((0, 0, max(1, int(line.width * t2)), line.height)), (lx, ly))
+        t3 = ease_back((t - 1.4) / 0.4)
+        if t3 > 0: paste_c(c, text_layer(F, "nonchalant.", "script", 130, RED, shadow=False).rotate(4, expand=True, resample=Image.BICUBIC), 540, 1190, alpha=clamp01(t3), scale=0.8 + 0.2 * t3)
+    return Element("profile", 0, 210, w, h, dur, draw, key, fade_out=0.0)
+
+
+def frameline(P, F, dur, beat):
+    """video_5 pattern: a framed still in the middle of a line of type"""
+    w, h = 1080, 460
+    ph = with_shadow(framed(P, "C", 210, border=10), 5, blur=14, off=10)
+    A = text_layer(F, "OLISE", "anton", 150, WHITE); B = text_layer(F, "17", "anton", 150, RED)
+    gap = 18; tot = A.width + ph.width + B.width + 2 * gap; x0 = (w - tot) / 2
+    def key(t): return ("a", int(t * 120)) if t < 1.0 else "hold"
+    def draw(t, c):
+        pa = ease_back(t / 0.3); pb = ease_back((t - 0.18) / 0.3); pc = ease_back((t - 0.36) / 0.3)
+        y = h / 2
+        paste_c(c, A, x0 + A.width / 2, y + (1 - clamp01(pa)) * 60, alpha=clamp01(t / 0.12), scale=0.7 + 0.3 * pa)
+        paste_c(c, ph, x0 + A.width + gap + ph.width / 2, y, alpha=clamp01((t - 0.18) / 0.12), scale=0.5 + 0.5 * pb)
+        paste_c(c, B, x0 + A.width + ph.width + 2 * gap + B.width / 2, y + (1 - clamp01(pc)) * 60, alpha=clamp01((t - 0.36) / 0.12), scale=0.7 + 0.3 * pc)
+    return Element("frameline", 0, 760, w, h, dur, draw, key, fade_out=0.2)
+
+
+def sticker(P, F, dur, beat):
+    """video_5 pattern: small icon sticker top-left (white die-cut border, football), pops in with a wobble"""
+    w = h = 330
+    def ball():
+        S = 4; im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cx = cy = w * S / 2; R = 112 * S
+        d.ellipse((cx - R - 26 * S, cy - R - 26 * S, cx + R + 26 * S, cy + R + 26 * S), fill=(255, 255, 255, 255))
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(245, 245, 245, 255), outline=INK + (255,), width=5 * S)
+        pent = [(cx + 46 * S * math.cos(math.radians(a - 90)), cy + 46 * S * math.sin(math.radians(a - 90))) for a in range(0, 360, 72)]
+        d.polygon(pent, fill=INK + (255,))
+        for a in range(0, 360, 72):
+            ex, ey = cx + 92 * S * math.cos(math.radians(a - 90)), cy + 92 * S * math.sin(math.radians(a - 90))
+            px, py = cx + 46 * S * math.cos(math.radians(a - 90)), cy + 46 * S * math.sin(math.radians(a - 90))
+            d.line((px, py, ex, ey), fill=INK + (255,), width=5 * S)
+            d.ellipse((ex - 22 * S, ey - 22 * S, ex + 22 * S, ey + 22 * S), fill=INK + (255,))
+        sparkle(d, cx + 128 * S, cy - 118 * S, 30 * S, RED)
+        return im.resize((w, h), Image.LANCZOS)
+    b = ball()
+    def key(t): return ("a", int(t * 120)) if t < 0.8 else "hold"
+    def draw(t, c):
+        p = ease_back(t / 0.35, 2.4); rot = -14 + 10 * math.sin(clamp01(t / 0.8) * 5) * (1 - clamp01(t / 0.8))
+        im = b.rotate(rot, resample=Image.BICUBIC); paste_c(c, with_shadow(im, 0, blur=8, off=6), w / 2, h / 2, alpha=clamp01(t / 0.1), scale=0.3 + 0.7 * p)
+    return Element("sticker", 70, 190, w + 60, h + 60, dur, lambda t, c: draw(t, c), key, fade_out=0.2)
+
+
+def faster(el, sp):
+    d0, k0 = el.draw, el.key
+    el.draw = lambda t, c: d0(t * sp, c); el.key = lambda t: k0(t * sp); return el
 
 
 # ------------------------------------------------------------------------------------------ assets --------------
@@ -233,6 +355,15 @@ def build(P, cfg, sl, W, H, fps, beat):
             chains.append(f"[{n_in}:v]format=rgba,fade=t=in:st=0:d={dur*0.35:.3f}:alpha=1,fade=t=out:st={dur*0.5:.3f}:d={dur*0.5:.3f}:alpha=1,setpts=PTS-STARTPTS+{t0:.4f}/TB[g{gi}]")
             chains.append(f"{last}[g{gi}]overlay=x='{-0.9*W:.1f}+({1.1*W:.1f})*clip((t-{t0:.4f})/{dur:.4f},0,1)':y=0:enable='between(t,{t0:.4f},{t0+dur:.4f})':eof_action=pass[o{gi}]")
             last = f"[o{gi}]"; n_in += 1; continue
+        if typ == "wipe":   # video_7: white split-wipe, two panels slide apart on the cut
+            a_ = t0; pre = 0.04; opn = 0.22
+            for side, nm in ((0, "L"), (1, "R")):
+                inputs += ["-f", "lavfi", "-i", f"color=c=white:s={W//2}x{H}:r={fps}:d={opn+pre+0.2}"]
+                sgn = -1 if side == 0 else 1; base = 0 if side == 0 else W // 2
+                chains.append(f"[{n_in}:v]format=rgba,setpts=PTS-STARTPTS+{a_-pre:.4f}/TB[g{gi}{nm}]")
+                chains.append(f"{last}[g{gi}{nm}]overlay=x='{base}+{sgn}*{W//2}*pow(clip((t-{a_:.4f})/{opn},0,1),2)':y=0:enable='between(t,{a_-pre:.4f},{a_+opn:.4f})':eof_action=pass[o{gi}{nm}]")
+                last = f"[o{gi}{nm}]"; n_in += 1
+            continue
         if typ == "paper":
             png = root / "paper.png"
             if not png.exists(): paper(W, H, S).save(png)
@@ -241,7 +372,8 @@ def build(P, cfg, sl, W, H, fps, beat):
             chains.append(f"{last}[g{gi}]overlay=0:0:enable='between(t,{t0:.4f},{t0+dur:.4f})':eof_action=pass[o{gi}]")
             last = f"[o{gi}]"; n_in += 1; continue
         el = {"lockup": lambda: lockup(F, dur, **g.get("args", {})), "kinetic": lambda: kinetic(F, dur, beat=beat, **g.get("args", {})),
-              "circled": lambda: circled(F, dur, **g.get("args", {})), "dictionary": lambda: dictionary(F, dur, **g.get("args", {}))}[typ]()
+              "circled": lambda: circled(F, dur, **g.get("args", {})), "photostack": lambda: photostack(P, F, dur, beat), "profile": lambda: faster(profile(P, F, dur, beat), 1.6),
+              "frameline": lambda: frameline(P, F, dur, beat), "sticker": lambda: sticker(P, F, dur, beat), "dictionary": lambda: faster(dictionary(F, dur, **g.get("args", {})), 1.6)}[typ]()
         d = root / f"{gi:02d}_{typ}_{g['f0']}"; d.mkdir(exist_ok=True)
         nfr = int(math.ceil(dur * fps)) + 1; cache = {}; made = {}
         ow, oh = int(el.w * S), int(el.h * S)
