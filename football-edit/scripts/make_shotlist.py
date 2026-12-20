@@ -274,6 +274,10 @@ def main():
             lim = pv.get("src_out", last_t + 0.1)
             s_.update(src_name=pv["src_name"], src=pv["src"], src_w=pv["src_w"], src_h=pv["src_h"], src_in=round(min(last_t, lim - 0.03), 3), speed=1.0, freeze=True)
             s_["src_out"] = round(lim, 3); s_["fx"] = [x for x in s_["fx"] if x not in ("whip", "whip_out", "drift")] + ["bw", "punch_big"]; s_.pop("dissolve", None)
+    for kind, bts in cfg.get("scene_grade", {}).items():   # per-scene colour: warm / cool
+        for bt in bts:
+            s_ = shot_at(bt)
+            if s_ and not s_.get("freeze") and "bw" not in s_["fx"]: s_["fx"] = s_["fx"] + [kind]
     for bt in cfg.get("stutter", []):   # impact micro-loop on a drop (first 5 frames repeat twice)
         s_ = shot_at(bt)
         if s_: s_["fx"] = s_["fx"] + ["stutter"]

@@ -153,6 +153,8 @@ def post_chain(s, W, H, d, focus):
               f"avgblur=sizeX={int(W*0.060)}:sizeY=1:enable='gte(t,{d-0.035:.4f})'"]
     if "ca" in fx: f.append("rgbashift=rh=6:bh=-6:enable='lt(t,0.12)'")
     if "invert" in fx: f.append("negate=enable='lt(t,0.05)'")
+    if "cool" in fx: f.append("colorbalance=rs=-0.07:gs=0.0:bs=0.10:rm=-0.05:bm=0.06:rh=-0.03:bh=0.04,eq=saturation=0.92")
+    if "warm" in fx: f.append("colorbalance=rs=0.05:bs=-0.06:rm=0.07:bm=-0.07:rh=0.06:bh=-0.04,eq=saturation=1.08:contrast=1.04")
     if "bw" in fx: f.append("hue=s=0,eq=contrast=1.15:brightness=-0.02")
     br = []
     if "flash" in fx: br.append("0.85*max(0,1-t/0.09)")

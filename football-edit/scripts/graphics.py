@@ -372,6 +372,21 @@ def card_flash(F, dur, word="nonchalant", sub="adjective  ·  calm, unbothered")
     return Element("card", 0, 510, w, h, dur, draw, key, fade_out=0.1)
 
 
+def scoreboard(P, F, dur, beat, t=26.5, tag=0):
+    """real scoreboard crop from the source footage slides in top-left (match context), soft shadow, eased"""
+    import subprocess
+    out = P.work / "stills" / f"sb{tag}.png"; out.parent.mkdir(exist_ok=True)
+    if not out.exists():
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", str(P.root / "work/clips/v1.mp4"), "-frames:v", "1",
+                        "-vf", "crop=iw*0.21:ih*0.115:iw*0.005:ih*0.012,scale=iw*3:-1:flags=lanczos", str(out)], check=True)
+    im = Image.open(out).convert("RGBA"); r = 460 / im.width; im = im.resize((460, int(im.height * r)), Image.LANCZOS)
+    chip = with_shadow(im, 0, blur=14, off=8); w, h = 620, 300
+    def key(tt): return ("a", int(tt * 120)) if tt < 0.4 else "hold"
+    def draw(tt, c):
+        p = ease_out(tt / 0.3); paste_c(c, chip, 60 + chip.width / 2 - (1 - p) * 520, 150, alpha=clamp01(tt / 0.1))
+    return Element("scoreboard", 0, 0, w, h, dur, draw, key, fade_out=0.15)
+
+
 def grid(P, F, dur, beat):
     """video_4 pattern: freeze frame zooms out into a 3x3 wall of moments, then holds for a beat"""
     import subprocess
@@ -460,7 +475,7 @@ def build(P, cfg, sl, W, H, fps, beat):
             chains.append(f"{last}[g{gi}]overlay=0:0:enable='between(t,{t0:.4f},{t0+dur:.4f})':eof_action=pass[o{gi}]")
             last = f"[o{gi}]"; n_in += 1; continue
         el = {"hook": lambda: hook_title(F, dur, **g.get("args", {})), "hook_stack": lambda: hook_stack(P, F, dur, beat), "card": lambda: card_flash(F, dur, **g.get("args", {})),
-              "grid": lambda: grid(P, F, dur, beat), "lockup": lambda: lockup(F, dur, **g.get("args", {})), "kinetic": lambda: kinetic(F, dur, beat=beat, **g.get("args", {})),
+              "grid": lambda: grid(P, F, dur, beat), "scoreboard": lambda: scoreboard(P, F, dur, beat, **g.get("args", {})), "lockup": lambda: lockup(F, dur, **g.get("args", {})), "kinetic": lambda: kinetic(F, dur, beat=beat, **g.get("args", {})),
               "circled": lambda: faster(circled(F, dur, **g.get("args", {})), 1.6), "photostack": lambda: photostack(P, F, dur, beat), "profile": lambda: faster(profile(P, F, dur, beat), 1.6),
               "frameline": lambda: frameline(P, F, dur, beat), "sticker": lambda: sticker(P, F, dur, beat), "dictionary": lambda: faster(dictionary(F, dur, **g.get("args", {})), 1.6)}[typ]()
         d = root / f"{gi:02d}_{typ}_{g['f0']}"; d.mkdir(exist_ok=True)
