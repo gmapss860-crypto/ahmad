@@ -229,6 +229,12 @@ def main():
         if not fx and lvl != "high" and not is_photo: fx.append("drift"); s["ref"] += REF["drift"]
         s["ref"] = sorted(set(s["ref"]))
         shots.append(s)
+    hd = int(round(cfg.get("dissolve", {}).get("high", 0) * fps)); hd -= hd % 2
+    if hd:
+        for s_ in shots:
+            if s_["level"] == "high" and s_["i"] > 0 and s_["kind"] == "video" and "dissolve" not in s_ and s_["frames"] >= 4 * hd \
+               and not set(s_["fx"]) & {"flash_soft", "punch_big", "whip", "invert", "bw", "fadeout", "end"} and s_["i"] < len(shots) - 1:
+                s_["dissolve"] = hd
     for kind, key in (("bw", "bw"), ("invert", "invert"), ("whips", "whip")):   # video_6: contrast shots between the main clips
         for bt in (cfg.get("whips", []) if kind == "whips" else cfg.get("contrast", {}).get(kind, [])):
             f_ = frame(snap(tbeat(bt))[0]); cand = [s_ for s_ in shots if s_["f0"] >= f_ - 2 and s_["kind"] == "video"]

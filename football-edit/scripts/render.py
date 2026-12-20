@@ -170,7 +170,7 @@ def render_segment(P, cfg, sl, s, W, H, fps, photos, hres):
         bx = detect_bars(sp if sp.exists() else s["src"], s["src_in"], d * s["speed"])
         if bx and bx[1] < s["src_h"] * 0.93 and bx[0] >= s["src_w"] * 0.8 and bx[1] > 100: s["crop_pre"] = list(bx)   # real bars only (>=7 % of height)
         s["bars"] = True
-    key = hashlib.md5(json.dumps([s, W, H, cfg.get("focus_x")], sort_keys=True).encode()).hexdigest()[:12]
+    key = hashlib.md5(json.dumps([{k: v for k, v in s.items() if k != "dissolve"}, W, H, cfg.get("focus_x")], sort_keys=True).encode()).hexdigest()[:12]
     final = P.work / "seg" / f"{s['i']:03d}_{key}.mp4"
     if final.exists() and final.stat().st_size > 1000: return final
     final.parent.mkdir(exist_ok=True)
@@ -226,7 +226,7 @@ def assemble(P, sl, segs, W, H, fps, base):
                 lp = shots[i - 1]["frames"]
                 fc = (f"[0:v]trim=start_frame={lp-hh},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop={hh},fps={fps},settb=1/{fps}[a];"
                       f"[1:v]trim=end_frame={hh},setpts=PTS-STARTPTS,tpad=start_mode=clone:start={hh},fps={fps},settb=1/{fps}[b];"
-                      f"[a][b]xfade=transition=fade:duration={2*hh/fps:.5f}:offset=0,format=yuv420p,tpad=stop_mode=clone:stop=3[o]")
+                      f"[a][b]xfade=transition=custom:expr='A*(1-P*P*(3-2*P))+B*(P*P*(3-2*P))':duration={2*hh/fps:.5f}:offset=0,format=yuv420p,tpad=stop_mode=clone:stop=3[o]")
                 t = x.with_suffix(".part.mp4")
                 run(["ffmpeg", "-y", "-v", "error", "-i", segs[i - 1], "-i", segs[i], "-filter_complex", fc, "-map", "[o]", "-frames:v", 2 * hh] + enc + [t])
                 t.replace(x)
