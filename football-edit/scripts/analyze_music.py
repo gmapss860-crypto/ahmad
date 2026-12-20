@@ -152,16 +152,19 @@ def main():
         bars.append({"bar": b, "t": round(float(s), 4), "db": round(float(db_at(s, e)), 2),
                      "low": round(float(db_at(s, e) * 0 + low[int(s * FR):int(e * FR)].sum()), 3)})
     db = np.array([x["db"] for x in bars]); lw = np.array([x["low"] for x in bars])
-    q1, q2 = np.quantile(db, [0.34, 0.67])
+    sm = np.convolve(np.pad(db, 1, mode="edge"), np.ones(3) / 3, "valid")   # 3-bar smoothing: sections, not single bars
+    q1, q2 = np.quantile(sm, [0.34, 0.67]); last_drop = -99
     for i_, b in enumerate(bars):
-        b["level"] = "low" if b["db"] < q1 else ("mid" if b["db"] < q2 else "high")
+        b["db_smooth"] = round(float(sm[i_]), 2)
+        b["level"] = "low" if sm[i_] < q1 else ("mid" if sm[i_] < q2 else "high")
         prev = bars[i_ - 1] if i_ else None
-        b["drop"] = bool(prev and b["level"] == "high" and prev["level"] != "high" and b["db"] - prev["db"] >= 2.0)
+        b["drop"] = bool(prev and b["level"] == "high" and prev["level"] != "high" and sm[i_] - sm[i_ - 1] >= 1.0 and i_ - last_drop >= 8)
+        if b["drop"]: last_drop = i_
         b["build"] = False
     for i_, b in enumerate(bars):  # build = rising energy up to a drop (max 4 bars)
         if b["drop"]:
             j = i_ - 1
-            while j >= 0 and i_ - j <= 4 and (j == 0 or bars[j]["db"] >= bars[j - 1]["db"] - 0.5):
+            while j >= 0 and i_ - j <= 4 and (j == 0 or sm[j] >= sm[j - 1] - 0.5):
                 bars[j]["build"] = True; j -= 1
     silent = []
     sil = rms < 10 ** (-48 / 20); s0 = None

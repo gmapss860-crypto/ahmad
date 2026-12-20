@@ -127,8 +127,17 @@ def post_chain(s, W, H, d, focus):
     ox = f"(iw-{W})*{focus}"; oy = f"(ih-{H})/2"
     if "shake" in fx: ox += "+14*sin(t*95)*pow(max(0,1-t/0.45),2)"; oy += "+10*cos(t*83)*pow(max(0,1-t/0.45),2)"
     if "whip" in fx: ox += f"+{1 if s['i'] % 2 else -1}*{0.12*W:.1f}*pow(max(0,1-t/0.12),2)"
-    f = [f"scale=w='trunc(max({W}/iw,{H}/ih)*iw*({zexpr(fx, d)})/2)*2':h='trunc(max({W}/iw,{H}/ih)*ih*({zexpr(fx, d)})/2)*2':eval=frame:flags=bicubic",
+    nm = s.get("src_name"); pre = []
+    bc = CFG.get("bottom_crop", {}).get(nm, 0)          # removes creator watermarks / UI strips along the bottom edge
+    if bc: pre.append(f"crop=iw:trunc(ih*{1-bc}/2)*2:0:0")
+    for bx in CFG.get("delogo", {}).get(nm, []):           # [x%, y%, w%, h%] of the source frame: creator names / UI bars
+        sw, sh_ = s["src_w"], s["src_h"]
+        x, y, w, h = int(sw * bx[0] / 100), int(sh_ * bx[1] / 100), int(sw * bx[2] / 100), int(sh_ * bx[3] / 100)
+        pre.append(f"delogo=x={max(x,2)}:y={max(y,2)}:w={min(w, sw-x-3)}:h={min(h, sh_-y-3)}")
+    if CFG.get("source_filter", {}).get(nm): pre.append(CFG["source_filter"][nm])
+    f = pre + [f"scale=w='trunc(max({W}/iw,{H}/ih)*iw*({zexpr(fx, d)})/2)*2':h='trunc(max({W}/iw,{H}/ih)*ih*({zexpr(fx, d)})/2)*2':eval=frame:flags=bicubic",
          f"crop={W}:{H}:x='{ox}':y='{oy}'"]
+    if nm and CFG.get("sharpen", 0): f.append(f"unsharp=5:5:{CFG['sharpen']}:5:5:0")
     if "whip" in fx:
         f += ["avgblur=sizeX=81:sizeY=1:enable='lt(t,0.05)'", "avgblur=sizeX=31:sizeY=1:enable='between(t,0.05,0.1)'"]
     if "ca" in fx: f.append("rgbashift=rh=6:bh=-6:enable='lt(t,0.12)'")
@@ -136,6 +145,7 @@ def post_chain(s, W, H, d, focus):
     if "bw" in fx: f.append("hue=s=0,eq=contrast=1.15:brightness=-0.02")
     br = []
     if "flash" in fx: br.append("0.85*max(0,1-t/0.09)")
+    if "flash_soft" in fx: br.append("0.45*max(0,1-t/0.07)")
     if "end" in fx: br.append(f"0.92*clip((t-({d:.4f}-0.067))/0.067,0,1)")
     if br: f.append(f"eq=brightness='{'+'.join(br)}':eval=frame")
     f.append("setsar=1")
@@ -171,12 +181,15 @@ def render_segment(P, cfg, sl, s, W, H, fps, photos, hres):
 
 
 # ------------------------------------------------------------------ main ---------------------------------------
+CFG = {}
+
+
 def main():
     ap = base_parser(__doc__)
     ap.add_argument("--height", type=int, help="1920 (default) or 3840 for 4K; 960 for a quick preview")
     ap.add_argument("--hevc", action="store_true"); ap.add_argument("--preview", action="store_true")
     ap.add_argument("--name", default="football_edit")
-    a = ap.parse_args(); P = Project(a.project); cfg = P.config(); sl = P.load("shotlist.json")
+    a = ap.parse_args(); P = Project(a.project); cfg = P.config(); sl = P.load("shotlist.json"); CFG.update(cfg)
     H = 960 if a.preview else (a.height or cfg.get("height", 1920)); W = int(round(H * 9 / 16 / 2) * 2); fps = sl["fps"]
     photos = sl["photos"]
     with ThreadPoolExecutor(2) as ex:

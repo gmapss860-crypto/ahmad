@@ -24,6 +24,12 @@ docs/            shotlist-sjabloon, CapCut-bouwplan, voorbeeld
 Stap voor stap: `analyze_music.py` → `probe_footage.py` → `prep_clips.py` → `make_shotlist.py` (lees/verander `output/SHOTLIST.md` of `work/shotlist.json`) → `render.py`.
 Als de downbeat verkeerd staat: `analyze_music.py --downbeat 0..3` of `--bpm 128`. Andere delen van het nummer: `start_bar` / `bars` in de config.
 
+## Eigen afgewerkte edits als bron (curated pool)
+Gebruik je bestaande edits (bv. TikTok-downloads) als clipbron: `analyze_refs.py` detecteert de losse shots en transities, `find_watermarks.py`
+(optioneel, `pip install scipy`) vindt vaste watermerken, en in `config/edit.json` kies je onder `"pool"` welke shotnummers gebruikt mogen worden
+(`work/shots_<naam>.json`). `"delogo"` haalt namen/UI weg, `"bottom_crop"`, `"focus_by_clip"` en `"source_filter"` stemmen de bron af.
+De audio van de bronvideo's wordt nooit gebruikt: alleen jouw track in `input/music/`. Zie `docs/TRANSITIONS_LEARNED.md`.
+
 ## Wat is gemeten en getest (synthetische testtrack, 128 BPM, 30 s)
 - Kick-/snare-tijden en beat-raster: mediane fout **0,7 ms**, max 1,2 ms t.o.v. de bekende waarheid.
 - Elke gerenderde cut ligt op het geplande frame (0 frames afwijking) en binnen **7,9 ms** van een beat/halve beat/echte transient.
