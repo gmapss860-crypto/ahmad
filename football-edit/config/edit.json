@@ -1,7 +1,7 @@
 {
  "_readme": "Everything the pipeline is allowed to put on screen lives here. No text is ever invented: if 'texts' is empty there is no text.",
  "start_bar": 0,
- "bars": 27,
+ "bars": 17,
  "height": 1920,
  "fps": 60,
  "seed": 7,
@@ -11,14 +11,14 @@
  "fit": "cover",
  "focus_x": 0.5,
  "grade": {
-  "warm": 0.35,
-  "contrast": 1.07,
-  "saturation": 1.04,
-  "glow": 0.16,
-  "grain": 4,
+  "warm": 0.2,
+  "contrast": 1.08,
+  "saturation": 1.0,
+  "glow": 0.12,
+  "grain": 3,
   "vignette": true
  },
- "ending": "flash_cut",
+ "ending": "fade",
  "font": "assets/fonts/display.ttf",
  "texts": [],
  "_texts_example": [
@@ -45,60 +45,29 @@
  "_texts_styles": "impact | red | lyric | 3d ; at = bar:N | beat:N | drop",
  "pool": {
   "v1": [
-   3,
-   4,
    5,
    8,
-   13,
+   14,
    18
   ],
   "v2": [
    7,
+   8,
    11,
    14,
    15,
    21,
-   22,
-   23,
-   24
+   23
   ],
   "v3": [
-   0,
-   1,
-   2,
-   3,
-   4,
-   5,
-   6,
-   7,
-   8,
-   9,
-   10,
-   11,
-   12,
-   13,
-   14,
-   15,
-   16,
-   17,
-   18,
-   19,
-   20,
-   21,
-   23,
-   24,
-   25,
-   26,
-   27,
-   28,
-   29,
-   30,
-   31,
-   32,
-   33,
-   34,
-   35,
-   36
+   "f1",
+   "f5",
+   "f6",
+   "f10",
+   "f14",
+   "f17",
+   "f20",
+   "f24"
   ],
   "v4": [
    15,
@@ -132,7 +101,10 @@
  },
  "bottom_crop": {},
  "source_filter": {
-  "v2": "colorbalance=rs=-0.05:rm=-0.10:rh=-0.10:bs=0.05:bm=0.10:bh=0.10,eq=saturation=0.85"
+  "v1": "eq=saturation=0.78",
+  "v2": "colorbalance=rs=-0.05:rm=-0.10:rh=-0.10:bs=0.05:bm=0.10:bh=0.10,eq=saturation=0.52",
+  "v3": "eq=saturation=0.5",
+  "v4": "eq=saturation=1.2"
  },
  "sharpen": 0.6,
  "trim_start": 0.06,
@@ -171,5 +143,65 @@
  },
  "focus_by_clip": {
   "v2": 0.58
- }
+ },
+ "tags": {
+  "calm": [
+   "v4:15",
+   "v4:16",
+   "v2:7"
+  ],
+  "hype": [
+   "v2:21",
+   "v2:23",
+   "v4:19",
+   "v4:20",
+   "v4:33",
+   "v4:34",
+   "v4:44",
+   "v4:47",
+   "v4:49",
+   "v3:f1",
+   "v3:f5",
+   "v3:f10",
+   "v3:f14",
+   "v3:f17",
+   "v3:f20"
+  ]
+ },
+ "intro": [
+  {
+   "clip": "v1",
+   "start": 28.4,
+   "end": 30.05,
+   "beats": 4,
+   "speed": 0.7,
+   "fx": [
+    "fadein",
+    "drift"
+   ]
+  },
+  {
+   "clip": "v1",
+   "start": 2.65,
+   "end": 3.37,
+   "beats": 2,
+   "speed": 0.6,
+   "fx": [
+    "drift"
+   ]
+  }
+ ],
+ "outro": [
+  {
+   "clip": "v1",
+   "start": 29.6,
+   "end": 29.9,
+   "beats": 4,
+   "freeze": true,
+   "fx": [
+    "drift",
+    "fadeout"
+   ]
+  }
+ ]
 }

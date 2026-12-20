@@ -41,6 +41,22 @@ def analyse(path, fps):
     return fr, d, lum, shots, trans
 
 
+def fine_shots(path, fps=30):
+    """Colour-histogram cut detection: also catches soft cuts / crossfades that the pixel-diff detector misses."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"fps={fps},scale=64:48,format=rgb24", "-f", "rawvideo", "-"], capture_output=True)
+    a = np.frombuffer(r.stdout, np.uint8); n = len(a) // (64 * 48 * 3); fr = a[: n * 64 * 48 * 3].reshape(n, 48 * 64, 3)
+    hist = np.stack([np.concatenate([np.histogram(f[:, c], bins=12, range=(0, 256))[0] for c in range(3)]) for f in fr]).astype(np.float32)
+    hist /= hist.sum(axis=1, keepdims=True)
+    dist = np.abs(np.diff(hist, axis=0)).sum(axis=1)
+    thr = max(0.28, float(np.median(dist)) * 6)
+    cuts = []
+    for i in np.where(dist > thr)[0]:
+        if not cuts or i + 1 - cuts[-1] > 3: cuts.append(int(i) + 1)
+        elif dist[i] > dist[cuts[-1] - 1]: cuts[-1] = int(i) + 1
+    b = [0] + cuts + [n]
+    return [[x, y] for x, y in zip(b[:-1], b[1:]) if y - x >= 2]
+
+
 def main():
     ap = base_parser(__doc__); ap.add_argument("--fps", type=int, default=30); a = ap.parse_args(); P = Project(a.project)
     for f in P.files("footage", VIDEO_EXT):
@@ -49,7 +65,8 @@ def main():
         for t in trans: types[t["type"]] = types.get(t["type"], 0) + 1
         L = np.array([(e - s) / a.fps for s, e in shots])
         print(f"{f.name}: {len(fr)/a.fps:.1f}s  shots={len(shots)}  mean={L.mean():.2f}s median={np.median(L):.2f}s min={L.min():.2f} max={L.max():.2f}  transitions={types}")
-        P.save(f"shots_{f.stem}.json", {"fps": a.fps, "shots": shots, "transitions": trans, "lum": [round(float(x), 1) for x in lum]})
+        fine = fine_shots(f, a.fps); print(f"   fine detector: {len(fine)} shots (vs {len(shots)})")
+        P.save(f"shots_{f.stem}.json", {"fps": a.fps, "shots": shots, "fine": fine, "transitions": trans, "lum": [round(float(x), 1) for x in lum]})
 
 
 if __name__ == "__main__":

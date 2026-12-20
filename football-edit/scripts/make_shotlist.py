@@ -88,26 +88,52 @@ def main():
     curated = None
     if cfg.get("pool"):
         sources = {}
+        tags = {t: set(v) for t, v in cfg.get("tags", {}).items()}
+        fixed = set()
         for name, idxs in cfg["pool"].items():
             sj = P.load(f"shots_{name}.json"); sfps = sj["fps"]
             clip = next(c for c in clips if c["name"] == name)
             for k in idxs:
-                a_, b_ = sj["shots"][k]; sources[(name, k)] = {"c": clip, "s": a_ / sfps, "e": b_ / sfps, "ptr": a_ / sfps, "name": name, "k": k, "n": 0}
+                if f"{name}:{k}" in fixed: continue
+                a_, b_ = sj["fine"][int(k[1:])] if isinstance(k, str) else sj["shots"][k]; pieces = [[a_, b_]]   # "f6" = fine segment 6
+                if not isinstance(k, str) and (b_ - a_) / sfps > 1.2:   # long shot that hides a soft cut: split on the colour-histogram cuts (pieces >= 0.6 s only)
+                    cand = [[max(x, a_), min(y, b_)] for x, y in sj.get("fine", []) if y > a_ + 1 and x < b_ - 1]; merged = []
+                    for p in cand:
+                        if merged and (p[1] - p[0]) / sfps < 0.6: merged[-1][1] = p[1]
+                        else: merged.append(p)
+                    if len(merged) > 1 and (merged[0][1] - merged[0][0]) / sfps < 0.6: merged[1][0] = merged[0][0]; merged.pop(0)
+                    if len(merged) > 1 and all((p[1] - p[0]) / sfps >= 0.6 for p in merged): pieces = merged
+                for j, (x_, y_) in enumerate(pieces):
+                    sources[(name, k, j)] = {"c": clip, "s": x_ / sfps, "e": y_ / sfps, "ptr": x_ / sfps, "name": name, "k": k, "n": 0}
+        def fixed_slot(item):   # hand-placed shot: {"clip": "v1", "start": 28.4, "end": 30.05, "beats": 4, "speed": 0.7, "freeze": false}
+            clip = next(c for c in clips if c["name"] == item["clip"]); spd = item.get("speed", 1.0)
+            fr = bool(item.get("freeze"))
+            return clip, item["start"], spd, list(item.get("fx", [])), fr, item.get("end", item["start"] + 0.2)
         ts, te = cfg.get("trim_start", 0.06), cfg.get("trim_end", 0.04)
         Q = 4  # quanta per beat -> 16th notes
         qdur = T / Q
         cuts, curated, cur, last_key, last_src = [0], [], 0, None, None
         nq = nbeats * Q
         info = {0: (True, 0.0)}
-        while cur < nq:
+        outro_q = sum(int(x["beats"] * Q) for x in cfg.get("outro", []))
+        def put_fixed(item):
+            nonlocal cur
+            c_, st_, spd_, fx_, fr_, lim_ = fixed_slot(item); d_ = int(item["beats"] * Q)
+            if cur > 0:
+                t, hit = snap(tbeat(cur / Q)); f = frame(t); cuts.append(f); info[f] = (hit, cur / Q)
+            curated.append((c_, st_, spd_, fx_, fr_, lim_)); cur += d_
+        for item in cfg.get("intro", []): put_fixed(item)
+        main_end = nq - outro_q; rewound_at = -1
+        while cur < main_end:
             bar = bar_of(cur / Q); nxt_bar = bar_of(min(cur / Q + 4, nbeats - 1))
             if bar["build"] and nxt_bar["drop"]: d = 2
             elif bar["drop"]: d = 2 if (cur // Q) % 4 in (0, 1) else 4
             elif bar["level"] == "high": d = 8 if int(cur // (4 * Q)) % 4 == 3 else 4
             elif bar["level"] == "mid": d = 4
             else: d = 8
-            d = min(d, nq - cur)
-            if cur == 0: d = max(d, 8)
+            if T > 0.5 and bar["level"] == "high" and not bar["drop"]: d = 8 if int(cur // (4 * Q)) % 4 == 3 else 2   # slow tempo: hype = half-beat cuts
+            d = min(d, main_end - cur)
+            if d < 1: break
             best, bs = None, -1e9
             for key, src in sources.items():
                 nat = src["e"] - src["s"]; ts_, te_ = min(ts, 0.25 * nat), min(te, 0.15 * nat)   # tiny shots keep more of themselves
@@ -115,17 +141,28 @@ def main():
                 avail = src["e"] - te_ - (src["ptr"] + (ts_ if first else 0.0))
                 qmax = int(avail / qdur + (0.4 if first and src["n"] == 0 else 0))
                 if qmax < 1: continue
-                fit = min(qmax, d)
-                sc = -3.0 * (d - fit) - 0.35 * max(0, qmax - d) + rnd.random() * 0.8
+                fit = min(qmax, d); frz = False
+                key_ = f"{src['name']}:{src['k']}"
+                if d >= 8 and qmax < d and key_ in tags.get("calm", ()) and src["n"] == 0 and (src["e"] - src["s"]) >= 0.45:   # calm still-like shot: hold it
+                    fit, frz = d, True
+                d_eff = 1 if (src["e"] - src["s"]) < 2 * qdur else d      # tiny flash shots are meant to be 1/16-note accents
+                sc = -7.0 * (d_eff - min(fit, d_eff)) - (1.0 if frz else 0)
+                want = "calm" if bar["level"] == "low" else ("hype" if bar["level"] == "high" else None)
+                if want and key_ in tags.get(want, ()): sc += 2.5
+                if want == "calm" and key_ in tags.get("hype", ()): sc -= 1.5
+                if want == "hype" and key_ in tags.get("calm", ()): sc -= 1.5
+                sc += 0 - 0.35 * max(0, qmax - d) + rnd.random() * 0.8
                 if src["name"] == last_src: sc -= 2.5
                 if d <= 2 and src["name"] == "v3": sc += 3
-                if d >= 8 and src["name"] == "v1": sc += 1.8
-                sc += 2.2 if src["n"] == 0 else -1.5        # touch every pooled shot before any gets reused
-                if sc > bs: bs, best = sc, (key, src, fit)
-            if best is None:  # pool exhausted -> rewind the shots (second pass, different offsets)
+                if d >= 8 and src["name"] == "v1": sc += 0.0
+                sc += 4.0 if not src.get("seen") else -2.2 * src["n"]   # touch every pooled shot before any gets reused
+                if sc > bs: bs, best = sc, (key, src, fit, frz)
+            if (best is None or best[2] < max(1, d // 2)) and rewound_at != cur:   # pool (nearly) exhausted -> second pass
                 for src in sources.values(): src["ptr"] = src["s"]; src["n"] += 1
+                rewound_at = cur
                 continue
-            key, src, fit = best
+            if best is None: break
+            key, src, fit, frz = best
             nat = src["e"] - src["s"]; ts_, te_ = min(ts, 0.25 * nat), min(te, 0.15 * nat)
             first = src["ptr"] <= src["s"] + 1e-6
             st = src["ptr"] + (ts_ if first else 0.0)
@@ -133,11 +170,13 @@ def main():
             spd = min(1.0, max(0.55, avail / (fit * qdur)))      # a shot a hair too short is played slightly slower, never padded
             if avail > fit * qdur * 2.2 and src["n"] == 0 and first:
                 st += (avail - fit * qdur) * 0.3  # long shot: skip the settle-in, keep the action
-            src["ptr"] = st + fit * qdur * spd; src["n"] += 1; last_src = src["name"]
+            src["ptr"] = st + fit * qdur * spd; src["n"] += 1; src["seen"] = True; last_src = src["name"]
             t, hit = snap(tbeat(cur / Q)); f = frame(t)
             if cur > 0: cuts.append(f); info[f] = (hit, cur / Q)
-            curated.append((src["c"], st, spd))
+            if frz: st = src["s"] + 0.3 * (src["e"] - src["s"]); spd = 1.0     # early in the shot: the end often holds the next scene
+            curated.append((src["c"], st, spd, [], frz, src["e"] - te_))
             cur += fit
+        for item in cfg.get("outro", []): put_fixed(item)
         cuts.append(total)
         cuts = cuts[: len(curated) + 1]; cuts[-1] = total
 
@@ -149,7 +188,7 @@ def main():
         dur = (f1 - f0) / fps; t0 = t_start + f0 / fps
         hitinfo = info.get(f0, (False,)); hit = bool(hitinfo[0]); beatpos = hitinfo[1] if len(hitinfo) > 1 else 0.0
         bar = bar_of(beatpos); lvl = bar["level"]
-        s = {"i": i, "f0": f0, "f1": f1, "frames": f1 - f0, "t": round(t0, 4), "dur": round(dur, 4),
+        extra = []; s = {"i": i, "f0": f0, "f1": f1, "frames": f1 - f0, "t": round(t0, 4), "dur": round(dur, 4),
              "bar": int(beatpos // 4) + 1, "beat": round(beatpos % 4, 2) + 1, "level": lvl, "fx": [], "ref": [], "kick_hit": hit}
         is_photo = use_photo and not curated and lvl == "low" and not bar["drop"] and not bar["build"]
         if is_photo:
@@ -165,23 +204,24 @@ def main():
             slow = cfg.get("slowmo_low_energy", True) and lvl == "low"
             L = dur * (0.5 if slow else 1.0)
             if curated:
-                c, st, spd = curated[i]; slow = False
+                c, st, spd, extra, frz, lim = curated[i]; slow = False; s["freeze"] = frz
             else:
                 c, st, avail, sc = pick(L, want_high, prev_clip)
                 prev_clip = c["name"]; used[c["name"]].append((st, st + min(L, avail)))
                 spd = 0.5 if slow else 1.0
-            s.update(kind="video", src=c["file"], src_name=c["name"], src_in=round(st, 3), speed=round(spd, 3), src_w=c["w"], src_h=c["h"])
+            s.update(kind="video", src=c["file"], src_name=c["name"], src_in=round(st, 3), speed=round(spd, 3), src_w=c["w"], src_h=c["h"], **({"src_out": round(lim, 3)} if curated else {}))
             if slow: s["fx"].append("slowmo"); s["ref"] += REF["slowmo"]
         # effects, driven by the music
-        fx = s["fx"]
-        if i == 0: fx.append("punch_big"); s["ref"] += REF["punch"]
+        fx = s["fx"]; manual = bool(extra)
+        if manual: fx.extend(extra); s["ref"] += REF["drift"] + [9]
+        elif i == 0: fx.append("punch_big"); s["ref"] += REF["punch"]
         elif bar["drop"] and (f0 == min(cuts[1:], key=lambda f: abs(f - frame(bm["downbeats"][bar["bar"]])))):
             fx += ["flash", "invert", "shake", "ca"]; s["ref"] += REF["flash"] + REF["invert"] + REF["shake"]
         elif bar["build"] and i > 0 and not is_photo and (bar_of(beatpos + 4)["drop"] or bar_of(beatpos + 8)["drop"]): fx.append("whip"); s["ref"] += REF["whip"]
         elif hit and lvl in ("mid", "high") and (lvl == "high" or i % 2 == 0):
             fx.append("punch"); s["ref"] += REF["punch"]
             if i % 5 == 0: fx.append("flash_soft"); s["ref"] += REF["flash"]
-        if cfg.get("bw_pre_drop", True) and bar["build"] and bar_of(beatpos + 4)["drop"] and not is_photo:
+        if cfg.get("bw_pre_drop", True) and bar["build"] and bar_of(beatpos + 4)["drop"] and not is_photo and not manual:
             fx.append("bw"); s["ref"] += REF["bw"]
         if not fx and lvl != "high" and not is_photo: fx.append("drift"); s["ref"] += REF["drift"]
         s["ref"] = sorted(set(s["ref"]))
@@ -209,7 +249,8 @@ def main():
             if sh_["kind"] == "video": sec[sh_["src_name"]] = sec.get(sh_["src_name"], 0) + sh_["dur"]
         for name, idxs in cfg["pool"].items():
             sj = P.load(f"shots_{name}.json"); allc = len(sj["shots"])
-            touched = {k for k in idxs if any(sj["shots"][k][0] / sj["fps"] - 0.01 <= x["src_in"] <= sj["shots"][k][1] / sj["fps"] for x in shots if x.get("src_name") == name)}
+            rng = lambda k: sj["fine"][int(k[1:])] if isinstance(k, str) else sj["shots"][k]
+            touched = {k for k in idxs if any(rng(k)[0] / sj["fps"] - 0.01 <= x["src_in"] <= rng(k)[1] / sj["fps"] for x in shots if x.get("src_name") == name)}
             print(f"  {name}: {len(touched)}/{len(idxs)} pooled shots used ({len(touched)/allc:.0%} of all {allc} shots in the video), {sec.get(name,0):.1f}s on screen")
     out = {"fps": fps, "total_frames": total, "t_start": round(t_start, 4), "t_end": round(t_end, 4), "audio": bm["audio"],
            "bpm": bm["bpm"], "shots": shots, "texts": texts, "photos": {p["name"]: p for p in photos}}

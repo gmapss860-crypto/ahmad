@@ -4,7 +4,7 @@
  2. segments concatenated losslessly
  3. one final pass: text drops + grade (warm amber, contrast, glow, vignette, grain) + music mux
 Only your own footage/photos/cutouts are used. Text only comes from config/edit.json."""
-import hashlib, json, math, textwrap
+import hashlib, json, math, re, subprocess, textwrap
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 from common import *
@@ -134,8 +134,9 @@ def post_chain(s, W, H, d, focus):
         sw, sh_ = s["src_w"], s["src_h"]
         x, y, w, h = int(sw * bx[0] / 100), int(sh_ * bx[1] / 100), int(sw * bx[2] / 100), int(sh_ * bx[3] / 100)
         pre.append(f"delogo=x={max(x,2)}:y={max(y,2)}:w={min(w, sw-x-3)}:h={min(h, sh_-y-3)}")
+    if s.get("crop_pre"): pre.append("crop={}:{}:{}:{}".format(*s["crop_pre"]))   # after delogo: its coordinates are in full-frame space
     if CFG.get("source_filter", {}).get(nm): pre.append(CFG["source_filter"][nm])
-    f = pre + [f"scale=w='trunc(max({W}/iw,{H}/ih)*iw*({zexpr(fx, d)})/2)*2':h='trunc(max({W}/iw,{H}/ih)*ih*({zexpr(fx, d)})/2)*2':eval=frame:flags=bicubic",
+    f = pre + [f"scale=w='trunc(max({W}/iw,{H}/ih)*iw*({zexpr(fx, d)})/2)*2':h='trunc(max({W}/iw,{H}/ih)*ih*({zexpr(fx, d)})/2)*2':eval=frame:flags=lanczos",
          f"crop={W}:{H}:x='{ox}':y='{oy}'"]
     if nm and CFG.get("sharpen", 0): f.append(f"unsharp=5:5:{CFG['sharpen']}:5:5:0")
     if "whip" in fx:
@@ -148,23 +149,44 @@ def post_chain(s, W, H, d, focus):
     if "flash_soft" in fx: br.append("0.45*max(0,1-t/0.07)")
     if "end" in fx: br.append(f"0.92*clip((t-({d:.4f}-0.067))/0.067,0,1)")
     if br: f.append(f"eq=brightness='{'+'.join(br)}':eval=frame")
+    if "fadein" in fx: f.append("fade=t=in:st=0:d=0.7")
+    if "fadeout" in fx: f.append(f"fade=t=out:st={max(d-1.0,0):.3f}:d=1.0")
     f.append("setsar=1")
     return ",".join(f)
 
 
+def detect_bars(path, st, length):
+    """Some source shots are letterboxed inside the original edit; find the real picture area of this shot."""
+    out = subprocess.run(["ffmpeg", "-v", "info", "-ss", str(max(st, 0)), "-t", str(max(min(length, 0.3), 0.05)), "-i", str(path),
+                          "-vf", "cropdetect=limit=22:round=2:reset=0", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", out)
+    return tuple(map(int, m[-1])) if m else None
+
+
 def render_segment(P, cfg, sl, s, W, H, fps, photos, hres):
     d = s["frames"] / fps
+    if s["kind"] == "video" and not s.get("freeze") and "bars" not in s:
+        sp = P.work / "clips" / (s["src_name"] + ".mp4")
+        bx = detect_bars(sp if sp.exists() else s["src"], s["src_in"], d * s["speed"])
+        if bx and bx[1] < s["src_h"] * 0.93 and bx[0] >= s["src_w"] * 0.8 and bx[1] > 100: s["crop_pre"] = list(bx)   # real bars only (>=7 % of height)
+        s["bars"] = True
     key = hashlib.md5(json.dumps([s, W, H, cfg.get("focus_x")], sort_keys=True).encode()).hexdigest()[:12]
-    out = P.work / "seg" / f"{s['i']:03d}_{key}.mp4"
-    if out.exists(): return out
-    out.parent.mkdir(exist_ok=True)
+    final = P.work / "seg" / f"{s['i']:03d}_{key}.mp4"
+    if final.exists() and final.stat().st_size > 1000: return final
+    final.parent.mkdir(exist_ok=True)
+    out = final.with_name(final.stem + ".part.mp4")      # written under a temp name: a crashed run can never leave a half segment behind
     enc = ["-frames:v", s["frames"], "-an", "-r", fps, "-c:v", "libx264", "-crf", "10", "-preset", "veryfast", "-pix_fmt", "yuv420p", out]
     focus = cfg.get("focus_by_clip", {}).get(s.get("src_name"), cfg.get("focus_x", 0.5))
     if s["kind"] == "video":
         src = P.work / "clips" / (s["src_name"] + ".mp4")
         src = src if src.exists() else Path(s["src"])
-        vf = f"fps={fps},setpts=PTS/{s['speed']},fps={fps}," + post_chain(s, W, H, d, focus) + ",tpad=stop_mode=clone:stop_duration=2"
-        run(["ffmpeg", "-y", "-v", "error", "-ss", s["src_in"], "-t", d * s["speed"] + 0.5, "-i", src, "-vf", vf] + enc)
+        if s.get("freeze"):   # still-like hold: one frame, slow push-in
+            vf = f"fps={fps},trim=end_frame=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d+1:.2f}," + post_chain(s, W, H, d, focus)
+        else:
+            vf = f"fps={fps},setpts=PTS/{s['speed']},fps={fps}," + post_chain(s, W, H, d, focus) + ",tpad=stop_mode=clone:stop_duration=2"
+        tlen = d * s["speed"] + 0.5
+        if "src_out" in s: tlen = max(0.05, min(tlen, s["src_out"] - s["src_in"]))   # never read into the next scene; last frame is held instead
+        run(["ffmpeg", "-y", "-v", "error", "-ss", s["src_in"], "-t", tlen, "-i", src, "-vf", vf] + enc)
     else:
         card, cut = make_card(P, s, photos, W, H)
         ins = ["-loop", "1", "-framerate", fps, "-t", d + 0.2, "-i", card]
@@ -177,7 +199,10 @@ def render_segment(P, cfg, sl, s, W, H, fps, photos, hres):
             run(["ffmpeg", "-y", "-v", "error"] + ins + ["-filter_complex", fc, "-map", "[o]"] + enc)
         else:
             run(["ffmpeg", "-y", "-v", "error"] + ins + ["-vf", post_chain(s, W, H, d, 0.5)] + enc)
-    return out
+    n = run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", out]).stdout.strip()
+    if n != str(s["frames"]): raise SystemExit(f"shot {s['i']+1}: expected {s['frames']} frames, got {n}")
+    out.replace(final)
+    return final
 
 
 # ------------------------------------------------------------------ main ---------------------------------------
@@ -218,8 +243,8 @@ def main():
     chains.append(f"{last}{tail}[vout]")
     dur = sl["total_frames"] / fps
     inputs += ["-ss", sl["t_start"], "-t", dur, "-i", sl["audio"]]
-    ai = len(sl["texts"]) + 1
-    chains.append(f"[{ai}:a]afade=t=out:st={dur-0.08:.3f}:d=0.08,aresample=48000[aout]")
+    ai = len(sl["texts"]) + 1; fo = 1.4 if cfg.get("ending") == "fade" else 0.08
+    chains.append(f"[{ai}:a]afade=t=out:st={dur-fo:.3f}:d={fo},aresample=48000[aout]")
     codec = ["-c:v", "libx265", "-crf", "19", "-preset", "medium", "-tag:v", "hvc1", "-x265-params", f"vbv-maxrate={60 if H <= 1920 else 120}000:vbv-bufsize={120 if H <= 1920 else 240}000"] if a.hevc else \
             ["-c:v", "libx264", "-crf", "16" if not a.preview else "20", "-preset", "medium" if not a.preview else "veryfast", "-profile:v", "high",
              "-maxrate", f"{60 if H <= 1920 else 120}M", "-bufsize", f"{120 if H <= 1920 else 240}M"]

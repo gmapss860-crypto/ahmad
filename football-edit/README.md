@@ -28,6 +28,10 @@ Als de downbeat verkeerd staat: `analyze_music.py --downbeat 0..3` of `--bpm 128
 Gebruik je bestaande edits (bv. TikTok-downloads) als clipbron: `analyze_refs.py` detecteert de losse shots en transities, `find_watermarks.py`
 (optioneel, `pip install scipy`) vindt vaste watermerken, en in `config/edit.json` kies je onder `"pool"` welke shotnummers gebruikt mogen worden
 (`work/shots_<naam>.json`). `"delogo"` haalt namen/UI weg, `"bottom_crop"`, `"focus_by_clip"` en `"source_filter"` stemmen de bron af.
+Volgorde/verhaal: `"intro"` en `"outro"` (handmatig geplaatste shots met `start`/`end`/`beats`/`speed`/`fx`, bv. fade-in en still met fade-out),
+`"tags"` (calm/hype) sturen welke shots in rustige of drukke delen komen. Kleur: `"source_filter"` brengt elke bron naar dezelfde verzadiging.
+`analyze_refs.py` levert naast `shots` ook `fine` (kleurhistogram, vangt zachte cuts); pool-items zijn oude shotnummers of `"f<n>"` (fijn segment).
+4K: `render.py --height 3840` (Lanczos + lichte verscherping). Dat is een 4K-container: bronnen van 1080p (hier 4:3, uitgesneden naar 9:16) krijgen er geen echt detail bij.
 De audio van de bronvideo's wordt nooit gebruikt: alleen jouw track in `input/music/`. Zie `docs/TRANSITIONS_LEARNED.md`.
 
 ## Wat is gemeten en getest (synthetische testtrack, 128 BPM, 30 s)
