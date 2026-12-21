@@ -333,7 +333,7 @@ def make_sfx(path, cuts, ov):
 
 # ---------------------------------------------------------------------------- main
 def shot_frame(s, frames, sfps, sw, sh, t_loc, dur, punch, sx, sy):
-    clip, t0, nb, sp, fx0, fx1, fy, z0, z1, tint = s
+    clip, t0, nb, sp, fx0, fx1, fy, z0, z1, tint = s[:10]
     u = smooth(t_loc / dur); z = (z0 + (z1 - z0) * u) * (1 + punch)
     bh = sh / z; bw = bh * 9 / 16
     if bw > sw: bw = sw; bh = bw * 16 / 9
@@ -386,7 +386,7 @@ def main():
         w_ = smooth((t - t0) / 0.32); lut_use = lut if prev_lut is None else (prev_lut * (1 - w_) + lut * w_).astype(np.uint8)
         punch, flash, sx, sy = hit_state(t, ev)
         im = shot_frame(s, cur[0], cur[1], cur[2], cur[3], t - t0, d, punch, sx, sy)
-        inv = any(abs(t - k * BEAT) < 0.034 for k in (32, 34)); im = grade(im, lut_use, flash, s[9] == "bw", inv); im = apply_overlays(im, t, ov, cache); im = draw_widget(im, t, wid, bars)
+        inv = len(s) > 10 and s[10] == "inv" and (t - t0) < 0.05; im = grade(im, lut_use, flash, s[9] == "bw", inv); im = apply_overlays(im, t, ov, cache); im = draw_widget(im, t, wid, bars)
         enc.stdin.write(np.asarray(im, np.uint8).tobytes())
     enc.stdin.close(); enc.wait()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-ss", "0.592", "-t", str(TOTAL), "-i", str(ROOT / "input/music/song2.wav"), "-i", str(sfxp),
