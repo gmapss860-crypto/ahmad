@@ -19,15 +19,26 @@ def whoosh(dur=0.4, rng=np.random.default_rng(5)):
     e = np.sin(np.linspace(0, np.pi, n)) ** 3
     return y * e * 0.22
 
-def tick(dur=0.0):
-    return np.zeros(1)
+def tick(dur=0.05, rng=np.random.default_rng(9)):
+    """soft shutter/snap: very short band-limited burst, 600-2800 Hz, low level"""
+    from scipy.signal import butter, sosfilt
+    n = int(dur * SR); y = sosfilt(butter(2, [600, 2800], "bandpass", fs=SR, output="sos"), rng.standard_normal(n))
+    return y * _env(n, 0.002, 22) * 0.35
 
 def make_sfx(sl, out):
     fps = sl["fps"]; dur = sl["total_frames"] / fps; buf = np.zeros(int(dur * SR) + SR)
     def put(t, s, g=1.0):
         i = int(max(t, 0) * SR); buf[i:i + len(s)] += s[:len(buf) - i] * g
-    for g in sl.get("graphics", []):   # exactly ONE dry sub punch, on the drop (the "17" circle)
-        if g["type"] == "circled": put(g["f0"] / fps, thump(), 1.0); break
+    f = 0
+    for s_ in sl["shots"]:   # short air whooshes on the whip cuts (soft, band-limited)
+        if "whip" in s_.get("fx", []): put(f / fps - 0.06, whoosh(0.3), 0.8)
+        f += s_["frames"]
+    drop_done = False
+    for g in sl.get("graphics", []):
+        t = g["f0"] / fps
+        if g["type"] == "circled" and not drop_done: put(t, thump(), 1.0); drop_done = True      # dry sub punch on the drop
+        elif g["type"] == "grid": put(t - 0.04, whoosh(0.45), 0.9); put(t, thump(0.4), 0.8)       # grid zoom-out impact
+        elif g["type"] in ("news", "scoreboard", "hook_stack"): put(t, tick(), 1.0)                # shutter on card/photo landings
     m = np.max(np.abs(buf)); buf = buf / m * 0.9 if m > 0.9 else buf
     pcm = (np.stack([buf, buf], 1)[: int(dur * SR)] * 32767).astype("<i2")
     with wave.open(str(out), "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())

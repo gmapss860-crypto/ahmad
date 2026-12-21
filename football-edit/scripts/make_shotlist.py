@@ -274,9 +274,20 @@ def main():
             lim = pv.get("src_out", last_t + 0.1)
             s_.update(src_name=pv["src_name"], src=pv["src"], src_w=pv["src_w"], src_h=pv["src_h"], src_in=round(min(last_t, lim - 0.03), 3), speed=1.0, freeze=True)
             s_["src_out"] = round(lim, 3); s_["fx"] = [x for x in s_["fx"] if x not in ("whip", "whip_out", "drift")] + ["bw", "punch_big"]; s_.pop("dissolve", None)
-    for s_ in shots:   # swap known dead/dark source frames for a clean one
-        for old, new in cfg.get("swap_src", {}).items():
-            if s_.get("src_name") == old.split("@")[0] and abs(s_.get("src_in", -9) - float(old.split("@")[1])) < 0.05: s_["src_in"] = new
+    def _swap(old, new):   # "clip@t" or "clip@t#n" (nth occurrence) -> "clip@t": may change source clip
+        nth = int(old.split("#")[1]) if "#" in old else 1; oc, ot = old.split("#")[0].split("@"); nc, nt = new.split("@")
+        hits = [x for x in shots if x.get("src_name") == oc and abs(x.get("src_in", -9) - float(ot)) < 0.05]
+        if len(hits) < nth: return
+        tgt = hits[nth - 1]; ref = next((x for x in shots if x.get("src_name") == nc), None)
+        if ref is None: return
+        for k in ("src_name", "src", "src_w", "src_h"): tgt[k] = ref[k]
+        tgt["src_in"] = float(nt); tgt["src_out"] = float(nt) + tgt["frames"] / fps + 0.5
+    for old, new in cfg.get("swap_src", {}).items(): _swap(old, new)
+    fcur = 0   # beat-sync: scale-punch (106% -> 100%) on every bar downbeat cut
+    for s_ in shots:
+        bt0 = fcur / fps / beat_s if False else (fcur / fps) / 0.60404
+        if s_["kind"] == "video" and not s_.get("freeze") and fcur > 0 and abs(bt0 / 4 - round(bt0 / 4)) < 0.03 and not ({"punch", "punch_big", "whip"} & set(s_["fx"])): s_["fx"] = s_["fx"] + ["punch"]
+        fcur += s_["frames"]
     for kind, bts in cfg.get("scene_grade", {}).items():   # per-scene colour: warm / cool
         for bt in bts:
             s_ = shot_at(bt)
