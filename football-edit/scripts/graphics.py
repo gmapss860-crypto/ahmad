@@ -332,15 +332,16 @@ def hook_title(F, dur, sub="MICHAEL", big="OLISE"):
     return Element("hook", 0, 830, w, h, dur, draw, key, fade_out=0.2)
 
 
-def hook_stack(P, F, dur, beat):
+def hook_stack(P, F, dur, beat, fast=False):
     """video_6 / video_10 pattern, kept low on the screen so the face stays free: slanted photos drop in on beats 1-2-3, soft shadow, slow zoom"""
-    items = [("H1", 280, 1390, 420, -6, 0.0), ("H2", 800, 1450, 400, 5, beat), ("H3", 520, 1570, 380, -2, 2 * beat)]
+    sp = 0.5 if fast else 1.0; pop = 0.08 if fast else 0.3
+    items = [("H1", 280, 1390, 420, -3, 0.0), ("H2", 800, 1450, 400, 3, sp * beat), ("H3", 520, 1570, 380, -2, 2 * sp * beat)]
     imgs = [with_shadow(framed(P, k, w), rot) for k, cx, cy, w, rot, ti in items]
     last = max(i[5] for i in items) + 0.5
     def key(t): return ("a", int(t * 120)) if t < last + 0.5 else "hold"
     def draw(t, c):
         for img, (k, cx, cy, w, rot, ti) in zip(imgs, items):
-            p = (t - ti) / 0.3
+            p = (t - ti) / pop
             if p < 0: continue
             e = ease_back(p, 1.6); z = 1 + 0.04 * clamp01((t - ti) / 1.6)
             paste_c(c, img, cx, cy - (1 - ease_out(p)) * 170, alpha=clamp01(p * 2.5), scale=(1.12 - 0.12 * e) * z if p < 1 else z)
@@ -385,6 +386,20 @@ def scoreboard(P, F, dur, beat, t=26.5, tag=0):
     def draw(tt, c):
         p = ease_out(tt / 0.3); paste_c(c, chip, 60 + chip.width / 2 - (1 - p) * 520, 150, alpha=clamp01(tt / 0.1))
     return Element("scoreboard", 0, 0, w, h, dur, draw, key, fade_out=0.15)
+
+
+def collage(P, F, dur, beat):
+    """video_3 pattern: 4 slanted free frames with soft shadow, each drifting at its own speed (parallax) - not a tile wall"""
+    items = [("A", 300, 560, 470, -4, 1.0, (18, -10)), ("D", 800, 760, 440, 3, 0.9, (-22, 8)), ("C", 330, 1150, 520, 2, 1.1, (14, 14)), ("B", 780, 1400, 470, -3, 1.0, (-16, -12))]
+    imgs = [with_shadow(framed(P, k, w), rot) for k, cx, cy, w, rot, z, v in items]
+    def key(t): return ("a", int(t * 120))
+    def draw(t, c):
+        for n, (img, (k, cx, cy, w, rot, z, v)) in enumerate(zip(imgs, items)):
+            ti = n * 0.5 * beat; p = (t - ti) / 0.09
+            if p < 0: continue
+            e = ease_out(p); dt = t - ti
+            paste_c(c, img, cx + v[0] * dt * 3, cy + v[1] * dt * 3, alpha=clamp01(p * 3), scale=(1.12 - 0.12 * e + 0.03 * dt) * z)
+    return Element("collage", 0, 0, 1080, 1920, dur, draw, key, fade_out=0.12)
 
 
 def news(P, F, dur, beat):
@@ -497,7 +512,7 @@ def build(P, cfg, sl, W, H, fps, beat):
             chains.append(f"[{n_in}:v]format=rgba,fade=t=in:st=0:d=0.18:alpha=1,fade=t=out:st={dur-0.2:.3f}:d=0.2:alpha=1,setpts=PTS-STARTPTS+{t0:.4f}/TB[g{gi}]")
             chains.append(f"{last}[g{gi}]overlay=0:0:enable='between(t,{t0:.4f},{t0+dur:.4f})':eof_action=pass[o{gi}]")
             last = f"[o{gi}]"; n_in += 1; continue
-        el = {"hook": lambda: hook_title(F, dur, **g.get("args", {})), "hook_stack": lambda: hook_stack(P, F, dur, beat), "card": lambda: card_flash(F, dur, **g.get("args", {})),
+        el = {"hook": lambda: hook_title(F, dur, **g.get("args", {})), "hook_stack": lambda: hook_stack(P, F, dur, beat, **g.get("args", {})), "collage": lambda: collage(P, F, dur, beat), "card": lambda: card_flash(F, dur, **g.get("args", {})),
               "grid": lambda: grid(P, F, dur, beat), "news": lambda: news(P, F, dur, beat), "scoreboard": lambda: scoreboard(P, F, dur, beat, **g.get("args", {})), "lockup": lambda: lockup(F, dur, **g.get("args", {})), "kinetic": lambda: kinetic(F, dur, beat=beat, **g.get("args", {})),
               "circled": lambda: faster(circled(F, dur, **g.get("args", {})), 1.6), "photostack": lambda: photostack(P, F, dur, beat), "profile": lambda: faster(profile(P, F, dur, beat), 1.6),
               "frameline": lambda: frameline(P, F, dur, beat), "sticker": lambda: sticker(P, F, dur, beat), "dictionary": lambda: faster(dictionary(F, dur, **g.get("args", {})), 1.6)}[typ]()

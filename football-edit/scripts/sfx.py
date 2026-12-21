@@ -38,7 +38,9 @@ def make_sfx(sl, out):
         t = g["f0"] / fps
         if g["type"] == "circled" and not drop_done: put(t, thump(), 1.0); drop_done = True      # dry sub punch on the drop
         elif g["type"] == "grid": put(t - 0.04, whoosh(0.45), 0.9); put(t, thump(0.4), 0.8)       # grid zoom-out impact
-        elif g["type"] in ("news", "scoreboard", "hook_stack"): put(t, tick(), 1.0)                # shutter on card/photo landings
+        elif g["type"] in ("news", "collage"): put(t, tick(), 1.0)
+        elif g["type"] == "hook_stack":
+            for k in range(3): put(t + k * (0.5 if g.get("args", {}).get("fast") else 1.0) * sl["beat_s"], tick(), 1.0)                # shutter on card/photo landings
     m = np.max(np.abs(buf)); buf = buf / m * 0.9 if m > 0.9 else buf
     pcm = (np.stack([buf, buf], 1)[: int(dur * SR)] * 32767).astype("<i2")
     with wave.open(str(out), "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())

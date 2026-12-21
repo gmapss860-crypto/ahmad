@@ -288,6 +288,11 @@ def main():
         bt0 = fcur / fps / beat_s if False else (fcur / fps) / 0.60404
         if s_["kind"] == "video" and not s_.get("freeze") and fcur > 0 and abs(bt0 / 4 - round(bt0 / 4)) < 0.03 and not ({"punch", "punch_big", "whip"} & set(s_["fx"])): s_["fx"] = s_["fx"] + ["punch"]
         fcur += s_["frames"]
+    for bt, new in cfg.get("swap_beat", {}).items():   # replace whatever sits on a beat with a chosen source segment
+        s_ = shot_at(float(bt)); new, _, sp_ = new.partition("x"); nc, nt = new.split("@"); ref = next((x for x in shots if x.get("src_name") == nc), None)
+        if s_ and ref:
+            for k in ("src_name", "src", "src_w", "src_h"): s_[k] = ref[k]
+            s_["src_in"] = float(nt); s_["speed"] = float(sp_) if sp_ else s_["speed"]; s_["src_out"] = float(nt) + s_["frames"] / fps * s_["speed"] + 0.4
     for kind, bts in cfg.get("scene_grade", {}).items():   # per-scene colour: warm / cool
         for bt in bts:
             s_ = shot_at(bt)

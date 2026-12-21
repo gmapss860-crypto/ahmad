@@ -14,7 +14,7 @@
   "warm": 0.25,
   "contrast": 1.1,
   "saturation": 1.0,
-  "halation": 0.55,
+  "halation": 0.35,
   "glow": 0,
   "grain": 3,
   "vignette": true
@@ -188,7 +188,8 @@
    "speed": 1.0,
    "fx": [
     "fadein",
-    "drift"
+    "drift",
+    "bw"
    ]
   },
   {
@@ -221,7 +222,8 @@
    "speed": 0.85,
    "fx": [
     "drift",
-    "fadeout"
+    "fadeout",
+    "lift"
    ]
   }
  ],
@@ -251,14 +253,9 @@
  },
  "graphics": [
   {
-   "type": "hook_stack",
-   "at": 6.2,
-   "dur": 4.6
-  },
-  {
    "type": "hook",
-   "at": 0.2,
-   "dur": 1.9
+   "at": 0.3,
+   "dur": 1.8
   },
   {
    "type": "leak",
@@ -286,7 +283,7 @@
   {
    "type": "circled",
    "at": 40.0,
-   "dur": 2.2
+   "dur": 1.3
   },
   {
    "type": "grid",
@@ -312,15 +309,6 @@
    }
   },
   {
-   "type": "scoreboard",
-   "at": 34,
-   "dur": 1.4,
-   "args": {
-    "t": 10.5,
-    "tag": 2
-   }
-  },
-  {
    "type": "dim",
    "at": 16.2,
    "dur": 1.2,
@@ -332,6 +320,27 @@
    "type": "news",
    "at": 16.2,
    "dur": 1.2
+  },
+  {
+   "type": "hook_stack",
+   "at": 0.0,
+   "dur": 2.6,
+   "args": {
+    "fast": true
+   }
+  },
+  {
+   "type": "dim",
+   "at": 38,
+   "dur": 1.9,
+   "args": {
+    "alpha": 0.5
+   }
+  },
+  {
+   "type": "collage",
+   "at": 38,
+   "dur": 1.9
   }
  ],
  "contrast": {
@@ -371,10 +380,8 @@
  },
  "split_s": 0.16,
  "stutter": [
-  16,
   28,
-  40,
-  52
+  40
  ],
  "ramps": [
   29,
@@ -406,5 +413,8 @@
   "v1@12.014": "v1@24.3",
   "v4@27.56#2": "v1@43.5",
   "v4@28.124": "v1@24.7"
+ },
+ "swap_beat": {
+  "39.5": "v1@4.3x0.45"
  }
 }

@@ -147,6 +147,7 @@ def post_chain(s, W, H, d, focus):
     if nm and CFG.get("sharpen", 0): f.append(f"unsharp=5:5:{CFG['sharpen']}:5:5:0")
     if "ca" in fx: f.append("rgbashift=rh=6:bh=-6:enable='lt(t,0.12)'")
     if "invert" in fx: f.append("negate=enable='lt(t,0.05)'")
+    if "lift" in fx: f.append("eq=gamma=1.18:brightness=0.02")
     if "cool" in fx: f.append("colorbalance=rs=-0.07:gs=0.0:bs=0.10:rm=-0.05:bm=0.06:rh=-0.03:bh=0.04,eq=saturation=0.92")
     if "warm" in fx: f.append("colorbalance=rs=0.05:bs=-0.06:rm=0.07:bm=-0.07:rh=0.06:bh=-0.04,eq=saturation=1.08:contrast=1.04")
     if "bw" in fx: f.append("hue=s=0,curves=all='0/0.02 0.25/0.24 0.5/0.52 0.8/0.84 1/1',eq=contrast=1.08")   # contrast B/W that keeps face detail
@@ -157,7 +158,7 @@ def post_chain(s, W, H, d, focus):
     if "end" in fx: br.append(f"0.92*clip((t-({d:.4f}-0.067))/0.067,0,1)")
     if br: f.append(f"eq=brightness='{'+'.join(br)}':eval=frame")
     if "fadein" in fx: f.append("fade=t=in:st=0:d=0.7")
-    if "fadeout" in fx: f.append(f"fade=t=out:st={max(d-1.0,0):.3f}:d=1.0")
+    if "fadeout" in fx: f.append(f"fade=t=out:st={max(d-0.45,0):.3f}:d=0.45")
     f.append("setsar=1")
     return ",".join(f)
 
