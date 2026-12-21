@@ -5,7 +5,7 @@ Everything is drawn with Pillow into small bbox-cropped PNG sequences (identical
 laid over the picture by FFmpeg. Design space is 1080x1920; output scale S = H/1920."""
 import math, os, random
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 
 CREAM = (237, 227, 194); INK = (20, 18, 16); RED = (222, 34, 30); WHITE = (250, 247, 240)
 
@@ -387,6 +387,23 @@ def scoreboard(P, F, dur, beat, t=26.5, tag=0):
     return Element("scoreboard", 0, 0, w, h, dur, draw, key, fade_out=0.15)
 
 
+def news(P, F, dur, beat):
+    """editorial newspaper flash: newsprint card, halftone B/W still of the player, factual caption only"""
+    cw, ch = 860, 1100; paper_c = (232, 224, 205)
+    base = Image.new("RGBA", (cw, ch), paper_c + (255,)); d_ = ImageDraw.Draw(base)
+    d_.rectangle((24, 24, cw - 24, ch - 24), outline=INK + (255,), width=3); d_.line((24, 120, cw - 24, 120), fill=INK + (255,), width=2)
+    cap = text_layer(F, "FC BAYERN MÜNCHEN  ·  NR. 17", "playfair", 34, INK, track=3, shadow=False); base.alpha_composite(cap, (cw // 2 - cap.width // 2, 52))
+    im = get_still(P, "A").convert("L"); im = ImageEnhance.Contrast(im).enhance(1.35)
+    r = (cw - 90) / im.width; im = im.resize((cw - 90, int(im.height * r)), Image.LANCZOS)
+    base.paste(Image.merge("RGB", (im, im, im)), (45, 150))
+    hl = text_layer(F, "OLISE", "playfair", 190, INK, shadow=False); base.alpha_composite(hl, (cw // 2 - hl.width // 2, 150 + im.height + 20))
+    card = with_shadow(base, -2.0, blur=20, off=14); w, h = 1080, 1500
+    def key(t): return ("a", int(t * 120)) if t < 0.3 else "hold"
+    def draw(t, c):
+        p = ease_out(t / 0.22); paste_c(c, card, 540, 750 + (1 - p) * 90, alpha=clamp01(t / 0.08), scale=0.92 + 0.08 * p)
+    return Element("news", 0, 210, w, h, dur, draw, key, fade_out=0.12)
+
+
 def grid(P, F, dur, beat):
     """video_4 pattern: freeze frame zooms out into a 3x3 wall of moments, then holds for a beat"""
     import subprocess
@@ -481,7 +498,7 @@ def build(P, cfg, sl, W, H, fps, beat):
             chains.append(f"{last}[g{gi}]overlay=0:0:enable='between(t,{t0:.4f},{t0+dur:.4f})':eof_action=pass[o{gi}]")
             last = f"[o{gi}]"; n_in += 1; continue
         el = {"hook": lambda: hook_title(F, dur, **g.get("args", {})), "hook_stack": lambda: hook_stack(P, F, dur, beat), "card": lambda: card_flash(F, dur, **g.get("args", {})),
-              "grid": lambda: grid(P, F, dur, beat), "scoreboard": lambda: scoreboard(P, F, dur, beat, **g.get("args", {})), "lockup": lambda: lockup(F, dur, **g.get("args", {})), "kinetic": lambda: kinetic(F, dur, beat=beat, **g.get("args", {})),
+              "grid": lambda: grid(P, F, dur, beat), "news": lambda: news(P, F, dur, beat), "scoreboard": lambda: scoreboard(P, F, dur, beat, **g.get("args", {})), "lockup": lambda: lockup(F, dur, **g.get("args", {})), "kinetic": lambda: kinetic(F, dur, beat=beat, **g.get("args", {})),
               "circled": lambda: faster(circled(F, dur, **g.get("args", {})), 1.6), "photostack": lambda: photostack(P, F, dur, beat), "profile": lambda: faster(profile(P, F, dur, beat), 1.6),
               "frameline": lambda: frameline(P, F, dur, beat), "sticker": lambda: sticker(P, F, dur, beat), "dictionary": lambda: faster(dictionary(F, dur, **g.get("args", {})), 1.6)}[typ]()
         d = root / f"{gi:02d}_{typ}_{g['f0']}"; d.mkdir(exist_ok=True)

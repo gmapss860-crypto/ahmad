@@ -114,12 +114,12 @@ def make_text(P, cfg, t, W, H):
 # ------------------------------------------------------------------ segments ---------------------------------
 def zexpr(fx, d):
     z = ["1"]
-    if "whip" in fx: z.append("0.13*pow(max(0,1-t/0.12),2)")
-    if "whip_out" in fx: z.append(f"0.13*pow(clip((t-({d:.4f}-0.12))/0.12,0,1),2)")
+    if "whip" in fx: z.append("0.055*pow(max(0,1-t/0.14),2)")
+    if "whip_out" in fx: z.append(f"0.055*pow(clip((t-({d:.4f}-0.14))/0.14,0,1),2)")
     if "drift" in fx: z.append(f"0.035*(3*pow(t/{d:.4f},2)-2*pow(t/{d:.4f},3))")   # eased (smoothstep) push-in
-    if "punch" in fx: z.append("0.12*pow(max(0,1-t/0.14),3)")
-    if "punch_big" in fx: z.append("0.25*pow(max(0,1-t/0.30),3)")
-    if "invert" in fx: z.append("0.20*pow(max(0,1-t/0.20),3)")
+    if "punch" in fx: z.append("0.06*pow(max(0,1-t/0.16),3)")
+    if "punch_big" in fx: z.append("0.12*pow(max(0,1-t/0.30),3)")
+    if "invert" in fx: z.append("0.08*pow(max(0,1-t/0.20),3)")
     return "+".join(z)
 
 
@@ -130,8 +130,8 @@ def post_chain(s, W, H, d, focus):
     ox = f"(iw-{W})*{focus}"; oy = f"(ih-{H})/2"
     if "shake" in fx: ox += f"+{14*K}*sin(t*95)*pow(max(0,1-t/0.45),2)"; oy += f"+{10*K}*cos(t*83)*pow(max(0,1-t/0.45),2)"
     wd = s.get("wd", 1)
-    if "whip" in fx: ox += f"+{wd}*{0.14*W:.1f}*pow(max(0,1-t/0.12),2)"
-    if "whip_out" in fx: ox += f"-{wd}*{0.14*W:.1f}*pow(clip((t-({d:.4f}-0.12))/0.12,0,1),2)"
+    if "whip" in fx: ox += f"+{wd}*{0.05*W:.1f}*pow(max(0,1-t/0.14),2)"
+    if "whip_out" in fx: ox += f"-{wd}*{0.05*W:.1f}*pow(clip((t-({d:.4f}-0.14))/0.14,0,1),2)"
     nm = s.get("src_name"); pre = []
     bc = CFG.get("bottom_crop", {}).get(nm, 0)          # removes creator watermarks / UI strips along the bottom edge
     if bc: pre.append(f"crop=iw:trunc(ih*{1-bc}/2)*2:0:0")
@@ -145,17 +145,12 @@ def post_chain(s, W, H, d, focus):
          f"crop={W}:{H}:x='{ox}':y='{oy}'", f"scale={W0}:{H0}:flags=lanczos"]
     W, H = W0, H0
     if nm and CFG.get("sharpen", 0): f.append(f"unsharp=5:5:{CFG['sharpen']}:5:5:0")
-    if "whip" in fx:
-        f += [f"avgblur=sizeX={int(W*0.060)}:sizeY=1:enable='lt(t,0.035)'", f"avgblur=sizeX={int(W*0.030)}:sizeY=1:enable='between(t,0.035,0.075)'",
-              f"avgblur=sizeX={int(W*0.012)}:sizeY=1:enable='between(t,0.075,0.115)'"]
-    if "whip_out" in fx:
-        f += [f"avgblur=sizeX={int(W*0.012)}:sizeY=1:enable='between(t,{d-0.115:.4f},{d-0.075:.4f})'", f"avgblur=sizeX={int(W*0.030)}:sizeY=1:enable='between(t,{d-0.075:.4f},{d-0.035:.4f})'",
-              f"avgblur=sizeX={int(W*0.060)}:sizeY=1:enable='gte(t,{d-0.035:.4f})'"]
     if "ca" in fx: f.append("rgbashift=rh=6:bh=-6:enable='lt(t,0.12)'")
     if "invert" in fx: f.append("negate=enable='lt(t,0.05)'")
     if "cool" in fx: f.append("colorbalance=rs=-0.07:gs=0.0:bs=0.10:rm=-0.05:bm=0.06:rh=-0.03:bh=0.04,eq=saturation=0.92")
     if "warm" in fx: f.append("colorbalance=rs=0.05:bs=-0.06:rm=0.07:bm=-0.07:rh=0.06:bh=-0.04,eq=saturation=1.08:contrast=1.04")
-    if "bw" in fx: f.append("hue=s=0,eq=contrast=1.15:brightness=-0.02")
+    if "bw" in fx: f.append("hue=s=0,curves=all='0/0.02 0.25/0.24 0.5/0.52 0.8/0.84 1/1',eq=contrast=1.08")   # contrast B/W that keeps face detail
+    if not (fx & {"bw", "warm", "cool"}): f.append("curves=all='0/0.018 0.2/0.225 0.5/0.5 1/1'")   # match clips: lifted shadows, bright kits stay bright
     br = []
     if "flash" in fx: br.append("0.85*max(0,1-t/0.09)")
     if "flash_soft" in fx: br.append("0.45*max(0,1-t/0.07)")
@@ -281,7 +276,7 @@ def main():
     inputs = ["-i", base] + gin
     # grade: deeper blacks (no grey haze), pitch-green pulled back a little, warm highlights, amber halation on the brights only
     gr = [f"eq=contrast={g.get('contrast',1.06)}:saturation={g.get('saturation',1.04)}",
-          "curves=all='0/0 0.05/0.012 0.22/0.165 0.5/0.5 0.82/0.86 1/1'",
+          "curves=all='0/0 0.06/0.04 0.25/0.22 0.5/0.5 0.82/0.85 1/1'",
           f"colorbalance=gs={g.get('green_shadows',-0.03)}:gm={g.get('green_mids',-0.05)}:rs=0.01:bs=0.012:rm={0.05*wm:.3f}:bm={-0.05*wm:.3f}:rh={0.10*wm:.3f}:bh={-0.10*wm:.3f}"]
     tail = ",".join(gr)
     halo = g.get("halation", 0.0)

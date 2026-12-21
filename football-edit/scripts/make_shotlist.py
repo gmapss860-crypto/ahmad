@@ -274,6 +274,9 @@ def main():
             lim = pv.get("src_out", last_t + 0.1)
             s_.update(src_name=pv["src_name"], src=pv["src"], src_w=pv["src_w"], src_h=pv["src_h"], src_in=round(min(last_t, lim - 0.03), 3), speed=1.0, freeze=True)
             s_["src_out"] = round(lim, 3); s_["fx"] = [x for x in s_["fx"] if x not in ("whip", "whip_out", "drift")] + ["bw", "punch_big"]; s_.pop("dissolve", None)
+    for s_ in shots:   # swap known dead/dark source frames for a clean one
+        for old, new in cfg.get("swap_src", {}).items():
+            if s_.get("src_name") == old.split("@")[0] and abs(s_.get("src_in", -9) - float(old.split("@")[1])) < 0.05: s_["src_in"] = new
     for kind, bts in cfg.get("scene_grade", {}).items():   # per-scene colour: warm / cool
         for bt in bts:
             s_ = shot_at(bt)
