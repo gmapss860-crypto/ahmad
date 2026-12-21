@@ -147,6 +147,7 @@ def post_chain(s, W, H, d, focus):
     if nm and CFG.get("sharpen", 0): f.append(f"unsharp=5:5:{CFG['sharpen']}:5:5:0")
     if "ca" in fx: f.append("rgbashift=rh=6:bh=-6:enable='lt(t,0.12)'")
     if "invert" in fx: f.append("negate=enable='lt(t,0.05)'")
+    if s.get("gam"): f.append(f"eq=gamma={s['gam']}")   # adaptive exposure lift for dark scenes
     if "lift" in fx: f.append("eq=gamma=1.18:brightness=0.02")
     if "cool" in fx: f.append("colorbalance=rs=-0.07:gs=0.0:bs=0.10:rm=-0.05:bm=0.06:rh=-0.03:bh=0.04,eq=saturation=0.92")
     if "warm" in fx: f.append("colorbalance=rs=0.05:bs=-0.06:rm=0.07:bm=-0.07:rh=0.06:bh=-0.04,eq=saturation=1.08:contrast=1.04")
@@ -277,7 +278,7 @@ def main():
     inputs = ["-i", base] + gin
     # grade: deeper blacks (no grey haze), pitch-green pulled back a little, warm highlights, amber halation on the brights only
     gr = [f"eq=contrast={g.get('contrast',1.06)}:saturation={g.get('saturation',1.04)}",
-          "curves=all='0/0 0.06/0.04 0.25/0.22 0.5/0.5 0.82/0.85 1/1'",
+          "curves=all='0/0.015 0.06/0.06 0.25/0.25 0.5/0.52 0.82/0.86 1/1'",
           f"colorbalance=gs={g.get('green_shadows',-0.03)}:gm={g.get('green_mids',-0.05)}:rs=0.01:bs=0.012:rm={0.05*wm:.3f}:bm={-0.05*wm:.3f}:rh={0.10*wm:.3f}:bh={-0.10*wm:.3f}"]
     tail = ",".join(gr)
     halo = g.get("halation", 0.0)
@@ -287,7 +288,7 @@ def main():
                  f"colorchannelmixer=rr=0.34:rg=0.33:rb=0.33:gr=0.19:gg=0.18:gb=0.18:br=0.04:bg=0.04:bb=0.04,scale={W}:{H}[hb];[g0][hb]blend=all_mode=screen:all_opacity={halo}")
     glow = g.get("glow", 0.0)
     if glow: tail += f",split=2[h0][h1];[h1]scale=iw/4:ih/4,gblur=sigma=5,scale={W}:{H},eq=brightness=-0.06[hz];[h0][hz]blend=all_mode=screen:all_opacity={glow}"
-    tail += (",vignette=PI/6" if g.get("vignette", True) else "") + (f",noise=alls={g['grain']}:allf=t" if g.get("grain") else "") + ",format=yuv420p"
+    tail += (",vignette=PI/9" if g.get("vignette", True) else "") + (f",noise=alls={g['grain']}:allf=t" if g.get("grain") else "") + ",format=yuv420p"
     chains.append(f"{last}{tail}[vout]")
     dur = sl["total_frames"] / fps
     inputs += ["-ss", sl["t_start"], "-t", dur, "-i", sl["audio"]]

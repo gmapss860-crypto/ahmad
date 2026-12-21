@@ -293,6 +293,13 @@ def main():
         if s_ and ref:
             for k in ("src_name", "src", "src_w", "src_h"): s_[k] = ref[k]
             s_["src_in"] = float(nt); s_["speed"] = float(sp_) if sp_ else s_["speed"]; s_["src_out"] = float(nt) + s_["frames"] / fps * s_["speed"] + 0.4
+    try:   # measured exposure (work/luma.json from the previous render): adaptive per-shot lift of dark scenes
+        import math as _m
+        lum = json.load(open(ROOT / "work/luma.json")) if "ROOT" in globals() else json.load(open("work/luma.json"))
+        for i_, s_ in enumerate(shots):
+            l_ = lum.get(str(i_))
+            if l_ and l_ < 0.30 and s_["kind"] == "video": s_["gam"] = round(min(1.5, _m.log(l_) / _m.log(0.30)), 3)
+    except Exception as e_: print("no luma map:", e_)
     for kind, bts in cfg.get("scene_grade", {}).items():   # per-scene colour: warm / cool
         for bt in bts:
             s_ = shot_at(bt)
