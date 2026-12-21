@@ -4,7 +4,7 @@
  "bars": 17,
  "height": 1920,
  "fps": 120,
- "seed": 7,
+ "seed": 11,
  "intro_style": "photo",
  "slowmo_low_energy": true,
  "bw_pre_drop": true,
@@ -286,11 +286,6 @@
    "dur": 1.3
   },
   {
-   "type": "grid",
-   "at": 59.5,
-   "dur": 1.5
-  },
-  {
    "type": "scoreboard",
    "at": 14,
    "dur": 1.4,
@@ -341,6 +336,19 @@
    "type": "collage",
    "at": 38,
    "dur": 1.9
+  },
+  {
+   "type": "dim",
+   "at": 58.6,
+   "dur": 3.2,
+   "args": {
+    "alpha": 0.55
+   }
+  },
+  {
+   "type": "finale",
+   "at": 58.6,
+   "dur": 3.2
   }
  ],
  "contrast": {
@@ -371,7 +379,7 @@
    24,
    40,
    56,
-   61
+   63.9
   ],
   "split": [
    36,
@@ -415,6 +423,6 @@
   "v4@28.124": "v1@24.7"
  },
  "swap_beat": {
-  "39.5": "v1@4.3x0.45"
+  "39.5": "v1@3.4x0.13"
  }
 }

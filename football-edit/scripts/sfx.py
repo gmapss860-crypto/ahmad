@@ -37,6 +37,10 @@ def make_sfx(sl, out):
     for g in sl.get("graphics", []):
         t = g["f0"] / fps
         if g["type"] == "circled" and not drop_done: put(t, thump(), 1.0); drop_done = True      # dry sub punch on the drop
+        elif g["type"] == "finale":
+            put(t - 0.05, whoosh(0.45), 0.9)
+            for k in range(6): put(t + k * 0.5 * sl["beat_s"], tick(), 1.0)
+            put(t + 5 * 0.5 * sl["beat_s"], thump(0.4), 0.9)
         elif g["type"] == "grid": put(t - 0.04, whoosh(0.45), 0.9); put(t, thump(0.4), 0.8)       # grid zoom-out impact
         elif g["type"] in ("news", "collage"): put(t, tick(), 1.0)
         elif g["type"] == "hook_stack":

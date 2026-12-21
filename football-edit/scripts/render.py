@@ -118,7 +118,7 @@ def zexpr(fx, d):
     if "whip_out" in fx: z.append(f"0.055*pow(clip((t-({d:.4f}-0.14))/0.14,0,1),2)")
     if "drift" in fx: z.append(f"0.035*(3*pow(t/{d:.4f},2)-2*pow(t/{d:.4f},3))")   # eased (smoothstep) push-in
     if "punch" in fx: z.append("0.06*pow(max(0,1-t/0.16),3)")
-    if "punch_big" in fx: z.append("0.12*pow(max(0,1-t/0.30),3)")
+    if "punch_big" in fx: z.append("0.16*pow(max(0,1-t/0.13),3)")
     if "invert" in fx: z.append("0.08*pow(max(0,1-t/0.20),3)")
     return "+".join(z)
 
@@ -129,6 +129,7 @@ def post_chain(s, W, H, d, focus):
     W0, H0 = W, H; W, H = W * K, H * K
     ox = f"(iw-{W})*{focus}"; oy = f"(ih-{H})/2"
     if "shake" in fx: ox += f"+{14*K}*sin(t*95)*pow(max(0,1-t/0.45),2)"; oy += f"+{10*K}*cos(t*83)*pow(max(0,1-t/0.45),2)"
+    if "recoil" in fx: ox += f"+{22*K}*sin(t*120)*pow(max(0,1-t/0.10),2)"; oy += f"+{14*K}*cos(t*104)*pow(max(0,1-t/0.10),2)"   # 1-3 frame kick-back on the hit
     wd = s.get("wd", 1)
     if "whip" in fx: ox += f"+{wd}*{0.05*W:.1f}*pow(max(0,1-t/0.14),2)"
     if "whip_out" in fx: ox += f"-{wd}*{0.05*W:.1f}*pow(clip((t-({d:.4f}-0.14))/0.14,0,1),2)"
@@ -154,7 +155,7 @@ def post_chain(s, W, H, d, focus):
     if "bw" in fx: f.append("hue=s=0,curves=all='0/0.02 0.25/0.24 0.5/0.52 0.8/0.84 1/1',eq=contrast=1.08")   # contrast B/W that keeps face detail
     if not (fx & {"bw", "warm", "cool"}): f.append("curves=all='0/0.018 0.2/0.225 0.5/0.5 1/1'")   # match clips: lifted shadows, bright kits stay bright
     br = []
-    if "flash" in fx: br.append("0.85*max(0,1-t/0.09)")
+    if "flash" in fx: br.append("0.85*max(0,1-t/0.035)")
     if "flash_soft" in fx: br.append("0.45*max(0,1-t/0.07)")
     if "end" in fx: br.append(f"0.92*clip((t-({d:.4f}-0.067))/0.067,0,1)")
     if br: f.append(f"eq=brightness='{'+'.join(br)}':eval=frame")

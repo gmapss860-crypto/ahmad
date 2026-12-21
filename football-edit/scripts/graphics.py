@@ -204,9 +204,10 @@ STILLS = {   # key: (clip, time s, crop (x,y,w,h) as fractions: removes scoreboa
 
 def get_still(P, key):
     import subprocess
-    clip, t, (x, y, w, h) = STILLS[key]; out = P.work / "stills" / f"{key}.png"; out.parent.mkdir(exist_ok=True)
+    clip, t, (x, y, w, h), *rest = STILLS[key]; out = P.work / "stills" / f"{key}.png"; out.parent.mkdir(exist_ok=True)
+    src = P.root / ("work/clips" if rest else "input/footage") / f"{clip}.mp4"
     if not out.exists():
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", str(P.root / "input/footage" / f"{clip}.mp4"), "-frames:v", "1",
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", str(src), "-frames:v", "1",
                         "-vf", f"crop=iw*{w}:ih*{h}:iw*{x}:ih*{y}", str(out)], check=True)
     return Image.open(out).convert("RGB")
 
@@ -388,6 +389,29 @@ def scoreboard(P, F, dur, beat, t=26.5, tag=0):
     return Element("scoreboard", 0, 0, w, h, dur, draw, key, fade_out=0.15)
 
 
+STILLS.update({"F_back": ("v1", 3.5, (0.17, 0.0, 0.66, 1.0), 1), "F_arena": ("v1", 2.12, (0.0, 0.1, 1.0, 0.8), 1), "F_flag": ("v1", 2.37, (0.0, 0.0, 1.0, 1.0), 1),
+               "F_ball": ("v1", 2.45, (0.12, 0.0, 0.76, 1.0), 1), "F_slide": ("v1", 2.55, (0.0, 0.1, 1.0, 0.85), 1)})
+
+
+def finale(P, F, dur, beat):
+    """closing collage: free slanted frames with cream border + soft shadow pop in on the beats (staggered), the whole canvas pulls back
+    125% -> 100% with per-layer parallax; the big #17 anchor lands last"""
+    items = [("F_arena", 300, 440, 470, -4, 0.8), ("F_flag", 800, 380, 400, 3, 0.9), ("F_slide", 270, 1390, 450, -3, 1.0),
+             ("F_ball", 830, 1290, 360, 2.5, 1.0), ("H2", 560, 1650, 400, 1.5, 0.9), ("F_back", 540, 900, 520, -1.5, 1.25)]
+    imgs = [with_shadow(framed(P, k, w, border=12), rot, blur=26, off=18) for k, cx, cy, w, rot, dp in items]
+    step = 0.5 * beat
+    def key(t): return ("a", int(t * 120))
+    def draw(t, c):
+        zc = 1 + 0.25 * (1 - ease_out(t / dur))
+        for n, (img, (k, cx, cy, w, rot, dp)) in enumerate(zip(imgs, items)):
+            ti = n * step; p = (t - ti) / 0.10
+            if p < 0: continue
+            e = ease_out(p); zl = 1 + (zc - 1) * dp
+            sc = zl * (1.18 - 0.18 * e) if n == len(items) - 1 else zl * (1.12 - 0.12 * e)
+            paste_c(c, img, 540 + (cx - 540) * zl, 960 + (cy - 960) * zl, alpha=clamp01(p * 3), scale=sc)
+    return Element("finale", 0, 0, 1080, 1920, dur, draw, key, fade_out=0.06)
+
+
 def collage(P, F, dur, beat):
     """video_3 pattern: 4 slanted free frames with soft shadow, each drifting at its own speed (parallax) - not a tile wall"""
     items = [("A", 300, 560, 470, -4, 1.0, (18, -10)), ("D", 800, 760, 440, 3, 0.9, (-22, 8)), ("C", 330, 1150, 520, 2, 1.1, (14, 14)), ("B", 780, 1400, 470, -3, 1.0, (-16, -12))]
@@ -512,7 +536,7 @@ def build(P, cfg, sl, W, H, fps, beat):
             chains.append(f"[{n_in}:v]format=rgba,fade=t=in:st=0:d=0.18:alpha=1,fade=t=out:st={dur-0.2:.3f}:d=0.2:alpha=1,setpts=PTS-STARTPTS+{t0:.4f}/TB[g{gi}]")
             chains.append(f"{last}[g{gi}]overlay=0:0:enable='between(t,{t0:.4f},{t0+dur:.4f})':eof_action=pass[o{gi}]")
             last = f"[o{gi}]"; n_in += 1; continue
-        el = {"hook": lambda: hook_title(F, dur, **g.get("args", {})), "hook_stack": lambda: hook_stack(P, F, dur, beat, **g.get("args", {})), "collage": lambda: collage(P, F, dur, beat), "card": lambda: card_flash(F, dur, **g.get("args", {})),
+        el = {"hook": lambda: hook_title(F, dur, **g.get("args", {})), "hook_stack": lambda: hook_stack(P, F, dur, beat, **g.get("args", {})), "collage": lambda: collage(P, F, dur, beat), "finale": lambda: finale(P, F, dur, beat), "card": lambda: card_flash(F, dur, **g.get("args", {})),
               "grid": lambda: grid(P, F, dur, beat), "news": lambda: news(P, F, dur, beat), "scoreboard": lambda: scoreboard(P, F, dur, beat, **g.get("args", {})), "lockup": lambda: lockup(F, dur, **g.get("args", {})), "kinetic": lambda: kinetic(F, dur, beat=beat, **g.get("args", {})),
               "circled": lambda: faster(circled(F, dur, **g.get("args", {})), 1.6), "photostack": lambda: photostack(P, F, dur, beat), "profile": lambda: faster(profile(P, F, dur, beat), 1.6),
               "frameline": lambda: frameline(P, F, dur, beat), "sticker": lambda: sticker(P, F, dur, beat), "dictionary": lambda: faster(dictionary(F, dur, **g.get("args", {})), 1.6)}[typ]()

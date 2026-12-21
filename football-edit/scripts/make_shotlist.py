@@ -283,23 +283,35 @@ def main():
         for k in ("src_name", "src", "src_w", "src_h"): tgt[k] = ref[k]
         tgt["src_in"] = float(nt); tgt["src_out"] = float(nt) + tgt["frames"] / fps + 0.5
     for old, new in cfg.get("swap_src", {}).items(): _swap(old, new)
-    fcur = 0   # beat-sync: scale-punch (106% -> 100%) on every bar downbeat cut
-    for s_ in shots:
-        bt0 = fcur / fps / beat_s if False else (fcur / fps) / 0.60404
-        if s_["kind"] == "video" and not s_.get("freeze") and fcur > 0 and abs(bt0 / 4 - round(bt0 / 4)) < 0.03 and not ({"punch", "punch_big", "whip"} & set(s_["fx"])): s_["fx"] = s_["fx"] + ["punch"]
-        fcur += s_["frames"]
-    for bt, new in cfg.get("swap_beat", {}).items():   # replace whatever sits on a beat with a chosen source segment
+    # ---- beat-driven animation: every cut gets the animation that matches the strength of the hit under it ----------
+    try:
+        bj = json.load(open("work/beats.json"))["beats"]
+    except Exception as e_: bj = []; print("no beats.json:", e_)
+    if bj:
+        ons = np.array([o["t"] for o in bj]); cls = [o["class"] for o in bj]; last_flash = -9.0; n_flash = 0; fcur = 0
+        for s_ in shots:
+            ts = fcur / fps; fcur += s_["frames"]
+            if s_["kind"] != "video" or s_.get("freeze") or ts < 0.2: continue
+            k_ = int(np.argmin(np.abs(ons - (ts + t_start)))); near = abs(ons[k_] - (ts + t_start)) < 0.07; c_ = cls[k_] if near else "soft"
+            fx_ = [x for x in s_["fx"] if x not in ("punch", "punch_big", "recoil")]
+            if c_ == "hard":
+                fx_ += ["punch_big", "recoil"]
+                if ts - last_flash > 2.6 and n_flash < 8 and "flash" not in fx_: fx_.append("flash"); last_flash = ts; n_flash += 1
+            elif c_ == "medium": fx_.append("punch")
+            s_["fx"] = fx_; s_["beat_class"] = c_
+    try:   # measured exposure (work/luma.json from the previous render): adaptive per-shot lift of dark scenes
+        import math as _m
+        lum = json.load(open("work/luma_by_src.json"))
+        for i_, s_ in enumerate(shots):
+            l_ = lum.get(f"{s_.get('src_name')}@{round(s_.get('src_in', 0), 1)}") or lum.get(f"{s_.get('src_name')}@*")
+            if l_ and l_ < 0.30 and s_["kind"] == "video": s_["gam"] = round(min(1.5, _m.log(l_) / _m.log(0.30)), 3)
+    except Exception as e_: print("no luma map:", e_)
+    for bt, new in cfg.get("swap_beat", {}).items():   # replace whatever sits on a beat with a chosen source segment ("clip@t" or "clip@txSPEED")
         s_ = shot_at(float(bt)); new, _, sp_ = new.partition("x"); nc, nt = new.split("@"); ref = next((x for x in shots if x.get("src_name") == nc), None)
         if s_ and ref:
             for k in ("src_name", "src", "src_w", "src_h"): s_[k] = ref[k]
             s_["src_in"] = float(nt); s_["speed"] = float(sp_) if sp_ else s_["speed"]; s_["src_out"] = float(nt) + s_["frames"] / fps * s_["speed"] + 0.4
-    try:   # measured exposure (work/luma.json from the previous render): adaptive per-shot lift of dark scenes
-        import math as _m
-        lum = json.load(open(ROOT / "work/luma.json")) if "ROOT" in globals() else json.load(open("work/luma.json"))
-        for i_, s_ in enumerate(shots):
-            l_ = lum.get(str(i_))
-            if l_ and l_ < 0.30 and s_["kind"] == "video": s_["gam"] = round(min(1.5, _m.log(l_) / _m.log(0.30)), 3)
-    except Exception as e_: print("no luma map:", e_)
+            s_["gam"] = 1.2
     for kind, bts in cfg.get("scene_grade", {}).items():   # per-scene colour: warm / cool
         for bt in bts:
             s_ = shot_at(bt)
