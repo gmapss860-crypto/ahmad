@@ -179,7 +179,7 @@ def prep_assets():
     fit(u("c2bf90f5"), "FIT_BOOT", -2.5); fit(u("b22e21d9"), "FIT_POSTER", 1.5); fit(u("9ef7556c"), "FIT_WINGER", -1.5)
     fit(jersey, "FIT_JERSEY", 2.0)
     u("e5544a5d").save(PREP / "TROPHY.png"); base.convert("RGB").save(PREP / "PAPER.png")
-    Image.open(UP / "e507a2e0-image.jpg").convert("RGB").crop((14, 56, 186, 231)).save(PREP / "cover.png")
+    Image.open(UP / "57ae697e-image.jpg").convert("RGB").save(PREP / "cover.png")   # widget cover = the supplied rapper photo
     STILL.update({k: PREP / f"{k}.png" for k in ("S5", "TROPHY", "FIT_BOOT", "FIT_POSTER", "FIT_WINGER", "FIT_JERSEY", "PAPER")})
 
 
@@ -245,6 +245,9 @@ def _dejavu(size, bold=True):
     return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", size)
 
 
+TITLE = "NEMZZZ"
+
+
 def build_widget():
     """bottom-left card (drawn at 3x, downscaled -> crisp): vector Spotify mark, supplied cover, NOW PLAYING / NIGHTS, soft shade for legibility"""
     S = 3; w, h = 760, 470
@@ -263,8 +266,8 @@ def build_widget():
     im.paste(cov, (ox, oy + 68 * S))
     d = ImageDraw.Draw(im); tx = ox + 178 * S
     d.text((tx, oy + 112 * S), "NOW PLAYING", font=_dejavu(30 * S), fill=(250, 247, 240, 255), anchor="lm")
-    f2 = G.Fonts(ROOT).get("playfair", 34 * S); wd = [f2.getlength(c) for c in "NIGHTS"]; x = tx
-    for c, cw in zip("NIGHTS", wd): d.text((x, oy + 168 * S), c, font=f2, fill=(250, 247, 240, 255), anchor="lm"); x += cw + 3 * S
+    f2 = G.Fonts(ROOT).get("playfair", 34 * S); wd = [f2.getlength(c) for c in TITLE]; x = tx
+    for c, cw in zip(TITLE, wd): d.text((x, oy + 168 * S), c, font=f2, fill=(250, 247, 240, 255), anchor="lm"); x += cw + 3 * S
     return im.resize((w, h), Image.LANCZOS)
 
 
