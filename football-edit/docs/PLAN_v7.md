@@ -1,7 +1,7 @@
 # Olise-edit v7: plan
 
 ## Bronnen (gemeten, niet geschat)
-72 unieke bestanden bekeken. Geen enkele bron is 4K-video of 120 fps.
+59 unieke bestanden bekeken: 29 video's, 28 foto's, 1 geluidsopname en 1 systeembestand. Geen enkele bron is 4K-video of 120 fps.
 
 | Groep | Bestanden | Echt formaat | Gebruik |
 |---|---|---|---|
