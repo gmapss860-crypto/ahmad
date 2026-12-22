@@ -1,46 +1,44 @@
-# Olise-edit v7: plan
+# Olise edit v7: timeline
 
-## Bronnen (gemeten, niet geschat)
-59 unieke bestanden bekeken: 29 video's, 28 foto's, 1 geluidsopname en 1 systeembestand. Geen enkele bron is 4K-video of 120 fps.
+Video time = song time. 38.4 s = 6 phrases of 6.4 s, so the end lands on the beat of the start.
 
-| Groep | Bestanden | Echt formaat | Gebruik |
-|---|---|---|---|
-| Beste clips | zwaaien (Bayern), wijzen (Frankrijk) | 1920x1080, 60 fps, 2,0 s en 1,5 s | openingsovergang, close-ups |
-| Goede clips | hoofd omlaag (Bayern) | 1280x720, 60 fps, 4,1 s | rustmoment, slow motion |
-| Man United | 3 doelpunt- en juichclips, 1 vrije trap | 1280x720, 30 fps | doelpunt, juichen (watermerk onderin wegsnijden) |
-| Bayern-actie | verzamelclip van 90 s | 1280x720, 60 fps | dribbels, schoten (zachtste beeld) |
-| Bayern 0-0 | armen over elkaar | 1280x720, 30 fps | portret |
-| Beste foto's | schaal, stil-gebaar rood, zijkant rood, cremekleurig shirt, actie op gras, blik | 1170x1451 tot 1920x1080 | Orbit, Frame Break, Glass Type |
-| Collagefoto's | 9 stuks | tot 1920x2560 | alleen losse vakken zonder tekstbalk |
-| Niet gebruiken als beeld | TikTok-referenties 576p, schermopnames, pinguins, Incredibles | - | alleen inspiratie |
+## Beat map
+- Grid: 0.2 s (150 BPM). 64 % of the measured accent weight falls on it (chance: 11 %). The grid used before (99.756 BPM) reached 17 %; that is why earlier cuts felt loose.
+- Strongest hit of each phrase: 5.8, 12.2, **18.6**, 25.0, 31.4, 37.8 s.
+- Quiet or thin parts: 0–1.6, 4.4–5.4, 7.0–8.0, 10.5–12.2, 30.0–31.4, 36.5–37.8 s. Stutter: 17.2–18.6 s.
+- Regenerate: `scripts/onsets.py`.
 
-## Uit de referenties
-- 1 (zwart-wit / split-lijn): split-lijn en 1 korte omkeerflits, hooguit 2 zwart-witshots.
-- 2 (schilderij-intro): geschilderde achtergrond met losse foto's; hier van je eigen clipbeeld gemaakt.
-- 3 (collage): asymmetrisch vierluik, 1 keer.
-- 4 (lifestyle): straatfoto met pet, juichen en portretten tussen het voetbal.
-- Extra video (auto's en voetbal): alleen het tempo.
-
-## Muziek
-99,756 BPM, 1 beat = 0,601 s. Voorstel: **64 beats = 38,5 s** (16 hele maten), zodat beeld en geluid op een maat lussen.
-Hardste momenten vanaf de start: 9,6 / 11,6 / 13,6 / 16,0 / 18,0 / 18,6 / 19,2 / 20,2 / 22,4 / 24,4 / 28,2 / 30,8 / 32,0 / 33,0 s.
-
-## Tijdlijn
-| Beats | Tijd | Inhoud |
+## Timeline
+| s | picture | how it sits on the music |
 |---|---|---|
-| 0-8 | 0,0-4,8 | Orbit met schaalfoto; zwaaifoto vliegt naar de lens en wordt de echte clip |
-| 8-16 | 4,8-9,6 | snelle wissels, split-lijn, 1 zwart-wit, 1 omkeerflits |
-| 16-24 | 9,6-14,4 | drop op 9,6: Man United-doelpunt en stil-gebaar |
-| 24-30 | 14,4-18,0 | lifestyle, rust, collage |
-| 30-46 | 18,0-27,7 | voetbal: dribbels, schoten, speed ramps; Frame Break op 18,6 |
-| 46-56 | 27,7-33,7 | Glass Type, 1 UI-moment, Doodle op de actiefoto |
-| 56-64 | 33,7-38,5 | laatste juichmoment; camera trekt terug naar de Orbit van beeld 1 |
+| 0–3.2 | Orbit photo circle | small steps on 0.6, 1.6, 2.0, 2.6; the photo reaches the lens on 3.2 and becomes the clip |
+| 3.2–4.6 | Bayern wave (1080p) | held over three hits |
+| 4.6–5.8 | smile, finger to mouth | whip, cut on 5.4 |
+| 5.8–7.0 | OLISE 17 from behind, run | phrase hit, cut on 6.4 |
+| 7.0–8.2 | corner | run-up in the quiet part, ball contact on 8.0 |
+| 8.2–10.2 | chip v Stuttgart | contact on 9.0, shake on 9.6 |
+| 10.2–12.2 | France fist, long quiet close-up | black and white from 11.8, two inverted frames before the hit |
+| 12.2–13.4 | Frame Break on real footage | arms leave the frame on 12.8 |
+| 13.4–14.4 | walk through the stadium | |
+| 14.4–16.0 | collage | one picture per 0.2 s, then a dive into the street photo |
+| 16.0–17.2 | streetwear | |
+| 17.2–18.6 | seven portraits | one per stutter pulse, colour / black and white; split line opens into 18.6 |
+| 18.6–19.8 | shot, Doodle Boil on the ball | contact on 19.2 |
+| 19.8–21.4 | knee slide at the corner flag | held |
+| 21.4–23.0 | shot and net, shirt in the crowd | contact 21.8, net 22.4 |
+| 23.0–24.2 | celebration | held |
+| 24.2–25.6 | dribble and shot v Real Madrid | contact on 25.0, slow after it |
+| 25.6–27.0 | Palace v Manchester United celebrations | |
+| 27.0–28.2 | body feint, slow motion | |
+| 28.2–29.4 | UI World on France clip | brackets lock on 28.8 |
+| 29.4–31.4 | Glass Type | letters land from 29.4 |
+| 31.4–32.0 | arms wide | phrase hit |
+| 32.0–33.6 | tight-angle finish v Real Madrid, Doodle Boil | contact on 32.6 |
+| 33.6–34.6 | shot v Frankfurt | contact on 34.0 |
+| 34.6–36.0 | celebration, three diagonal strips | 35.2, 35.4, 35.6 |
+| 36.0–38.4 | walk away, clip becomes a photo in the circle | the circle move continues into second 0 |
 
-## Export
-2160x3840 op 120 fps. Graphics en camerabewegingen worden echt op die maat en snelheid berekend.
-Videobeeld blijft opgeschaald 720p/1080p met 30 of 60 echte beelden per seconde. Dit is dus geen native 4K/120.
+The Spotify / NOW PLAYING / NEMZZZ card stays bottom left on every frame.
 
-## Tools
-Gebruikt: FFmpeg, Three.js, Playwright, rembg-modellen (lokaal maskeren), video-qa, eigen Python-scripts.
-Bekeken, niet nodig: OpenMontage (vooral betaalde generatoren, AGPL), OpenFilm, HyperFrames, Herk, MotionClone, yt-dlp.
-Niet bereikbaar: Real SFX (botcontrole op de site). Geluiden worden zelf gemaakt.
+## Build
+`scripts/v7/timeline.py` (shots), `edit.py` (picture), `fx.js` + `shoot.mjs` (3D and drawn inserts), `tracks.py` (ball positions), `audio.py` (mix), `render4k.sh`, `check.py`, `smooth.py`. Needs a web server on port 8123 in `work/fx/web`. Sound cues: `docs/SFX_v7.csv`.

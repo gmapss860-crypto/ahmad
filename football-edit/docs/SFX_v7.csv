@@ -1,0 +1,50 @@
+picture time s,sound,level dBFS peak,picture event
+3.25,whoosh,-21,"photo flies to the lens, becomes the clip"
+5.45,whoosh,-21,whip
+5.80,impact,-15,phrase hit / main cut
+7.05,whoosh,-21,whip
+8.00,ball strike,-13,corner kick (ball contact)
+9.00,ball strike,-13,chip (ball contact)
+12.20,impact,-15,phrase hit / main cut
+12.80,paper,-19,arms break out of the frame
+14.45,whoosh,-21,collage opens
+14.40,shutter,-24,collage picture lands
+14.60,shutter,-24,collage picture lands
+14.80,shutter,-24,collage picture lands
+15.00,shutter,-24,collage picture lands
+15.20,shutter,-24,collage picture lands
+15.40,shutter,-24,collage picture lands
+16.05,whoosh,-21,dive into street photo
+17.20,shutter,-23,fast portrait switch
+17.40,shutter,-23,fast portrait switch
+17.60,shutter,-23,fast portrait switch
+17.80,shutter,-23,fast portrait switch
+18.00,shutter,-23,fast portrait switch
+18.20,shutter,-23,fast portrait switch
+18.65,whoosh,-21,split-line opens
+18.40,shutter,-23,fast portrait switch
+18.60,impact,-15,phrase hit / main cut
+18.84,pen,-25,chalk ring round the ball
+19.20,ball strike,-13,shot (ball contact)
+21.80,ball strike,-13,shot (ball contact)
+22.40,net,-20,ball in the net
+25.00,impact,-15,phrase hit / main cut
+25.00,ball strike,-13,shot (ball contact)
+25.65,whoosh,-21,whip
+28.20,ui tick,-26,brackets close
+28.30,ui tick,-26,brackets close
+28.40,ui tick,-26,brackets close
+28.80,ui lock,-22,brackets lock
+29.40,glass,-29,glass letter lands
+29.50,glass,-29,glass letter lands
+29.60,glass,-29,glass letter lands
+29.70,glass,-29,glass letter lands
+29.80,glass,-29,glass letter lands
+31.40,impact,-15,phrase hit / main cut
+32.40,pen,-25,chalk ring round the ball
+32.60,ball strike,-13,shot past the defender (ball contact)
+34.00,ball strike,-13,shot (ball contact)
+34.50,net,-20,ball in the net
+35.25,whoosh,-21,diagonal strips
+37.05,whoosh,-21,clip lifts off to a photo
+37.80,impact,-15,phrase hit / main cut
