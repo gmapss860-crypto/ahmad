@@ -22,7 +22,7 @@ def bgB():
     for y in range(H0):cv[y,470:480+e[y]]=(222,238,246);cv[y,955+e[y]:965]=(48,40,222)
     cv=dots(cv,(205,120,40),17,lambda x,y:np.where(x<.33,np.clip((y-.35)*1.1,0,.8),0));return dots(cv,(90,120,255),17,lambda x,y:np.where(x>.67,np.clip((.7-y)*1.1,0,.8),0))
 # (kind, picture, x, y, height, rotation, enters from) - one lands on every beat
-COLA=[('card','n/arena',300,300,440,-6,'l'),('card','rmknee',1170,285,440,5,'r'),('cut','boot',1130,800,430,-12,'r'),('cut','cream',290,800,600,0,'l'),('cut','v7/trophy',790,600,1010,0,'d')]
+COLA=[('card','n/arena',300,300,440,-6,'l'),('card','rmknee',1170,285,440,5,'r'),('cut','boot',1130,800,430,-12,'r'),('cut','cream',290,850,520,0,'l'),('cut','v7/trophy',790,600,1010,0,'d')]
 COLB=[('card','eiffel',290,350,560,-5,'l'),('card','flag',1165,330,430,5,'r'),('card','n/tricolor',1160,800,380,-4,'r'),('cut','v7/france',690,650,900,0,'d')]
 END=[('cut','rmcap',205,250,400,-6,21.4),('cut','v7/trophy',1235,250,420,5,21.6),('cut','n/control',1290,800,520,8,21.8),('cut','wosmile',190,625,300,5,22.0)]
 class R(edit11.R):
@@ -53,15 +53,15 @@ class R(edit11.R):
         """picture prepared once: cut-out with a paper edge, or a white-framed print"""
         k=('st',n,h,kind)
         if k not in s.ph:
-            H=h*s.S;im=s.photo(n)
+            H=h*s.S;im=s.photo(n);lim=round(im.shape[0]*{'cream':.74,'eiffel':.80}.get(n,1));im=im[:lim]      # keep the maker's name out of the picture
             if kind=='cut':
-                m=s.mask(n);ys,xs=np.where(m>40);y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1;im=im[y0:y1,x0:x1];m=m[y0:y1,x0:x1];q=H/im.shape[0];ip=3 if q<1 else 4
+                m=s.mask(n)[:lim];ys,xs=np.where(m>40);y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1;im=im[y0:y1,x0:x1];m=m[y0:y1,x0:x1];q=H/im.shape[0];ip=3 if q<1 else 4
                 im=cv2.resize(im,None,fx=q,fy=q,interpolation=ip);m=cv2.resize(m,im.shape[1::-1],interpolation=ip);e=max(2,round((9 if h>450 else 6)*s.S));p=e+4
                 im=cv2.copyMakeBorder(im,p,p,p,p,1);m=cv2.copyMakeBorder(m,p,p,p,p,0)
                 o=cv2.GaussianBlur(cv2.dilate(m,cv2.getStructuringElement(2,(2*e+1,2*e+1))),(0,0),.8);a=m[...,None]/255.;rgb=im*a+np.array([236,246,250])*(1-a);s.ph[k]=(rgb.astype('u1'),o)
             else:
-                w=H*1.22;ih,iw=im.shape[:2];cy={'rmknee':.42,'eiffel':.36}.get(n,.5)
-                if n=='eiffel':w=H*.72
+                w=H*1.22;ih,iw=im.shape[:2];cy={'rmknee':.42,'eiffel':.5}.get(n,.5)
+                if n=='eiffel':w=H*.74
                 k2=min(iw/w,ih/H);cw,ch=int(w*k2),int(H*k2);x=(iw-cw)//2;y=int(np.clip(cy*ih-ch/2,0,ih-ch));im=cv2.resize(im[y:y+ch,x:x+cw],(round(w),round(H)),interpolation=3);b=round(13*s.S)
                 im=cv2.copyMakeBorder(im,b,b,b,b,0,value=(236,246,250));s.ph[k]=(im,np.full(im.shape[:2],255,'u1'))
         return s.ph[k]
