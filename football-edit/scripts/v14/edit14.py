@@ -13,11 +13,12 @@ edit12.COLA=[('card','n/arena',300,330,410,-3,'l'),('card','rmknee',1140,330,410
 edit12.COLB=[('card','eiffel',290,390,540,-3,'l'),('card','n/tricolor',1155,370,410,3,'r'),('cut','v7/france',700,685,880,0,'d')]
 class R(edit13.R):
     cut=None
+    def srcdir(s):return f'work/v14/src/{round(s.cut*10)}'
     def smooth(s,n,ts,lo,hi):
         """even motion: real frames on their true clock, in between moved from both sides"""
         k=('q',n,round(lo,3))
         if k not in s.seq:
-            s.seq.clear();d=f'work/v14/src/{round(s.cut*10)}'
+            s.seq.clear();d=s.srcdir()
             if n in('c1.mov','c4.mov'):
                 F,t=sr.load(n,lo,hi);s.seq[k]=(lambda j,F=F:F[j],t,{},{})
             else:

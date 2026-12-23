@@ -4,9 +4,9 @@ H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H);import timelin
 sys.modules['timeline12']=timeline13;sys.path.insert(0,H+'/../v12');import edit12
 from edit12 import edit10,cv2,np,mix,back,io,SHOTS,D,AW,AH,text
 import wave
-def envelope():
+def envelope(p='input/music/song2.wav'):
     """bass energy of the song itself, 0..1 at 60 fps: drives the picture so the beat is visible without sound"""
-    w=wave.open('input/music/song2.wav');sr,ch=w.getframerate(),w.getnchannels();x=np.frombuffer(w.readframes(int(sr*(D+1))),'<i2').reshape(-1,ch).mean(1).astype('f4');n=sr//60;N=int(D*60)+2
+    w=wave.open(p);sr,ch=w.getframerate(),w.getnchannels();x=np.frombuffer(w.readframes(int(sr*(D+1))),'<i2').reshape(-1,ch).mean(1).astype('f4');n=sr//60;N=int(D*60)+2
     e=[]
     for i in range(N):
         s=x[i*n:i*n+2048];s=np.pad(s,(0,2048-len(s)));f=np.abs(np.fft.rfft(s*np.hanning(2048)));q=np.fft.rfftfreq(2048,1/sr);e.append(f[(q>35)&(q<150)].sum())
