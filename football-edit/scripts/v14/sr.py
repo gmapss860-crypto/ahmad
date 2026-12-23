@@ -8,10 +8,13 @@ def load(f,a,b,pad=3):
         ok,x=c.read()
         if not ok:break
         F.append(x);L.append(cv2.resize(G(x),(320,180),interpolation=3).astype('f4'))
-    d=np.array([np.abs(L[i]-L[i-1]).mean() for i in range(1,len(L))]);th=max(.35*np.median(d),.15);U=[0]+[i for i in range(1,len(F)) if d[i-1]>th]
+    d=np.array([np.abs(L[i]-L[i-1]).mean() for i in range(1,len(L))]);th=max(.35*np.percentile(d,80),.15);U=[0]+[i for i in range(1,len(F)) if d[i-1]>th]
     t=np.array([(i0+i)/fps for i in U]);n=len(t);w=9;x=np.arange(n);te=t.copy()
     for i in range(n):                                              # repeated frames sit off beat in time: put the real ones back on an even clock
         q=slice(max(0,i-w),min(n,i+w+1));k=np.polyfit(x[q],t[q],1);te[i]=np.polyval(k,i)
+    if f=='c5.mov':                                                 # 50 pictures/s sampled at 30: steps of 40, 40, 20 ms stored as 33, 33, 33
+        e=np.array([d[i-1] for i in U[1:]]);h=np.array([20 if e[i]<.78*e[max(0,i-2):i+3].max() else 40 for i in range(len(e))]);q=np.r_[0,np.cumsum(h)]/1000.
+        te=te+np.clip((q-np.polyval(np.polyfit(te,q,1),te))/np.polyfit(te,q,1)[0],-.03,.03)
     return [F[i] for i in U],te
 D=None
 def flow(a,b,q=.5,preset=1):
