@@ -59,7 +59,7 @@ class R(edit13.R):
             if keep is not None:o['drop']=keep
         if t0 is not None and 0<=T-t0+1e-6<.32:
             q=(1-(T-t0)/.32)**3;z=1+.055*q
-            if q>.04:im=cv2.warpAffine(im,np.float32([[z,0,s.W*(1-z)/2],[0,z,s.H*(1-z)/2]]),(s.W,s.H),flags=1);im=s.zblur(im,.05*q)
+            if q>.04:im=cv2.warpAffine(im,np.float32([[z,0,s.W*(1-z)/2],[0,z,s.H*(1-z)/2]]),(s.W,s.H),flags=1);im=s.zblur(im,.012*q)
             g=cv2.GaussianBlur(cv2.resize(im,(240,180),interpolation=3),(0,0),9);im=cv2.addWeighted(im,1,cv2.resize(g,(s.W,s.H)),.22*q,0)                     # short warm glow
         return im
     def photo_drop(s,sh,T):return s.still(sh,T)
