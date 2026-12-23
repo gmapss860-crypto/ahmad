@@ -10,6 +10,10 @@ edit13.ENV=E*.9
 edit13.END=[('rmcap',215,215,370,300,28.8),('n/beret',1225,215,370,300,29.2),('v7/trophy',1225,840,370,300,29.4),('n/panther',215,560,370,260,29.4)]
 class R(edit14.R):
     def srcdir(s):return 'work/v17/src/'+s.seg
+    def photo(s,n):
+        if n[:2]!='m/':return super().photo(n)
+        if n not in s.ph:s.ph[n]=cv2.imread(f'work/v17/ph/{n[2:]}.jpg')
+        return s.ph[n]
     def leak(s,u,k,side):
         """warm light leak like film running out: comes in from one side"""
         yy,xx=np.mgrid[0:90,0:120].astype('f4');x=xx/120 if side else 1-xx/120;y=yy/90
