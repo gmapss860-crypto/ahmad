@@ -2,7 +2,9 @@
 import sys,os,subprocess
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
 import importlib.util as iu
-from timeline8 import SHOTS,D
+if os.environ.get('TL')=='9':sys.path.insert(0,H+'/../v9');from timeline9 import SHOTS,D
+else:from timeline8 import SHOTS,D
+POP=.05 if os.environ.get('TL')=='9' else 0        # v9: every shot lands with a small push on its beat
 sp=iu.spec_from_file_location('v7edit',H+'/../v7/edit.py');v7=iu.module_from_spec(sp);sp.loader.exec_module(v7)
 import cv2,numpy as np
 cl,mix,out,back,io=v7.cl,v7.mix,v7.out,v7.back,v7.io
@@ -45,6 +47,11 @@ class R(v7.R):
     def clip(s,sh,T):
         o=sh[6]
         if 'zk' in o:ts=float(np.interp(T,*zip(*sh[4])));sh=sh[:6]+(dict(o,z=float(np.interp(ts,*zip(*o['zk'])))),)
+        if POP:
+            z=o.get('z',1)
+            if 'steps' in o:
+                k=[x for x in o['steps'] if x[0]<=T+1e-6][-1];z=k[1];a,b,q=o['zend'];z=mix(z,q,io((T-a)/(b-a)))*(1+.03*np.exp(-(T-k[0])/.09))
+            sh=sh[:6]+(dict(o,z=z*(1+POP*np.exp(-(T-sh[0])/.09))),)
         return super().clip(sh,T)
     def crop(s,*a,**k):
         im=super().crop(*a,**k);q=s.o.get('soft')
@@ -52,6 +59,8 @@ class R(v7.R):
     def base(s,sh,T):
         s.o=sh[6];s.lk=s.o['look']
         if sh[2]=='cards':return s.cards(sh,T)
+        if POP and sh[2]=='photo':
+            cx,cy,a,b=sh[5];k=1+POP*np.exp(-(T-sh[0])/.06);sh=sh[:5]+((cx,cy,a*k,b*k),sh[6])
         im=super().base(sh,T);return s.tone(im) if sh[2]=='photo' else im
     def frame(s,T,widget=True):
         sh=next(x for x in SHOTS if x[0]-1e-6<=T<x[1]-1e-6);im=s.base(sh,T);o=sh[6]
