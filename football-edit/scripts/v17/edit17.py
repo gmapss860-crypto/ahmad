@@ -7,7 +7,7 @@ from timeline17 import MAIN,DROPS
 E=edit13.envelope('work/v17/song.wav');v=0
 for i in range(len(E)):v+=(E[i]-v)*(.6 if E[i]>v else .18);E[i]=v
 edit13.ENV=E*.9
-edit13.END=[('rmcap',215,215,370,300,28.8),('n/beret',1225,215,370,300,29.0),('v7/trophy',1225,840,370,300,29.2),('n/panther',215,560,370,260,29.4)]
+edit13.END=[('rmcap',215,215,370,300,28.8),('n/beret',1225,215,370,300,29.2),('v7/trophy',1225,840,370,300,29.4),('n/panther',215,560,370,260,29.4)]
 class R(edit14.R):
     def srcdir(s):return 'work/v17/src/'+s.seg
     def leak(s,u,k,side):
@@ -29,6 +29,8 @@ class R(edit14.R):
             L=s.leak(u,(.72 if big else .5)*q,DROPS.index(d)%2);a=im.astype('f4');im=(255-(255-a)*(255-L)/255).clip(0,255).astype('u1')
             z=1+(.07 if big else .04)*q
             if sh[2] in('photo','slide'):im=cv2.warpAffine(im,np.float32([[z,0,s.W*(1-z)/2],[0,z,s.H*(1-z)/2]]),(s.W,s.H),flags=1)
+        if sh[1]-sh[0]>.3 and sh[0]>0 and T-sh[0]<.2 and sh[0] not in DROPS and not sh[6].get('frame'):      # soft punch: the picture lands on the hit
+            z=1+.055*(1-(T-sh[0])/.2)**2;im=cv2.warpAffine(im,np.float32([[z,0,s.W*(1-z)/2],[0,z,s.H*(1-z)/2]]),(s.W,s.H),flags=1)
         fr=sh[6].get('frame')
         if fr and T<fr[1]:                                                        # small rounded screen that opens to full on the beat
             u=(T-fr[0])/(fr[1]-fr[0]);k=.80+.03*u if u<.6 else .82+.18*(1-(1-(u-.6)/.4)**3);w,h=round(s.W*k),round(s.H*k);r=round(70*s.S*(1-k)/.2);m=np.zeros((s.H,s.W),'u1');x,y=(s.W-w)//2,(s.H-h)//2

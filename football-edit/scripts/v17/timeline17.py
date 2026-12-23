@@ -1,13 +1,15 @@
-"""v17 (30 s), original song, a different picture every 0.1 s: every drop of the song starts a burst of pictures, clips run between the drops and end on the next one."""
+"""v17 (30 s), original song. Rhythm copied from the example edit: one new shot on every real drum hit (HITS, measured in the song).
+Drops get a burst of pictures that starts on one hit and ends exactly on the next."""
 import os,sys
 D=30.0
 MAIN=(5.8,12.2,18.6,25.0,28.2);DROPS=(1.6,2.6)+tuple(sorted(MAIN+(9.0,15.4,21.8)))
+HITS=(0,.6,1.6,2.2,2.6,3.8,4.6,5.4,5.8,6.4,7.0,8.0,8.6,9.0,9.6,10.2,10.8,11.8,12.2,12.8,13.4,14.4,15.0,15.4,16.6,17.2,18.0,18.2,18.6,19.2,19.8,20.8,21.4,21.8,22.4,23.0,23.8,24.2,24.6,25.0,25.6,26.2,27.2,27.8,28.2,28.8,29.4)
 SHOTS=[]
 # source ranges: file, from, to, crop track, zoom, vertical, enhanced earlier in v14
-SEG=dict(knee=('n1.mp4',40.74,41.80,[(40,.5),(42,.5)],1.12,1),kick=('n1.mp4',15.3,16.3,[(15,.45),(15.4,.46),(16.4,.40)],1.0,.5),drib=('n1.mp4',50.1,51.9,[(49.5,.53),(50.5,.58),(51,.62),(51.62,.55),(52.3,.52)],1.16,1),
- stut=('n1.mp4',18.5,20.12,[(18.4,.42),(19.13,.46),(19.95,.56)],1.0,.5),walk=('n1.mp4',44.98,45.98,[(45,.60),(46.1,.62)],1.16,1),rm=('n1.mp4',31.22,32.96,[(31.2,.55),(32.45,.57),(32.9,.50),(33.2,.48)],1.16,1),
- flag=('n1.mp4',27.42,28.42,[(27,.58),(28.5,.60)],1.16,1),arr=('n1.mp4',24.98,25.98,[(24.9,.62),(26,.62)],1.12,1),up=('n1.mp4',28.72,29.52,[(28.5,.52),(29.6,.50)],1.16,1),fan=('n1.mp4',48.1,49.1,[(48,.52),(49.5,.52)],1.16,1),hush=('n1.mp4',7.5,8.46,[(7,.5),(9,.5)],1.0,.5),arms=('n1.mp4',17.03,18.02,[(17,.5),(18.4,.52)],1.0,.5),cel=('n1.mp4',41.98,43.8,[(42.0,.53),(43.0,.55),(43.9,.57)],1.16,1),
- solo=('c5.mov',5.48,7.5,[(4.0,.46),(4.8,.42),(5.6,.40),(6.72,.41),(6.9,.46),(7.1,.55),(7.4,.63),(8.2,.64)],1.3,.528),hush5=('c5.mov',14.5,15.5,[(14,.52),(16,.52)],1.12,0))
+SEG=dict(knee=('n1.mp4',40.74,41.55,[(40,.5),(42,.5)],1.12,1),kick=('n1.mp4',15.3,16.3,[(15,.45),(15.4,.46),(16.4,.40)],1.0,.5),drib=('n1.mp4',50.62,51.9,[(49.5,.53),(50.5,.58),(51,.62),(51.62,.55),(52.3,.52)],1.16,1),
+ stut=('n1.mp4',18.5,20.12,[(18.4,.42),(19.13,.46),(19.95,.56)],1.0,.5),walk=('n1.mp4',44.98,45.75,[(45,.60),(46.1,.62)],1.16,1),rm=('n1.mp4',31.22,32.96,[(31.2,.55),(32.45,.57),(32.9,.50),(33.2,.48)],1.16,1),
+ port=('n1.mp4',24.27,24.86,[(24.2,.62),(24.4,.64),(24.6,.65),(24.9,.63)],1.12,1),close=('n1.mp4',36.42,37.13,[(36.4,.45),(36.8,.48),(37.15,.46)],1.16,1),turn=('n1.mp4',37.26,38.42,[(37.2,.44),(38.4,.48)],1.16,1),turn2=('n1.mp4',38.46,39.56,[(38.4,.46),(39.6,.48)],1.16,1),flag=('n1.mp4',27.42,28.42,[(27,.58),(28.5,.60)],1.16,1),arr=('n1.mp4',24.98,25.76,[(24.9,.62),(26,.62)],1.12,1),up=('n1.mp4',28.72,29.52,[(28.5,.52),(29.6,.50)],1.16,1),fan=('n1.mp4',48.1,48.9,[(48,.52),(49.5,.52)],1.16,1),hush=('n1.mp4',7.5,8.26,[(7,.5),(9,.5)],1.0,.5),arms=('n1.mp4',17.03,17.85,[(17,.5),(18.4,.52)],1.0,.5),cel=('n1.mp4',41.98,43.42,[(42.0,.53),(43.0,.55),(43.9,.57)],1.16,1),
+ solo=('c5.mov',5.48,7.24,[(4.0,.46),(4.8,.42),(5.6,.40),(6.72,.41),(6.9,.46),(7.1,.55),(7.4,.63),(8.2,.64)],1.3,.528),hush5=('c5.mov',14.5,15.26,[(14,.52),(16,.52)],1.12,0))
 def C(a,b,seg,at,src,v=1.2,v2=None,**o):
     v2=v2 or v
     f,lo,hi,crop,z,cy=SEG[seg] if seg in SEG else (seg+'.mov',0,9,*{'c1':([(0,.46),(1.9,.5)],1.14,1),'c4':([(0,.40),(1.5,.40)],1.12,.456)}[seg])
@@ -27,33 +29,46 @@ def B(t,seq):
             a,cx,cy,z=P[n];SHOTS.append((round(t,2),round(t+d,2),'photo',a,None,(cx,cy,z,z*1.035),dict(mv='z' if d>.15 else 'n',bw=bw,drop=drop)))
         t+=d
 def K(a,b,n):SHOTS.append((a,b,n,None,None,None,{}))
-C(0,.8,'knee',0,40.76,half=1)
-C(.8,1.6,'kick',.8,15.32,half=1)
-B(1.6,'#shirt knee goal fans look cap beret* scarf side hood')
-K(2.6,3.6,'colA')
-B(3.6,'side* beret arena panther look mask*')
-C(4.2,5.8,'drib',5.4,51.62,v2=.55)      # slows down after the shot: ball in view until the drop
-B(5.8,'!cap:2 scarf hood ctrl ctrl2 drib slide #17 car beret shot wshot goal fans* beanie arena temple poster')
-C(7.7,9.0,'stut',8.2,19.13)
-B(9.0,'!mubr:2 london mubl mutr mutl mubr* look* front')
-C(9.9,10.8,'walk',9.9,44.99,1.1)
+C(0,.6,'knee',0,40.76,half=1)
+C(.6,1.6,'kick',.6,15.32,.98,half=1)
+B(1.6,'!mubr:2 goal scarf side* knee')
+B(2.2,'look:4')
+K(2.6,3.8,'colA')
+C(3.8,4.6,'up',3.8,28.74,.98)
+C(4.6,5.8,'drib',5.4,51.62,v2=.55)      # the shot itself is on the 5.4 kick
+B(5.8,'!cap:2 ctrl* drib slide beret')
+C(6.4,7.0,'arms',6.4,17.05)
+C(7.0,8.0,'c1',7.0,.12,sat=1.25)
+C(8.0,9.0,'stut',8.6,19.13,1.1)
+B(9.0,'!front:2 london mubl mutr* hood')
+C(9.6,10.2,'walk',9.6,44.99,1.15)
+B(10.2,'panther:6')
 C(10.8,12.2,'rm',11.8,32.45,frame=(10.8,11.2))
-B(12.2,'!troph:2 potm smile shot temple knee wshot* arena slide* fans drib goal* cap* #smile #trophy')
-C(13.8,14.6,'hush5',13.8,14.51)
-C(14.6,15.4,'flag',14.6,27.44)
-K(15.4,16.4,'colB')
-B(16.4,'fra flag eif #stars tri fra*')
-C(17.0,18.6,'solo',18.0,6.72,steps=[(17.0,1.62),(17.4,1.42)],zend=(18.0,18.4,1.30),sat=1.15,frame=(17.0,17.4))
-B(18.6,'!front:2 cream side temple* hood* cap scarf* beanie look* mask* beret panther ctrl* troph* smile')
-C(20.2,21.0,'c1',20.2,.12,sat=1.25)
-C(21.0,21.8,'hush',21.0,7.49)
-B(21.8,'!side:2 fra smile* knee potm* ctrl london mubr mutl* car goal temple #17 look arena')
-C(23.4,24.2,'arms',23.4,17.05)
-C(24.2,25.0,'c4',24.2,.12)
-B(25.0,'!temple:2 troph hood scarf cream front* cap knee* side*')
-C(26.0,26.8,'arr',26.0,25.0)
-C(26.8,27.4,'up',26.8,28.75)
-C(27.4,28.2,'fan',27.4,48.12)
-B(28.2,'!cap:2')
-C(28.4,D,'cel',28.4,41.98,1.13,pop=1,fout=(29.75,29.99))
+B(12.2,'!troph:2 potm smile* shot temple')
+C(12.8,13.4,'hush5',12.8,14.51)
+C(13.4,14.4,'c4',13.4,.12)
+B(14.4,'wshot:2 arena scarf* goal fans')
+B(15.0,'beanie:4')
+K(15.4,16.6,'colB')
+B(16.6,'fra:2 flag eif tri fra*')
+C(17.2,18.6,'solo',18.2,6.72,steps=[(17.2,1.62),(17.6,1.42)],zend=(18.2,18.5,1.30),sat=1.15,frame=(17.2,17.6))
+B(18.6,'!scarf:2 cream side temple* hood')
+C(19.2,19.8,'arr',19.2,25.0)
+C(19.8,20.8,'turn',19.8,37.28,1.12)
+C(20.8,21.4,'hush',20.8,7.49)
+B(21.4,'smile:4')
+B(21.8,'!side:2 beret* knee ctrl2 london')
+C(22.4,23.0,'fan',22.4,48.12)
+C(23.0,23.8,'flag',23.0,27.44)
+C(23.8,24.2,'port',23.8,24.3)
+B(24.2,'ctrl:4')
+B(24.6,'cap*:4')
+B(25.0,'!temple:2 troph* cream potm shot')
+C(25.6,26.2,'close',25.6,36.42,1.15)
+C(26.2,27.2,'turn2',26.2,38.48,1.06)
+B(27.2,'mubl:2 car mutl* arena goal')
+B(27.8,'hood:4')
+B(28.2,'!cap:2 drib slide* scarf front')
+C(28.8,D,'cel',28.8,41.98,1.15,pop=1,fout=(29.75,29.99))
 for a,b in zip(SHOTS,SHOTS[1:]):assert abs(a[1]-b[0])<1e-6,(a[:4],b[:4])
+assert all(min(abs(a[0]-h) for h in HITS)<1e-6 or a[2]=='photo' for a in SHOTS)

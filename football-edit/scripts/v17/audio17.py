@@ -9,7 +9,7 @@ m=m0[:N].copy();t=np.arange(N)/SR;m*=(np.clip((D+.03-t)/.35,0,1)**1.2)[:,None]
 q=(m.mean(1)/np.abs(m).max()*32000).astype('i2');wavfile.write('work/v17/song.wav',SR,np.r_[q,np.zeros(2*SR,'i2')])
 E=[]
 def add(t,x,db,what,name,pan=0,end=0):E.append((t-(len(x)/SR if end else 0),x,db,what,name,pan))
-for q,w in((5.4,'shot v Real Madrid'),(8.2,'shot v Stuttgart'),(11.8,'goal v Real Madrid'),(18.0,'solo shot v Man United')):add(q,g['kick'](),-22,w,'ball strike')      # nothing else is laid over the song
+for q,w in((5.4,'shot v Real Madrid'),(8.6,'shot v Stuttgart'),(11.8,'goal v Real Madrid'),(18.2,'solo shot v Man United')):add(q,g['kick'](),-22,w,'ball strike')      # nothing else is laid over the song
 s=np.zeros((N,2))
 for q,y,db,_,_,p in E:
     y=y/np.abs(y).max()*10**(db/20);y[-200:]*=np.linspace(1,0,200);i=max(0,round(q*SR));y=y[:N-i];s[i:i+len(y),0]+=y*np.sqrt(.5*(1-p))*1.414;s[i:i+len(y),1]+=y*np.sqrt(.5*(1+p))*1.414
