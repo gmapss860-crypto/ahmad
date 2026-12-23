@@ -8,9 +8,10 @@ SEG=dict(knee=('n1.mp4',40.74,41.80,[(40,.5),(42,.5)],1.12,1),back=('n1.mp4',13.
  stut=('n1.mp4',18.5,20.12,[(18.4,.42),(19.13,.46),(19.95,.56)],1.0,.5),walk=('n1.mp4',44.98,45.98,[(45,.60),(46.1,.62)],1.16,1),rm=('n1.mp4',31.22,32.96,[(31.2,.55),(32.45,.57),(32.9,.50),(33.2,.48)],1.16,1),
  hands=('n1.mp4',22.12,23.12,[(22,.5),(23.5,.5)],1.0,.5),hush=('n1.mp4',7.5,8.46,[(7,.5),(9,.5)],1.0,.5),arms=('n1.mp4',17.03,18.02,[(17,.5),(18.4,.52)],1.0,.5),cel=('n1.mp4',41.98,43.8,[(42.0,.53),(43.0,.55),(43.9,.57)],1.16,1),
  solo=('c5.mov',5.48,7.5,[(4.0,.46),(4.8,.42),(5.6,.40),(6.72,.41),(6.9,.46),(7.1,.55),(7.4,.63),(8.2,.64)],1.3,.528),hush5=('c5.mov',14.5,15.5,[(14,.52),(16,.52)],1.12,0))
-def C(a,b,seg,at,src,v=1.2,**o):
+def C(a,b,seg,at,src,v=1.2,v2=None,**o):
+    v2=v2 or v
     f,lo,hi,crop,z,cy=SEG[seg] if seg in SEG else (seg+'.mov',0,9,*{'c1':([(0,.46),(1.9,.5)],1.14,1),'c4':([(0,.40),(1.5,.40)],1.12,.456)}[seg])
-    k=[(a,src-(at-a)*v)]+([(at,src)] if a<at<b else [])+[(b,src+(b-at)*v)];assert seg not in SEG or (k[0][1]>=lo-.03 and k[-1][1]<=hi+.03),(seg,k)
+    k=[(a,src-(at-a)*v)]+([(at,src)] if a<at<b else [])+[(b,src+(b-at)*v2)];assert seg not in SEG or (k[0][1]>=lo-.03 and k[-1][1]<=hi+.03),(seg,k)
     o.setdefault('z',z);o.setdefault('cy',cy);o['seg']=seg;SHOTS.append((a,b,'clip',f,k,crop,o))
 P=dict(knee=('rmknee',.5,.42,1.0),goal=('brgoal',.5,.45,1.0),fans=('wofans',.5,.1,1.0),beret=('n/beret',.5,.42,1.0),scarf=('psscarf',.5,.4,1.0),cap=('rmcap',.5,.45,1.0),look=('v7/look',.6,.5,1.0),
  ctrl=('n/control',.5,.38,1.0),ctrl2=('n/control',.5,.62,1.05),drib=('psdrib',.5,.3,1.0),slide=('psslide',.5,.5,1.0),hood=('brhood',.5,.0,1.0),car=('n/f1',.5,.83,1.0),arena=('n/arena',.5,.53,1.0),poster=('poster',.5,.5,1.0),
@@ -31,7 +32,7 @@ C(.8,1.6,'back',.8,13.68,half=1)
 B(1.6,'#shirt:2 knee* knee goal* goal fans* fans look* look')
 K(2.6,3.6,'colA')
 B(3.6,'side* side beret* beret arena look')
-C(4.2,5.8,'drib',5.4,51.62)
+C(4.2,5.8,'drib',5.4,51.62,v2=.55)      # slows down after the shot: ball in view until the drop
 B(5.8,'!cap:2 scarf* scarf hood* hood poster:2 ctrl* ctrl ctrl2 drib* drib slide car:2 #17')
 B(7.5,'arena #boot')
 C(7.7,9.0,'stut',8.2,19.13)
