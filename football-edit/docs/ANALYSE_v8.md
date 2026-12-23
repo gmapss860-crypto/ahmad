@@ -61,3 +61,20 @@ Zwak punt: echte assists met zichtbare afloop en scherpe Frankrijk-beelden.
 | 9 | Einde | sterkste foto, rustige fade naar zwart | donker |
 
 Voetbal op normale snelheid. Alleen foto's wisselen snel. Muziekspeler blijft de hele video linksonder.
+
+## Uitgevoerde montage (48,6 s)
+| Tijd | Deel | Beeld |
+|---|---|---|
+| 0–5,8 | Intro, donkerrood | 20 snelle foto's, waarvan 8 als fotostapel |
+| 5,8–12,2 | Identiteit, rood | armen wijd, rug 17, close-up, stadion |
+| 12,2–18,6 | Techniek en pass, neutraal | dribbel + schot, bal hooghouden, corner |
+| 18,6–23,6 | Goals en viering | Real Madrid + kniesliding, stift v Stuttgart |
+| 23,6–26,4 | Zwart-wit | 7 foto's, aanloop vrije trap; kleur terug op de trap |
+| 26,4–31,4 | Vrije trap v Man United | trap, goal, close-up, 4 foto's |
+| 31,4–37,8 | Frankrijk | vlag, Eiffeltoren, wijzen, goal met nummer 11, vuist |
+| 37,8–46,2 | Climax | hele solo v Man United + stilte-gebaar |
+| 46,2–48,6 | Einde | foto met hetzelfde gebaar, fade naar zwart |
+
+- Alle voetbalclips op snelheid 1,0. Muziek op eigen snelheid; de zinsnede 5,8–12,2 speelt twee keer.
+- Vlag en Eiffeltoren: Real-ESRGAN (geen gezicht in beeld). Foto's van Olise: alleen vergroten en licht verscherpen, geen AI.
+- De twee extra video's (d1, d2) hebben een TikTok-logo en zijn alleen als stijlvoorbeeld gebruikt.
