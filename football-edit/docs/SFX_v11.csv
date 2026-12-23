@@ -1,0 +1,50 @@
+picture time s,sound,level dBFS peak,picture event
+1.20,shutter,-26,fast photo swap
+1.40,shutter,-26,fast photo swap
+1.60,shutter,-26,fast photo swap
+1.80,shutter,-26,fast photo swap
+2.00,shutter,-23,photo card lands
+2.20,shutter,-23,photo card lands
+2.40,shutter,-23,photo card lands
+2.60,shutter,-23,photo card lands
+3.05,whoosh,-23,into the clip
+2.80,shutter,-23,photo card lands
+3.80,shutter,-26,fast photo swap
+4.00,shutter,-26,fast photo swap
+4.20,shutter,-26,fast photo swap
+4.40,shutter,-26,fast photo swap
+5.80,impact,-15,phrase hit
+5.80,ball strike,-13,shot v Real Madrid
+6.00,shutter,-26,fast photo swap
+6.20,shutter,-26,fast photo swap
+6.40,shutter,-26,fast photo swap
+7.60,shutter,-26,fast photo swap
+8.05,whoosh,-23,into the clip
+7.80,shutter,-26,fast photo swap
+8.40,ball strike,-13,shot v Stuttgart
+9.00,shutter,-26,fast photo swap
+9.20,shutter,-26,fast photo swap
+9.40,shutter,-26,fast photo swap
+10.20,ball strike,-13,free kick v Man United
+10.90,net,-20,ball in the net
+11.00,shutter,-26,fast photo swap
+11.20,shutter,-26,fast photo swap
+11.40,shutter,-26,fast photo swap
+12.20,impact,-15,phrase hit
+12.20,ball strike,-13,goal v Real Madrid
+12.65,net,-20,ball in the net
+12.80,shutter,-26,fast photo swap
+13.00,shutter,-26,fast photo swap
+14.85,whoosh,-23,into the clip
+15.60,shutter,-26,fast photo swap
+15.80,shutter,-26,fast photo swap
+16.00,shutter,-26,fast photo swap
+16.20,shutter,-26,fast photo swap
+16.40,shutter,-26,fast photo swap
+18.60,impact,-15,phrase hit
+18.60,ball strike,-13,solo shot v Man United
+19.20,net,-20,ball in the net
+20.60,shutter,-23,photo card lands
+20.80,shutter,-23,photo card lands
+21.00,shutter,-23,photo card lands
+21.20,shutter,-23,photo card lands
