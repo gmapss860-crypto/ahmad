@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# local python environments of skills
+.claude/skills/*/.venv/
+__pycache__/
