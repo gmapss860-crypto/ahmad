@@ -29,3 +29,4 @@ Measured on a synthetic 140 BPM track with a known drop at 13.914 s:
 - Take beat and drop times from beatframe, and check the drop against musicfit. Do not cut on `beat_map.py` times directly.
 - On a short real song they disagreed (about 100 against 199 BPM: half or double). Compare with the visible cuts of the reference and ask the user.
 - **beat-sync-edit**: `pip install -r requirements.txt` in a venv first. **capcut**: needs a CapCut desktop project folder.
+- **quality-enhance**: `pip install numpy opencv-python onnxruntime onnx` in a venv; the models download by themselves.
