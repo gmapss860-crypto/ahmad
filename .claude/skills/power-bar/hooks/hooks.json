@@ -1,0 +1,4 @@
+{
+  "description": "The power-bar hooks module",
+  "modules": ["./register.js"]
+}
