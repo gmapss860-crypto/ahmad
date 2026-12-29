@@ -83,7 +83,7 @@ Hij plaatst ongeveer 3 keer per dag. Vaste herkenbare stijl, eerste seconde ster
 
 **Armen wijd + witte lijst (Bellingham).** Begin met een reeks foto's in hetzelfde gebaar, gezicht steeds op precies dezelfde plek.
 Rugfoto's waarbij het nummer op zijn plek blijft terwijl het shirt wisselt. Rustige foto's in een witte lijst die langzaam groter wordt.
-**Sprookjesboek (Bellingham, proef 3).** Leren boek met gouden letters op tafel, losse foto's eromheen. Het boek gaat open, de bladzijden slaan om
+**Sprookjesboek (Bellingham, proef 3): AFGEKEURD, te veel en leek op AI. Niet opnieuw gebruiken.** Leren boek met gouden letters op tafel, losse foto's eromheen. Het boek gaat open, de bladzijden slaan om
 op de slagen, de camera duikt in de laatste foto en die wordt de clip. Aan het eind wordt het laatste beeld weer een bladzijde.
 Overgangen: papier dat scheurt en een bladzijde die omslaat, met het geluid erbij. Gezicht op dezelfde plek terwijl de foto wisselt.
 Voor een volgende edit iets anders bedenken op dit niveau, niet weer een boek.
