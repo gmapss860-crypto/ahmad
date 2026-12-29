@@ -4,3 +4,8 @@
 - When Codex finishes, check its work with `/codex:result` before you accept it.
 - Before anything ships, run `/codex:review` so Codex checks your work too.
 - If you disagree with Codex, run `/codex:adversarial-review` and explain the trade-off to me.
+
+# Voetbal-edits
+- Lees altijd eerst `.claude/skills/speler-edit/SKILL.md`: daar staat de vaste stijl, zodat de gebruiker niets opnieuw hoeft uit te leggen.
+- Een speler en een liedje is genoeg om te beginnen. Edits maak je zelf, niet via Codex.
+- Nieuwe stijlwensen zet je in dat bestand.

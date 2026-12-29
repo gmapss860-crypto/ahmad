@@ -1,41 +1,80 @@
 ---
 name: speler-edit
-description: Vaste stijl voor voetbal-edits (TikTok) van elke speler - donkere nachtsfeer, schone foto's, luxe auto's, snelle clips op de beat, 12 seconden. Gebruik dit bij elke nieuwe speler-edit.
+description: Vaste stijl en werkwijze voor alle voetbal-edits (TikTok) van elke speler - snelle foto's en clips op de beat, natuurlijke kleuren, scherpe bronnen, proef eerst en daarna 4K. Lees dit altijd als eerste bij een nieuwe edit, bij feedback op een edit en bij "4K".
 ---
 
 # Speler-edit: de vaste stijl
 
-Goedgekeurd op de Doué x No Pole edit (proef 7). Alleen speler, nummer, club, stad en liedje wisselen.
+De gebruiker hoeft dit niet opnieuw uit te leggen. Noemt hij alleen een speler en een liedje, dan is dat genoeg:
+begin meteen en gebruik alles hieronder. Vraag alleen iets als het echt niet zelf te kiezen is.
+Wat hij in een nieuw bericht zegt gaat altijd voor op dit bestand.
 
-## Vorm
-- Ongeveer 12 seconden, 60 fps, beeld 1728x1080 (proef) en 3456x2160 (4K).
-- Eerst een proef sturen. 4K pas maken als de gebruiker "4K" zegt.
+## Praten
+- Nederlands, kort, makkelijke woorden, geen technische taal.
+- Zeg eerlijk hoe ver het is en hoe lang het nog duurt.
 
-## Opbouw
-1. Collage met polaroids en een stempel met het rugnummer (0,7 s).
-2. Reeks foto's, dan een korte clip van de speler.
-3. Titel: groot rugnummer achter de speler, naam, naam van het liedje (0,45 s).
-4. Eerste actieclip op de drop, met de titel van het liedje in grote letters achter de spelers.
-5. Steeds om en om: actieclip (1 tot 2 tellen), dan een reeks van 5 foto's in 1,5 tel.
-   De eerste foto van een reeks staat dubbel zo lang.
-6. Grote woorden achter de speler: achternaam, stad, rugnummer. Een woord over een foto.
-7. Laatste clip: speler loopt weg met zijn rugnummer in beeld, langzaam naar zwart.
+## Werkwijze
+1. Zelf de speler, clips en foto's zoeken. Beste bron eerst (zie Kwaliteit).
+2. Eerst een proef sturen: 1728x1080, 60 fps, liggend 8:5.
+3. Feedback verwerken en alleen veranderen wat hij noemt. De rest blijft gelijk.
+4. 4K (3456x2160) pas als hij "4K" zegt. Staand alleen als hij "staand" zegt.
+5. Lengte ongeveer 13 tot 17 seconden. Vijf seconden is te kort.
 
-## Foto's
-- Speler: alleen schone, echte foto's (Pinterest, grootste versie). Geen filter, alleen uitsnijden.
-  Geen stilstaande beelden uit video, geen fan-edits, geen foto's met tekst of logo van een ander.
-- Auto's: donker en luxe, bij de clubkleur. Rolls-Royce, Porsche GT3 RS, G-Klasse, Ferrari, Lamborghini.
-- Sfeer: stad van de club bij nacht, horloge, champagne, skyline. Donkerblauw, zwart en warm creme.
+## Tempo en opbouw
+- Snel: ongeveer 7 wissels per seconde, elke wissel precies op een tel.
+- Opening: wit moodboard met foto's die er op de tel bij vallen, dan een groot woord (titel of naam) op het gezongen woord.
+- Reeksen harde, snelle foto's, elke foto met een zachte klik. Daartussen echte actieclips.
+- Goals: de trap op een zware slag, de bal in het net op een zware slag, daarna het juichen.
+- Afwisselen: speler los op wit, zwart-wit dat naar kleur springt, fotomuur achter hem, naam groot achter hem.
+- Een paar mooie overgangen, geen ster-overgang. De zoom in het oog en het vliegen door het rugnummer zijn al gebruikt.
+- Slot: speler met zijn naam of rugnummer in beeld, langzaam naar zwart, tegelijk met het liedje.
 
-## Clips
-- Echte 4K-bron. Herhalingen in slow motion terug naar echte snelheid (ongeveer 1,6 tot 2,3x).
-- Kleur: echt groen gras, diep zwart, rustige huid. Geen gloed en geen lichtstrepen.
-- Geen zoom op clips. Elke clip blijft binnen een shot.
+## Snelheid van clips
+- Geen slow motion. Herhalingen terug naar echte snelheid.
+- Maar het mag ook niet versneld lijken: gewoon normaal.
+- Geen enkele clip of foto twee keer in dezelfde edit.
 
-## Muziek
-- Elke wissel op een tel, elke actieclip op een zware slag. Tempo meten, niet gokken.
-- Het liedje loopt door zonder sprong en gaat in de laatste seconde zacht uit.
+## Kleur
+- Natuurlijk en rijk: groen gras dat niet nep lijkt, wit is wit, normale huid.
+- Niet donker, niet te licht. Goals mogen nooit donker of flets zijn.
+- Luxe en aesthetic, geen gloed of zware filters over de foto's.
+
+## Kwaliteit
+- Alleen scherpe bronnen. "4K" in de titel van een video zegt niets: vergelijk altijd uitsneden op ware grootte.
+  De officiele upload van de bond, club of competitie (1080p, 60 fps) is vaak beter dan een fan-upload in "4K".
+- Voor 4K gaat elke clip en elke foto apart door quality-enhance: buurbeelden samenvoegen, schoonmaken, opbouwen.
+  Nep-4K eerst verkleinen naar 1080p. Goede bron: sterkte rond .55. Zwakke bron: rond .80. Gezichten altijd zachter.
+- Beelden die half in elkaar overlopen (elk tweede beeld een mengbeeld) eruit halen.
+- Niets mag op AI lijken. Geen AI-foto's of AI-clips van spelers.
+
+## Foto's en clips kiezen
+- Echte, aesthetic foto's in hoge kwaliteit (Pinterest, grootste versie).
+- Geen foto's met tekst, logo of naam van een andere maker. Kijk op ware grootte, ook in het publiek.
+- Geen standaard wedstrijdfoto's als er iets mooiers is. Alleen goals die echt een banger zijn.
+- Geen clips waarop hij met zijn handen aan zijn achterste of broek zit.
+- Geen persoonlijke foto's gebruiken, behalve als hij die zelf voor deze edit stuurt.
+- Teksten en cijfers moeten kloppen (rugnummer, club, seizoen).
+
+## Muziek en geluid
+- Zelf het tempo meten. Liedje hard en schoon: ongeveer -7 LUFS, piek onder -0,5 dB.
+- Geen extra stemmen, geen vrouwenstem naast het liedje, geen computerstem, tenzij hij erom vraagt.
+- Einde: het liedje maakt zijn zin af, stopt vlak voor de volgende slag en sterft uit met een zachte galm (1 tot 2 s).
+  Nooit midden in een zin afkappen. Het beeld loopt mee en gaat samen met het geluid naar zwart.
+- AAC maken met `-aac_tns 0 -aac_pns 0 -b:a 320k`, anders schiet de piek over nul.
+
+## Een voorbeeld-link van hem
+- Alleen de stijl overnemen, met eigen beelden. Nooit naam, logo of slogan van de andere maker.
 
 ## Controle voor versturen
-- Overzicht van alle beelden bekijken: tekst in beeld, maskers, vreemde sprongen, einde zwart.
-- Bestand helemaal afspelen, lengte beeld en geluid gelijk, luidheid rond -9 LUFS, piek onder -0,5 dB.
+- Overzicht van alle beelden bekijken: tekst in beeld, maskers (armen, haar), scoreborden, dubbele beelden, einde zwart.
+- Uitsneden van clips op ware grootte bekijken, vooral goals en gezichten.
+- Helemaal afspelen, lengte van beeld en geluid gelijk, luidheid en piek meten.
+- Sturen met een korte uitleg van wat er veranderd is.
+
+## Korte woorden van hem
+- "4K": maak de laatste proef in 4K. "Klaar?": zeg hoe ver het is.
+- "Doe een nieuwe van [speler] met [liedje]": meteen beginnen met een proef.
+
+## Bijhouden
+Zegt hij iets over de stijl dat hier nog niet staat, zet het er dan bij.
+Deze map is openbaar: alleen stijl opslaan, nooit persoonlijke dingen, foto's of clips.
