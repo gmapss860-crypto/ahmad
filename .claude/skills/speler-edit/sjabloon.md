@@ -1,7 +1,9 @@
-# Vast sjabloon: de "Starboy"-edit
+# Sjabloon: basis van elke speler-edit (voorbeeld: "Starboy")
 
-Dit is het soort edit dat de gebruiker altijd wil. Bouw elke nieuwe speler-edit zo op, zonder het te vragen.
-Alleen wisselen: speler, clips, foto's, liedje, clubkleur en het grote woord. Een stap = een zestiende noot.
+Dit is het soort edit dat de gebruiker altijd wil. Gebruik het zonder het te vragen.
+**Blijft gelijk:** het tempo, de fotoreeksen, de klik bij elke switch, goals op de zware slagen, het rustige einde.
+**Wisselt elke keer:** de intro (stap 0-12), de overgangen, het grote woord, de effecten en de kleuren.
+**Mag, hoeft niet:** de fotomuur (stap 72-76). Zonder fotomuur komt daar een goal of een fotoreeks. Een stap = een zestiende noot.
 Bij 93 slagen per minuut is een stap 0,16 s en duurt dit 17,4 s. Bij een ander tempo: zelfde volgorde, nieuw gemeten stappen.
 
 | Stap | Beeld | Geluid |
@@ -33,3 +35,21 @@ Bij 93 slagen per minuut is een stap 0,16 s en duurt dit 17,4 s. Bij een ander t
 - Foto's zoomen heel licht (3%). Elke foto wordt op het gezicht of het onderwerp uitgesneden.
 - Woorden: dikke smalle letters, warm wit (#FAF6EE) en clubkleur (Turkije en Starboy: rood #D3122C). Speler staat er altijd voor.
 - Rond de 65 foto's en 7 clips, niets dubbel.
+
+## Intro: elke keer een sfeer kiezen en daar iets moois op maken
+Kies een sfeer uit het liedje, de speler, de club of het land. Ongeveer 1,5 tot 2 seconden, daarna meteen snelle foto's.
+Ideeen, niet twee keer achter elkaar dezelfde:
+- **Neymar-stijl:** speler los uitgeknipt, groot woord achter hem, achtergrond die op de beat van patroon en kleur wisselt.
+- **Moodboard:** foto's vallen op de tel op een wit bord.
+- **Stad en nacht:** skyline, lichten en horloge in de clubkleur, dan de speler erin.
+- **Filmisch:** zwart beeld, een lichtstreep, close-up van het gezicht, dan de titel op de eerste slag.
+- **Magazine:** cover met zijn naam en nummer, bladert op de beat door.
+- **Shirt:** close-up van stof, logo en rugnummer, dan uitzoomen naar de speler.
+- **Land of club:** vlag, stadion en publiek kort achter elkaar, dan zijn gezicht op de drop.
+Beelden van een voorbeeld-link nooit overnemen, alleen het idee.
+
+## Overgangen: minimaal 2 per video
+Zwieper opzij, lichtlek of filmbrand, inzoomen door een woord of shirt, speler schuift voor het beeld langs,
+beeld draait mee met de bal, flits met schok op de bas, zwart-wit dat naar kleur springt, uitgeknipte speler
+die blijft staan terwijl de achtergrond wisselt. Geen ster-overgang.
+Het geluid hoort erbij: zoef bij een zwieper, klik bij een switch, bas bij een goal.

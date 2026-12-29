@@ -9,7 +9,17 @@ De gebruiker hoeft dit niet opnieuw uit te leggen. Noemt hij alleen een speler e
 begin meteen en gebruik alles hieronder. Vraag alleen iets als het echt niet zelf te kiezen is.
 Wat hij in een nieuw bericht zegt gaat altijd voor op dit bestand.
 
-**Soort edit:** volg altijd [sjabloon.md](sjabloon.md), stap voor stap. Dat is de vaste opbouw; niet opnieuw vragen.
+**Soort edit:** gebruik [sjabloon.md](sjabloon.md) als basis voor tempo en opbouw. De intro, overgangen en effecten wisselen per edit.
+
+## Altijd doen (elke video)
+1. Minimaal 2 mooie overgangen (transitions) per video, naast de harde wissels. Per edit andere kiezen, passend bij de sfeer.
+2. Snelle foto's en snelle switches op de beat. Dat is de kern van elke edit.
+3. Bij elke switch het klikgeluid: het korte tikje van een camerarol of scrollwiel op een iPhone. Zacht genoeg dat het liedje voorop blijft.
+4. Clips zijn goals: alleen bangers, met de aanloop en het juichen erbij. Geen losse vulclips.
+5. Alleen clips in echte 4K-kwaliteit. Bestaat die niet, dan de scherpste officiele bron en die zelf verbeteren.
+6. Elke keer een nieuwe, mooie intro. Kies eerst een sfeer die past bij speler, liedje, club en land, en bouw daar de intro op.
+7. Gemaakt voor het publiek op TikTok: jonge voetbalfans. De eerste seconde moet meteen pakken, daarna geen saai moment.
+8. Zelf creatief zijn: per edit minstens een nieuw idee dat nog niet in een vorige edit zat.
 
 ## Praten
 - Nederlands, kort, makkelijke woorden, geen technische taal.
@@ -24,11 +34,11 @@ Wat hij in een nieuw bericht zegt gaat altijd voor op dit bestand.
 
 ## Tempo en opbouw
 - Snel: ongeveer 7 wissels per seconde, elke wissel precies op een tel.
-- Opening: wit moodboard met foto's die er op de tel bij vallen, dan een groot woord (titel of naam) op het gezongen woord.
+- Opening: elke keer anders, zie "Intro" in sjabloon.md.
 - Reeksen harde, snelle foto's, elke foto met een zachte klik. Daartussen echte actieclips.
 - Goals: de trap op een zware slag, de bal in het net op een zware slag, daarna het juichen.
-- Afwisselen: speler los op wit, zwart-wit dat naar kleur springt, fotomuur achter hem, naam groot achter hem.
-- Een paar mooie overgangen, geen ster-overgang. De zoom in het oog en het vliegen door het rugnummer zijn al gebruikt.
+- Afwisselen: speler los op wit, zwart-wit dat naar kleur springt, naam groot achter hem. Een fotomuur mag, maar hoeft niet elke keer.
+- Minimaal 2 mooie overgangen, geen ster-overgang. De zoom in het oog en het vliegen door het rugnummer zijn al gebruikt.
 - Slot: speler met zijn naam of rugnummer in beeld, langzaam naar zwart, tegelijk met het liedje.
 
 ## Snelheid van clips
