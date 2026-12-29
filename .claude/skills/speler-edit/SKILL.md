@@ -9,6 +9,16 @@ De gebruiker hoeft dit niet opnieuw uit te leggen. Noemt hij alleen een speler e
 lees ook sjabloon.md en referenties.md, begin meteen en gebruik alles hieronder. Vraag alleen iets als het echt niet zelf te kiezen is.
 Wat hij in een nieuw bericht zegt gaat altijd voor op dit bestand.
 
+## Belangrijkste regel: het blijft ONZE stijl
+Elke nieuwe edit moet duidelijk uit dezelfde reeks komen als onze eerdere edits: Nico Paz, Doue, Neymar, Yamal, Ekitike, Olise en Arda Guler.
+Wie er twee naast elkaar ziet, moet meteen denken: zelfde maker.
+
+**Altijd hetzelfde (ongeveer 80%):** snel tempo (rond 7 wissels per seconde), reeksen snelle foto's, klik bij elke switch, goals op de bas,
+schone natuurlijke kleuren, luxe en aesthetic, naam groot achter de speler, rustig einde met het liedje.
+**Per speler anders (ongeveer 20%):** sfeer en kleuren, soort sfeerfoto's, de intro, 2 overgangen, het grote woord en een klein nieuw idee.
+
+Twijfel je tussen iets nieuws en onze stijl, kies dan onze stijl. Nooit een heel ander soort edit maken, tenzij hij erom vraagt.
+
 **Soort edit:** gebruik [sjabloon.md](sjabloon.md) als basis voor tempo en opbouw. De intro, overgangen en effecten wisselen per edit.
 **Welke stijl:** kies zelf met [referenties.md](referenties.md), op basis van het liedje en de speler. Vraag niet om een referentie.
 

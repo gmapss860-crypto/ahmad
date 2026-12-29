@@ -5,12 +5,13 @@ kies zelf hieruit. Stuurt hij er toch een, neem dan alleen het idee over en zet 
 
 ## Zo kies je
 1. Luister naar het liedje: tempo, drops, gezongen woorden, gevoel. Meet het, gok niet.
-2. Kies met de tabel **een hoofdstijl** en leen **een of twee ideeen** uit een andere stijl.
+2. Onze eigen stijl (sjabloon.md) is altijd de basis. De stijlen hieronder zijn alleen **smaakjes**: kies er met de tabel een voor de intro en sfeer,
+   en leen hooguit een of twee ideeen uit een andere. De rest blijft zoals onze eerdere edits.
 3. Kies een sfeer: 2 of 3 kleuren (club, land, liedje) en een soort sfeerfoto's. Elke speler krijgt een andere sfeer.
-4. Pak niet dezelfde hoofdstijl en intro als bij de vorige edit.
+4. Pak niet hetzelfde smaakje en dezelfde intro als bij de vorige edit.
 5. Zeg in een zin welke stijl het wordt en begin meteen met de proef.
 
-| Liedje voelt als | Hoofdstijl | Kleur |
+| Liedje voelt als | Smaakje erbij | Kleur |
 |---|---|---|
 | Hard, trap, zware bas | A Studio-intro of B Harde bas | clubkleur, wit, zwart |
 | Rustig, R&B, dromerig | C Nacht en luxe of D Collage | warm goud, diepblauw |
