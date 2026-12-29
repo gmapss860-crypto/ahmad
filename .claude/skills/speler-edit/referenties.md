@@ -1,0 +1,82 @@
+# Wat we leerden van alle voorbeelden
+
+De gebruiker heeft tientallen voorbeeldvideo's gestuurd. Dit is wat ze samen zeggen. Vraag dus niet om een nieuwe referentie:
+kies zelf hieruit. Stuurt hij er toch een, neem dan alleen het idee over en zet nieuwe ideeen in deze lijst.
+
+## Zo kies je
+1. Luister naar het liedje: tempo, drops, gezongen woorden, gevoel. Meet het, gok niet.
+2. Onze eigen stijl (sjabloon.md) is altijd de basis. De stijlen hieronder zijn alleen **smaakjes**: kies er met de tabel een voor de intro en sfeer,
+   en leen hooguit een of twee ideeen uit een andere. De rest blijft zoals onze eerdere edits.
+3. Kies een sfeer: 2 of 3 kleuren (club, land, liedje) en een soort sfeerfoto's. Elke speler krijgt een andere sfeer.
+4. Pak niet hetzelfde smaakje en dezelfde intro als bij de vorige edit.
+5. Zeg in een zin welke stijl het wordt en begin meteen met de proef.
+
+| Liedje voelt als | Smaakje erbij | Kleur |
+|---|---|---|
+| Hard, trap, zware bas | A Studio-intro of B Harde bas | clubkleur, wit, zwart |
+| Rustig, R&B, dromerig | C Nacht en luxe of D Collage | warm goud, diepblauw |
+| Zelfverzekerd, ster-gevoel | E Moodboard of A | wit met clubkleur |
+| Verhaal, wraak, bewijsdrang | F Van twijfel naar goal | rustig begin, volle kleur na de drop |
+| Franse of Arabische pop, zomers | D Collage of E Moodboard | licht, fris, landskleur |
+
+## De stijlen
+**A. Studio-intro (Neymar-stijl, zijn favoriete intro).** Ongeveer 7 wissels per seconde. Speler los op zwart, een schuine
+lichtbaan wordt een beeldstrook die opengaat, naam gloeit groot achter hem. Daarna drukke patronen achter de losse speler,
+half zwart-wit met een stuk in kleur, en een clip die in een los vormpje over het beeld ligt.
+
+**B. Harde bas (basketbal- en Travis Scott-stijl).** Grote witte letters van het liedje over het beeld, woord voor woord op de stem.
+Als de bas klapt komt er ook iets hards in beeld: schok, flits, rook of licht. Intro met een droombeeld (speler in de lucht of in een ruimte)
+en de titel groot erachter.
+
+**C. Nacht en luxe (No Pole-stijl, "typa Nico Paz en Doue").** 6 tot 10 wissels per seconde, de snelste stijl. Donkere stad, dure auto, interieur,
+skyline en gebouw tussen de voetbalbeelden door. Alles in dezelfde warme nachtkleur, maar de clips zelf blijven helder.
+
+**D. Collage (Nico Paz-stijl).** Rond 8,5 wissels per seconde. Shirt, clublogo, krantenstukjes, gescheurd papier, handgeschreven woorden,
+mode, auto en huis. Voelt als een plakboek dat op de beat omslaat. Eindigt vaak met hetzelfde beeld als het begin.
+
+**E. Moodboard (Arda-stijl).** Rond 5 tot 7 wissels per seconde. Wit vlak, foto's vallen op hun plek, daarna stad of land van de speler,
+fans, spandoek en dan de goal. Fris en licht.
+
+**F. Van twijfel naar goal (interview-stijl).** Eerst 3 tot 8 seconden mensen die twijfelen, liedje zacht, rustig gesneden. Dan de drop:
+goal, volle kleur en 11 wissels per seconde. Alleen als hij om interviews of een verhaal vraagt. Stemmen echt en schoon.
+
+**G. Shirt-cirkel (Neymar jr- en Olise-stijl).** Rond 5 wissels per seconde. Begint met het shirt met naam en nummer op wit, eindigt daar ook mee,
+zodat de video op TikTok zonder naad opnieuw begint. Ertussen goals, een los getekend randje, stad en auto.
+
+**H. Zwart-wit met een kleur (Bellingham-stijl).** Rond 4 tot 5 wissels per seconde. Alles zwart-wit, alleen de titel in goud of clubkleur.
+Mooi als kort stuk van 2 tot 4 seconden. Niet de hele edit, want hij wil geen donkere edits.
+
+## Wat in bijna elk goed voorbeeld terugkomt
+- Tempo wisselt: korte rust van 1 of 2 tellen, dan een stortvloed. Niet alles even snel.
+- Snelle reeksen zijn foto's. Goalclips krijgen ruimte: 1 tot 2,5 seconde.
+- Een beeld blijft hangen: shirt, naam of blik. Dat komt aan het begin en aan het eind.
+- Sfeerfoto's (stad, auto, horloge, gebouw) maken het luxe: ongeveer 1 op de 4 foto's. Nooit te veel auto's.
+- Het rugnummer en de naam zijn minstens een keer groot te zien.
+
+## Het liedje uitbeelden
+- Zingt hij een woord dat je kunt laten zien, laat het dan zien: precies op dat woord, mooi en simpel.
+- Korte stukken tekst uit het liedje als grote letters, een paar woorden, nooit het hele couplet.
+- Drop = goal of de grootste overgang. Zware bas = schok of flits. Rustig stukje = close-up of sfeerfoto.
+- Je moet het liedje kunnen voelen met het geluid uit.
+
+## Volgorde en kleur
+- Kleuren laten overlopen: geen roze shirt direct naast blauw, niet van wit naar rood springen. Shirts per blok bij elkaar.
+- Clips van dit seizoen, met zijn haar en club van nu, behalve bij een "beste momenten"-edit.
+- Alle clips voelen even snel.
+
+## Ging eerder fout, niet meer doen
+- Clips vertraagd of juist versneld. Beide keren afgekeurd.
+- Foto's die blauw, plat of te zacht van kleur zijn. Foto's van bewerkte fan-edits. Foto's die op AI lijken.
+- Een intro die op een presentatie lijkt, of pop-ups die niets doen.
+- Kaars, kat, skateboard, tijger en andere losse dingen zonder reden. Bugatti: kies een andere luxe auto.
+- Te lang alleen foto's achter elkaar, zodat het vol voelt.
+- Liedje dat halverwege of aan het einde wegvalt of hard stopt.
+- Dezelfde intro of overgang als in de vorige edit.
+
+## Extra's, alleen als het past of als hij het vraagt
+- Een of twee korte, echte commentatorstemmen bij een goal (mannenstem, bekend en enthousiast, liedje loopt door).
+- Kleine nonchalante tekst, een paar woorden, die de speler of het moment beschrijft.
+- Reactie van een bekende kijker, klein in een hoek, goal blijft goed zichtbaar.
+
+## Posten
+Hij plaatst ongeveer 3 keer per dag. Vaste herkenbare stijl, eerste seconde sterk, laatste beeld loopt mooi terug naar het eerste.

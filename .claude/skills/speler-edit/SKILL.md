@@ -1,0 +1,103 @@
+---
+name: speler-edit
+description: Vaste stijl en werkwijze voor alle voetbal-edits (TikTok) van elke speler - snelle foto's en clips op de beat, natuurlijke kleuren, scherpe bronnen, proef eerst en daarna 4K. Lees dit altijd als eerste bij een nieuwe edit, bij feedback op een edit en bij "4K".
+---
+
+# Speler-edit: de vaste stijl
+
+De gebruiker hoeft dit niet opnieuw uit te leggen. Noemt hij alleen een speler en een liedje, dan is dat genoeg:
+lees ook sjabloon.md en referenties.md, begin meteen en gebruik alles hieronder. Vraag alleen iets als het echt niet zelf te kiezen is.
+Wat hij in een nieuw bericht zegt gaat altijd voor op dit bestand.
+
+## Belangrijkste regel: het blijft ONZE stijl
+Elke nieuwe edit moet duidelijk uit dezelfde reeks komen als onze eerdere edits: Nico Paz, Doue, Neymar, Yamal, Ekitike, Olise en Arda Guler.
+Wie er twee naast elkaar ziet, moet meteen denken: zelfde maker.
+
+**Altijd hetzelfde (ongeveer 80%):** snel tempo (rond 7 wissels per seconde), reeksen snelle foto's, klik bij elke switch, goals op de bas,
+schone natuurlijke kleuren, luxe en aesthetic, naam groot achter de speler, rustig einde met het liedje.
+**Per speler anders (ongeveer 20%):** sfeer en kleuren, soort sfeerfoto's, de intro, 2 overgangen, het grote woord en een klein nieuw idee.
+
+Twijfel je tussen iets nieuws en onze stijl, kies dan onze stijl. Nooit een heel ander soort edit maken, tenzij hij erom vraagt.
+
+**Soort edit:** gebruik [sjabloon.md](sjabloon.md) als basis voor tempo en opbouw. De intro, overgangen en effecten wisselen per edit.
+**Welke stijl:** kies zelf met [referenties.md](referenties.md), op basis van het liedje en de speler. Vraag niet om een referentie.
+
+## Altijd doen (elke video)
+1. Minimaal 2 mooie overgangen (transitions) per video, naast de harde wissels. Per edit andere kiezen, passend bij de sfeer.
+2. Snelle foto's en snelle switches op de beat. Dat is de kern van elke edit.
+3. Bij elke switch het klikgeluid: het korte tikje van een camerarol of scrollwiel op een iPhone. Zacht genoeg dat het liedje voorop blijft.
+4. Clips zijn goals: alleen bangers, met de aanloop en het juichen erbij. Geen losse vulclips.
+5. Alleen clips in echte 4K-kwaliteit. Bestaat die niet, dan de scherpste officiele bron en die zelf verbeteren.
+6. Elke keer een nieuwe, mooie intro. Kies eerst een sfeer die past bij speler, liedje, club en land, en bouw daar de intro op.
+7. Gemaakt voor het publiek op TikTok: jonge voetbalfans. De eerste seconde moet meteen pakken, daarna geen saai moment.
+8. Zelf creatief zijn: per edit minstens een nieuw idee dat nog niet in een vorige edit zat.
+
+## Praten
+- Nederlands, kort, makkelijke woorden, geen technische taal.
+- Zeg eerlijk hoe ver het is en hoe lang het nog duurt.
+
+## Werkwijze
+1. Zelf de speler, clips en foto's zoeken. Beste bron eerst (zie Kwaliteit).
+2. Eerst een proef sturen: 1728x1080, 60 fps, liggend 8:5.
+3. Feedback verwerken en alleen veranderen wat hij noemt. De rest blijft gelijk.
+4. 4K (3456x2160) pas als hij "4K" zegt. Staand alleen als hij "staand" zegt.
+5. Lengte ongeveer 13 tot 17 seconden. Vijf seconden is te kort.
+
+## Tempo en opbouw
+- Snel: ongeveer 7 wissels per seconde, elke wissel precies op een tel.
+- Opening: elke keer anders, zie "Intro" in sjabloon.md.
+- Reeksen harde, snelle foto's, elke foto met een zachte klik. Daartussen echte actieclips.
+- Goals: de trap op een zware slag, de bal in het net op een zware slag, daarna het juichen.
+- Afwisselen: speler los op wit, zwart-wit dat naar kleur springt, naam groot achter hem. Een fotomuur mag, maar hoeft niet elke keer.
+- Minimaal 2 mooie overgangen, geen ster-overgang. De zoom in het oog en het vliegen door het rugnummer zijn al gebruikt.
+- Slot: speler met zijn naam of rugnummer in beeld, langzaam naar zwart, tegelijk met het liedje.
+
+## Snelheid van clips
+- Geen slow motion. Herhalingen terug naar echte snelheid.
+- Maar het mag ook niet versneld lijken: gewoon normaal.
+- Geen enkele clip of foto twee keer in dezelfde edit.
+
+## Kleur
+- Natuurlijk en rijk: groen gras dat niet nep lijkt, wit is wit, normale huid.
+- Niet donker, niet te licht. Goals mogen nooit donker of flets zijn.
+- Luxe en aesthetic, geen gloed of zware filters over de foto's.
+
+## Kwaliteit
+- Alleen scherpe bronnen. "4K" in de titel van een video zegt niets: vergelijk altijd uitsneden op ware grootte.
+  De officiele upload van de bond, club of competitie (1080p, 60 fps) is vaak beter dan een fan-upload in "4K".
+- Voor 4K gaat elke clip en elke foto apart door quality-enhance: buurbeelden samenvoegen, schoonmaken, opbouwen.
+  Nep-4K eerst verkleinen naar 1080p. Goede bron: sterkte rond .55. Zwakke bron: rond .80. Gezichten altijd zachter.
+- Beelden die half in elkaar overlopen (elk tweede beeld een mengbeeld) eruit halen.
+- Niets mag op AI lijken. Geen AI-foto's of AI-clips van spelers.
+
+## Foto's en clips kiezen
+- Echte, aesthetic foto's in hoge kwaliteit (Pinterest, grootste versie).
+- Geen foto's met tekst, logo of naam van een andere maker. Kijk op ware grootte, ook in het publiek.
+- Geen standaard wedstrijdfoto's als er iets mooiers is. Alleen goals die echt een banger zijn.
+- Geen clips waarop hij met zijn handen aan zijn achterste of broek zit.
+- Geen persoonlijke foto's gebruiken, behalve als hij die zelf voor deze edit stuurt.
+- Teksten en cijfers moeten kloppen (rugnummer, club, seizoen).
+
+## Muziek en geluid
+- Zelf het tempo meten. Liedje hard en schoon: ongeveer -7 LUFS, piek onder -0,5 dB.
+- Geen extra stemmen, geen vrouwenstem naast het liedje, geen computerstem, tenzij hij erom vraagt.
+- Einde: het liedje maakt zijn zin af, stopt vlak voor de volgende slag en sterft uit met een zachte galm (1 tot 2 s).
+  Nooit midden in een zin afkappen. Het beeld loopt mee en gaat samen met het geluid naar zwart.
+- AAC maken met `-aac_tns 0 -aac_pns 0 -b:a 320k`, anders schiet de piek over nul.
+
+## Een voorbeeld-link van hem
+- Alleen de stijl overnemen, met eigen beelden. Nooit naam, logo of slogan van de andere maker.
+
+## Controle voor versturen
+- Overzicht van alle beelden bekijken: tekst in beeld, maskers (armen, haar), scoreborden, dubbele beelden, einde zwart.
+- Uitsneden van clips op ware grootte bekijken, vooral goals en gezichten.
+- Helemaal afspelen, lengte van beeld en geluid gelijk, luidheid en piek meten.
+- Sturen met een korte uitleg van wat er veranderd is.
+
+## Korte woorden van hem
+- "4K": maak de laatste proef in 4K. "Klaar?": zeg hoe ver het is.
+- "Doe een nieuwe van [speler] met [liedje]": meteen beginnen met een proef.
+
+## Bijhouden
+Zegt hij iets over de stijl dat hier nog niet staat, zet het er dan bij.
+Deze map is openbaar: alleen stijl opslaan, nooit persoonlijke dingen, foto's of clips.
