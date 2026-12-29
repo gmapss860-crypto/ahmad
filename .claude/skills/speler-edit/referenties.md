@@ -80,3 +80,6 @@ Mooi als kort stuk van 2 tot 4 seconden. Niet de hele edit, want hij wil geen do
 
 ## Posten
 Hij plaatst ongeveer 3 keer per dag. Vaste herkenbare stijl, eerste seconde sterk, laatste beeld loopt mooi terug naar het eerste.
+
+**Armen wijd + witte lijst (Bellingham).** Begin met een reeks foto's in hetzelfde gebaar, gezicht steeds op precies dezelfde plek.
+Rugfoto's waarbij het nummer op zijn plek blijft terwijl het shirt wisselt. Rustige foto's in een witte lijst die langzaam groter wordt.

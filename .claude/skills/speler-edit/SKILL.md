@@ -44,13 +44,28 @@ Twijfel je tussen iets nieuws en onze stijl, kies dan onze stijl. Nooit een heel
 5. Lengte ongeveer 13 tot 17 seconden. Vijf seconden is te kort.
 
 ## Tempo en opbouw
-- Snel: ongeveer 7 wissels per seconde, elke wissel precies op een tel.
+- Snel: in reeksen tot ongeveer 7 wissels per seconde, maar altijd op een hoorbare slag. Zie "Op de beat".
 - Opening: elke keer anders, zie "Intro" in sjabloon.md.
 - Reeksen harde, snelle foto's, elke foto met een zachte klik. Daartussen echte actieclips.
 - Goals: de trap op een zware slag, de bal in het net op een zware slag, daarna het juichen.
 - Afwisselen: speler los op wit, zwart-wit dat naar kleur springt, naam groot achter hem. Een fotomuur mag, maar hoeft niet elke keer.
-- Minimaal 2 mooie overgangen, geen ster-overgang. De zoom in het oog en het vliegen door het rugnummer zijn al gebruikt.
+- Minimaal 2 mooie overgangen, geen ster-overgang en geen draai-overgang (tollend beeld). De zoom in het oog en het vliegen door het rugnummer zijn al gebruikt.
 - Slot: speler met zijn naam of rugnummer in beeld, langzaam naar zwart, tegelijk met het liedje.
+
+## Op de beat (belangrijkste controle, geldt voor ELK liedje)
+Een rekenraster dat klopt is niet genoeg: elke wissel moet op een klap vallen die je echt hoort.
+1. Meet eerst alle slagen: `python scripts/slag.py lied.wav begin duur [stap]`. Dat geeft bas, snare, hi-hat en stem met tijd en kracht.
+2. Zet wissels alleen op gemeten slagen. Nooit een foto op een halve stap waar niets te horen is.
+   Volg het ritme van het liedje: soms langer vasthouden, dan een snelle reeks op de hi-hats. Geen gelijkmatige stroom. Dit gaat voor op "7 per seconde".
+3. Elke zware bas en elke harde snare doet iets in beeld: nieuwe clip, trap, bal in het net, grote zoom, nieuwe achtergrond of titel.
+   Ook midden in een lange clip. Bas = grote klap, snare = korte tik, hi-hat = fotowissel.
+4. Nieuwe clips en de titel beginnen op een bas of harde snare, niet op een stil moment.
+5. Balcontact: zoek beeld voor beeld het moment dat de voet de bal raakt en zet precies dat beeld op de slag. Niet schatten.
+   Ook 2 beelden te laat voel je al. Zelfde voor de bal die over de lijn gaat.
+6. Overgangen landen OP de slag: de beweging begint ervoor en het nieuwe beeld staat er op de klap. Lichte flits, anders zie je de wissel niet.
+7. Klik en extra bas alleen op dezelfde gemeten slagen.
+8. Voor versturen altijd `python scripts/beatcheck.py lied.wav begin duur events.json`. Alleen sturen bij 0 fouten.
+   Daarna in de gemaakte video zelf nameten waar de wissels vallen.
 
 ## Snelheid van clips
 - Geen slow motion. Herhalingen terug naar echte snelheid.
