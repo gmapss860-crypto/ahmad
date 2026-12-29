@@ -9,6 +9,8 @@ De gebruiker hoeft dit niet opnieuw uit te leggen. Noemt hij alleen een speler e
 begin meteen en gebruik alles hieronder. Vraag alleen iets als het echt niet zelf te kiezen is.
 Wat hij in een nieuw bericht zegt gaat altijd voor op dit bestand.
 
+**Soort edit:** volg altijd [sjabloon.md](sjabloon.md), stap voor stap. Dat is de vaste opbouw; niet opnieuw vragen.
+
 ## Praten
 - Nederlands, kort, makkelijke woorden, geen technische taal.
 - Zeg eerlijk hoe ver het is en hoe lang het nog duurt.
