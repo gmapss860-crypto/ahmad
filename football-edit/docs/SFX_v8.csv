@@ -1,0 +1,39 @@
+picture time s,sound,level dBFS peak,picture event
+2.20,shutter,-24,photo card lands
+2.40,shutter,-24,photo card lands
+2.60,shutter,-24,photo card lands
+2.80,shutter,-24,photo card lands
+3.00,shutter,-24,photo card lands
+3.20,shutter,-24,photo card lands
+3.40,shutter,-24,photo card lands
+3.60,shutter,-24,photo card lands
+5.85,whoosh,-22,chapter change
+5.80,impact,-15,phrase hit / chapter change
+12.20,impact,-15,phrase hit / chapter change
+14.30,ball strike,-13,shot
+18.29,ball strike,-13,corner
+18.65,whoosh,-22,chapter change
+18.60,impact,-15,phrase hit / chapter change
+19.85,ball strike,-13,shot v Real Madrid
+20.45,net,-20,ball in the net
+22.21,ball strike,-13,chip
+23.20,net,-20,ball in the net
+23.60,shutter,-24,black and white photo
+23.80,shutter,-24,black and white photo
+24.00,shutter,-24,black and white photo
+24.20,shutter,-24,black and white photo
+24.40,shutter,-24,black and white photo
+24.60,shutter,-24,black and white photo
+24.80,shutter,-24,black and white photo
+25.00,impact,-15,phrase hit / chapter change
+26.40,ball strike,-13,free kick v Man United
+27.35,net,-20,ball in the net
+31.45,whoosh,-22,chapter change
+31.40,impact,-15,phrase hit / chapter change
+35.35,ball strike,-13,shot for France
+36.00,net,-20,ball in the net
+37.85,whoosh,-22,chapter change
+37.80,impact,-15,phrase hit / chapter change
+42.60,ball strike,-13,solo shot v Man United
+43.40,net,-20,ball in the net
+44.20,impact,-15,phrase hit / chapter change

@@ -26,3 +26,6 @@ Get/rotate a key at [Google AI Studio](https://aistudio.google.com/apikey).
 
 Vendored from `AgriciDaniel/banana-claude` (MIT licensed, see
 `.claude/skills/banana/LICENSE`), standalone `skills/banana/` directory, version 3.0.0.
+
+## Football edit pipeline
+See [`football-edit/README.md`](football-edit/README.md): beat-synced, FFmpeg-based football edit pipeline plus CapCut build plan.

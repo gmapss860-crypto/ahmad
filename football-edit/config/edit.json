@@ -1,0 +1,428 @@
+{
+ "_readme": "Everything the pipeline is allowed to put on screen lives here. No text is ever invented: if 'texts' is empty there is no text.",
+ "start_bar": 0,
+ "bars": 17,
+ "height": 1920,
+ "fps": 120,
+ "seed": 11,
+ "intro_style": "photo",
+ "slowmo_low_energy": true,
+ "bw_pre_drop": true,
+ "fit": "cover",
+ "focus_x": 0.5,
+ "grade": {
+  "warm": 0.25,
+  "contrast": 1.1,
+  "saturation": 1.0,
+  "halation": 0.35,
+  "glow": 0,
+  "grain": 3,
+  "vignette": true
+ },
+ "ending": "fade",
+ "font": "assets/fonts/display.ttf",
+ "texts": [],
+ "_texts_example": [
+  {
+   "words": [
+    "WORD ONE",
+    "WORD TWO"
+   ],
+   "at": "drop",
+   "style": "impact",
+   "every_beats": 1,
+   "red": [
+    "WORD TWO"
+   ]
+  },
+  {
+   "words": [
+    "YOU"
+   ],
+   "behind": true,
+   "_note": "text-behind-player: needs input/cutouts/<photo>.png"
+  }
+ ],
+ "_texts_styles": "impact | red | lyric | 3d ; at = bar:N | beat:N | drop",
+ "pool": {
+  "v1": [
+   "f18",
+   "f24",
+   "f26",
+   "f28",
+   "f32",
+   "f35",
+   "f40",
+   "f41",
+   "f43",
+   "f53",
+   "f54",
+   "f47",
+   "f57",
+   "f59",
+   "t11.35-12.30",
+   "f21",
+   "f31"
+  ],
+  "v2": [
+   7,
+   8,
+   11,
+   14,
+   21,
+   23,
+   "f19",
+   "f26"
+  ],
+  "v3": [
+   "f1",
+   "f5",
+   "f10",
+   "f14",
+   "f17",
+   "f20",
+   "f24"
+  ],
+  "v4": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   28,
+   29,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   40,
+   41,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   "f41"
+  ]
+ },
+ "bottom_crop": {},
+ "source_filter": {
+  "v1": "eq=saturation=0.78",
+  "v2": "colorbalance=rs=-0.05:rm=-0.10:rh=-0.10:bs=0.05:bm=0.10:bh=0.10,eq=saturation=0.52",
+  "v3": "eq=saturation=0.5",
+  "v4": "eq=saturation=1.2"
+ },
+ "sharpen": 0.6,
+ "trim_start": 0.06,
+ "trim_end": 0.04,
+ "delogo": {
+  "v1": [
+   [
+    45.8,
+    81.6,
+    8.6,
+    4.8
+   ]
+  ],
+  "v2": [
+   [
+    45.5,
+    88.2,
+    9.0,
+    4.0
+   ],
+   [
+    37.8,
+    2.2,
+    24.0,
+    4.6
+   ]
+  ],
+  "v4": [
+   [
+    43.3,
+    74.8,
+    13.4,
+    5.0
+   ]
+  ]
+ },
+ "focus_by_clip": {
+  "v2": 0.58
+ },
+ "tags": {
+  "calm": [
+   "v4:15",
+   "v4:16",
+   "v2:7"
+  ],
+  "hype": [
+   "v2:21",
+   "v2:23",
+   "v4:19",
+   "v4:20",
+   "v4:33",
+   "v4:34",
+   "v4:44",
+   "v4:47",
+   "v4:49",
+   "v3:f1",
+   "v3:f5",
+   "v3:f10",
+   "v3:f14",
+   "v3:f17",
+   "v3:f20"
+  ]
+ },
+ "intro": [
+  {
+   "clip": "v1",
+   "start": 28.4,
+   "end": 29.7,
+   "beats": 2,
+   "speed": 1.0,
+   "fx": [
+    "fadein",
+    "drift",
+    "bw"
+   ]
+  },
+  {
+   "clip": "v1",
+   "start": 2.65,
+   "end": 3.9,
+   "beats": 2,
+   "speed": 1.0,
+   "fx": [
+    "drift"
+   ]
+  },
+  {
+   "clip": "v1",
+   "start": 11.35,
+   "end": 12.3,
+   "beats": 2,
+   "speed": 0.8,
+   "fx": [
+    "drift"
+   ]
+  }
+ ],
+ "outro": [
+  {
+   "clip": "v1",
+   "start": 36.8,
+   "end": 40.0,
+   "beats": 4,
+   "speed": 0.85,
+   "fx": [
+    "drift",
+    "fadeout",
+    "lift"
+   ]
+  }
+ ],
+ "pace": {
+  "low": [
+   4,
+   2,
+   4,
+   4,
+   8
+  ],
+  "mid": [
+   4,
+   4,
+   8
+  ],
+  "high": 4,
+  "drop": 4,
+  "build": 2
+ },
+ "min_speed": 0.8,
+ "min_shot": 0.5,
+ "dissolve": {
+  "low": 0,
+  "mid": 0,
+  "high": 0
+ },
+ "graphics": [
+  {
+   "type": "hook",
+   "at": 0.3,
+   "dur": 1.8
+  },
+  {
+   "type": "leak",
+   "at": 23.6,
+   "dur": 2.0
+  },
+  {
+   "type": "dim",
+   "at": 19.7,
+   "dur": 1.7,
+   "args": {
+    "alpha": 0.55
+   }
+  },
+  {
+   "type": "card",
+   "at": 19.7,
+   "dur": 1.7
+  },
+  {
+   "type": "leak",
+   "at": 39.6,
+   "dur": 2.0
+  },
+  {
+   "type": "circled",
+   "at": 40.0,
+   "dur": 1.3
+  },
+  {
+   "type": "scoreboard",
+   "at": 14,
+   "dur": 1.4,
+   "args": {
+    "t": 24.5,
+    "tag": 0
+   }
+  },
+  {
+   "type": "scoreboard",
+   "at": 27,
+   "dur": 1.4,
+   "args": {
+    "t": 26.5,
+    "tag": 1
+   }
+  },
+  {
+   "type": "dim",
+   "at": 16.2,
+   "dur": 1.2,
+   "args": {
+    "alpha": 0.55
+   }
+  },
+  {
+   "type": "news",
+   "at": 16.2,
+   "dur": 1.2
+  },
+  {
+   "type": "hook_stack",
+   "at": 0.0,
+   "dur": 2.6,
+   "args": {
+    "fast": true
+   }
+  },
+  {
+   "type": "dim",
+   "at": 38,
+   "dur": 1.9,
+   "args": {
+    "alpha": 0.5
+   }
+  },
+  {
+   "type": "collage",
+   "at": 38,
+   "dur": 1.9
+  },
+  {
+   "type": "dim",
+   "at": 58.6,
+   "dur": 3.2,
+   "args": {
+    "alpha": 0.55
+   }
+  },
+  {
+   "type": "finale",
+   "at": 58.6,
+   "dur": 3.2
+  }
+ ],
+ "contrast": {
+  "bw": [
+   18,
+   52
+  ],
+  "invert": [
+   14,
+   40
+  ]
+ },
+ "transitions": {
+  "whip": [
+   6,
+   12,
+   16,
+   21,
+   28,
+   33,
+   44,
+   49,
+   58
+  ],
+  "flash": [
+   2,
+   4,
+   24,
+   40,
+   56,
+   63.9
+  ],
+  "split": [
+   36,
+   52
+  ]
+ },
+ "split_s": 0.16,
+ "stutter": [
+  28,
+  40
+ ],
+ "ramps": [
+  29,
+  45
+ ],
+ "impact_beats": [
+  47.5,
+  51,
+  54.5,
+  57,
+  59.5,
+  61
+ ],
+ "scene_grade": {
+  "warm": [
+   9,
+   15,
+   31,
+   52
+  ],
+  "cool": [
+   8,
+   25,
+   43,
+   47.5
+  ]
+ },
+ "swap_src": {
+  "v1@12.014": "v1@24.3",
+  "v4@27.56#2": "v1@43.5",
+  "v4@28.124": "v1@24.7"
+ },
+ "swap_beat": {
+  "39.5": "v1@3.4x0.13"
+ }
+}

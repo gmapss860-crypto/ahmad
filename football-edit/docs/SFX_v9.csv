@@ -1,0 +1,33 @@
+picture time s,sound,level dBFS peak,picture event
+2.00,shutter,-24,photo card lands
+2.20,shutter,-24,photo card lands
+2.40,shutter,-24,photo card lands
+2.60,shutter,-24,photo card lands
+2.80,shutter,-24,photo card lands
+3.00,shutter,-24,photo card lands
+5.85,whoosh,-22,chapter change
+5.80,impact,-15,phrase hit
+12.20,impact,-15,phrase hit
+12.20,ball strike,-13,shot v Real Madrid
+14.40,ball strike,-13,corner
+16.60,ball strike,-13,shot v Stuttgart
+17.20,shutter,-24,black and white photo
+17.40,shutter,-24,black and white photo
+17.60,shutter,-24,black and white photo
+17.80,shutter,-24,black and white photo
+18.00,shutter,-24,black and white photo
+18.20,shutter,-24,black and white photo
+18.65,whoosh,-22,chapter change
+18.40,shutter,-24,black and white photo
+18.60,impact,-15,phrase hit
+19.80,ball strike,-13,goal v Real Madrid
+20.40,net,-20,ball in the net
+25.00,impact,-15,phrase hit
+25.00,ball strike,-13,free kick v Man United
+25.90,net,-20,ball in the net
+27.25,whoosh,-22,chapter change
+31.45,whoosh,-22,chapter change
+31.40,impact,-15,phrase hit
+37.80,impact,-15,phrase hit
+37.80,ball strike,-13,solo shot v Man United
+38.60,net,-20,ball in the net
