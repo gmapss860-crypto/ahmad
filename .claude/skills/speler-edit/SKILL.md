@@ -6,10 +6,11 @@ description: Vaste stijl en werkwijze voor alle voetbal-edits (TikTok) van elke 
 # Speler-edit: de vaste stijl
 
 De gebruiker hoeft dit niet opnieuw uit te leggen. Noemt hij alleen een speler en een liedje, dan is dat genoeg:
-begin meteen en gebruik alles hieronder. Vraag alleen iets als het echt niet zelf te kiezen is.
+lees ook sjabloon.md en referenties.md, begin meteen en gebruik alles hieronder. Vraag alleen iets als het echt niet zelf te kiezen is.
 Wat hij in een nieuw bericht zegt gaat altijd voor op dit bestand.
 
 **Soort edit:** gebruik [sjabloon.md](sjabloon.md) als basis voor tempo en opbouw. De intro, overgangen en effecten wisselen per edit.
+**Welke stijl:** kies zelf met [referenties.md](referenties.md), op basis van het liedje en de speler. Vraag niet om een referentie.
 
 ## Altijd doen (elke video)
 1. Minimaal 2 mooie overgangen (transitions) per video, naast de harde wissels. Per edit andere kiezen, passend bij de sfeer.
