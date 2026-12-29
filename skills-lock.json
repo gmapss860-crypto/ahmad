@@ -1,0 +1,23 @@
+{
+  "skills": {
+    "beat-sync-editing": {
+      "computedHash": "95879c7495282bb80eadfa27c93f465e0c706f086f118d9a86de5044b8435068",
+      "installMode": "copy",
+      "source": "../iart-ai/motion-design-skills",
+      "sourceType": "local"
+    },
+    "color-grading-finishing": {
+      "computedHash": "0d98306283052a69fb53574b88416bdfa21703778f6ee8a32eae3d1b9c5ac733",
+      "installMode": "copy",
+      "source": "../calesthio/generative-media-skills",
+      "sourceType": "local"
+    },
+    "find-skills": {
+      "computedHash": "dbae978a235df400b15918518c12b274a8d31665b0f4114ecfd1154d0e5d6ae1",
+      "installMode": "copy",
+      "source": "../vercel-labs/skills",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}
