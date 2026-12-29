@@ -24,11 +24,12 @@ Twijfel je tussen iets nieuws en onze stijl, kies dan onze stijl. Nooit een heel
 
 ## Altijd doen (elke video)
 1. Minimaal 2 mooie overgangen (transitions) per video, naast de harde wissels. Per edit andere kiezen, passend bij de sfeer.
+   Ze moeten echt opvallen: ongeveer een kwart seconde (14 tot 18 beelden) en klaar op de slag. Drie beelden ziet niemand.
 2. Snelle foto's en snelle switches op de beat. Dat is de kern van elke edit.
 3. Bij elke switch het klikgeluid: het korte tikje van een camerarol of scrollwiel op een iPhone. Zacht genoeg dat het liedje voorop blijft.
 4. Clips zijn goals: alleen bangers, met de aanloop en het juichen erbij. Geen losse vulclips.
 5. Alleen clips in echte 4K-kwaliteit. Bestaat die niet, dan de scherpste officiele bron en die zelf verbeteren.
-6. Elke keer een nieuwe, mooie intro. Kies eerst een sfeer die past bij speler, liedje, club en land, en bouw daar de intro op.
+6. Elke keer een nieuwe, mooie intro, minstens zo goed als die van de vorige edits. Een rijtje foto's achter elkaar is geen intro. Kies eerst een sfeer die past bij speler, liedje, club en land, en bouw daar de intro op.
 7. Gemaakt voor het publiek op TikTok: jonge voetbalfans. De eerste seconde moet meteen pakken, daarna geen saai moment.
 8. Zelf creatief zijn: per edit minstens een nieuw idee dat nog niet in een vorige edit zat.
 
@@ -76,6 +77,7 @@ Een rekenraster dat klopt is niet genoeg: elke wissel moet op een klap vallen di
 - Natuurlijk en rijk: groen gras dat niet nep lijkt, wit is wit, normale huid.
 - Niet donker, niet te licht. Goals mogen nooit donker of flets zijn.
 - Luxe en aesthetic, geen gloed of zware filters over de foto's.
+- Foto's houden precies hun eigen kleur. Geen automatische witbalans of kleurfilter: dan worden witte shirts groenig.
 
 ## Kwaliteit
 - Alleen scherpe bronnen. "4K" in de titel van een video zegt niets: vergelijk altijd uitsneden op ware grootte.
@@ -86,7 +88,9 @@ Een rekenraster dat klopt is niet genoeg: elke wissel moet op een klap vallen di
 - Niets mag op AI lijken. Geen AI-foto's of AI-clips van spelers.
 
 ## Foto's en clips kiezen
-- Echte, aesthetic foto's in hoge kwaliteit (Pinterest, grootste versie).
+- Echte, aesthetic foto's in hoge kwaliteit (Pinterest, grootste versie). De uitsnede is minstens ongeveer 1400 pixels breed.
+  Eerst alle foto's op grootte sorteren en alleen uit de beste kiezen. Een wazige clip gaat eruit, ook als het moment leuk is.
+- Hoofd en armen helemaal in beeld, behalve bij een echte close-up.
 - Geen foto's met tekst, logo of naam van een andere maker. Kijk op ware grootte, ook in het publiek.
 - Geen standaard wedstrijdfoto's als er iets mooiers is. Alleen goals die echt een banger zijn.
 - Geen clips waarop hij met zijn handen aan zijn achterste of broek zit.
@@ -102,6 +106,11 @@ Een rekenraster dat klopt is niet genoeg: elke wissel moet op een klap vallen di
 
 ## Een voorbeeld-link van hem
 - Alleen de stijl overnemen, met eigen beelden. Nooit naam, logo of slogan van de andere maker.
+
+## Effecten: het moet leuk zijn om naar te kijken
+- Per edit een paar speelse effecten: foto's met diepte (speler komt naar voren, achtergrond schuift), een lichtspoor achter de bal,
+  een golf in beeld op een harde klap, glans over de letters. Nooit alles tegelijk en de speler blijft goed te zien.
+- Eindtitel: kies een foto waar armen en mouwen los van de letters staan. Nooit een arm of mouw afsnijden.
 
 ## Controle voor versturen
 - Overzicht van alle beelden bekijken: tekst in beeld, maskers (armen, haar), scoreborden, dubbele beelden, einde zwart.
