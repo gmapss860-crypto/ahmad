@@ -39,9 +39,9 @@ Twijfel je tussen iets nieuws en onze stijl, kies dan onze stijl. Nooit een heel
 
 ## Werkwijze
 1. Zelf de speler, clips en foto's zoeken. Beste bron eerst (zie Kwaliteit).
-2. Eerst een proef sturen: 1728x1080, 60 fps, liggend 8:5.
+2. Eerst een proef sturen: 1440x1080, 60 fps, **liggend 4:3 (sinds Bellingham vast voor elke edit)**. Meteen in 4:3 opbouwen, zodat grote woorden en gezichten er heel op staan.
 3. Feedback verwerken en alleen veranderen wat hij noemt. De rest blijft gelijk.
-4. 4K (3456x2160) pas als hij "4K" zegt. Staand alleen als hij "staand" zegt.
+4. 4K (2880x2160) pas als hij "4K" zegt. Staand alleen als hij "staand" zegt.
 5. Lengte ongeveer 13 tot 17 seconden. Vijf seconden is te kort.
 
 ## Tempo en opbouw
@@ -105,6 +105,12 @@ Bij Bellingham geen foto's uit zijn tijd bij Dortmund.
 - Niet donker, niet te licht. Goals mogen nooit donker of flets zijn.
 - Luxe en aesthetic, geen gloed of zware filters over de foto's.
 - Foto's houden precies hun eigen kleur. Geen automatische witbalans of kleurfilter: dan worden witte shirts groenig.
+
+**Tegen "wazig" en dof (vrienden zagen dit bij Bellingham):** elke clip heeft een laatste kleurstap nodig, ook in de proef.
+- Grijze waas weg: zwartpunt 0,045 tot 0,07, wit op 0,97 tot 1,0. Shirt wit houden zonder dat plooien verdwijnen.
+- Kleurzweem van het stadion eruit (paars/blauw), gras echt groen, huid warm.
+- Diepte in de middentonen en scherpte op randen, met een drempel zodat ruis niet meegaat. Vast per scene, dus geen geflikker.
+- Altijd voor en na naast elkaar bekijken.
 
 ## Kwaliteit
 - Alleen scherpe bronnen. "4K" in de titel van een video zegt niets: vergelijk altijd uitsneden op ware grootte.
