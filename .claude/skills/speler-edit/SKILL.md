@@ -68,6 +68,10 @@ Een rekenraster dat klopt is niet genoeg: elke wissel moet op een klap vallen di
 8. Voor versturen altijd `python scripts/beatcheck.py lied.wav begin duur events.json`. Alleen sturen bij 0 fouten.
    Daarna in de gemaakte video zelf nameten waar de wissels vallen.
 
+**Les (Bellingham, proef 4 afgekeurd):** elke wissel lag op een gemeten tik en toch voelde het niet op de beat.
+Er zaten te veel wissels op kleine tikjes. Dus: grote wissels alleen op de vaste klap (elke 1 of 2 tellen), minder en langere scenes
+(ongeveer 15 in 17 s), woorden verschijnen op de tel, het schot valt op de bas. Meet dit na in het echte bestand: beeld binnen ongeveer 2 beeldjes van de klap.
+
 ## Snelheid van clips
 - Geen slow motion. Herhalingen terug naar echte snelheid.
 - Maar het mag ook niet versneld lijken: gewoon normaal.

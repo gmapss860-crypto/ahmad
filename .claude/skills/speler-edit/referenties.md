@@ -87,3 +87,8 @@ Rugfoto's waarbij het nummer op zijn plek blijft terwijl het shirt wisselt. Rust
 op de slagen, de camera duikt in de laatste foto en die wordt de clip. Aan het eind wordt het laatste beeld weer een bladzijde.
 Overgangen: papier dat scheurt en een bladzijde die omslaat, met het geluid erbij. Gezicht op dezelfde plek terwijl de foto wisselt.
 Voor een volgende edit iets anders bedenken op dit niveau, niet weer een boek.
+
+**Rustige film-stijl (voorbeeld bij Bellingham, proef 5, nog niet beoordeeld).** Lange, rustige scenes met een eigen idee, warm en donker, elke wissel op de klap:
+speler in de wolken met titel, spotlight met lichtgevend rugnummer, een appje met een woord per tel, groot woord op creme, drie clubs naast elkaar,
+camera langs houten fotolijstjes van zijn loopbaan (rug met nummer per club), speler op de rug voor een projectie, dan snelle clips van een tel, stadion bij nacht als einde.
+Let op: in smalle kolommen geen foto's met armen wijd, en shirt en stadion moeten bij elkaar passen.
