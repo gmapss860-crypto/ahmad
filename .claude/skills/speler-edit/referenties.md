@@ -88,7 +88,12 @@ op de slagen, de camera duikt in de laatste foto en die wordt de clip. Aan het e
 Overgangen: papier dat scheurt en een bladzijde die omslaat, met het geluid erbij. Gezicht op dezelfde plek terwijl de foto wisselt.
 Voor een volgende edit iets anders bedenken op dit niveau, niet weer een boek.
 
-**Rustige film-stijl (voorbeeld bij Bellingham, proef 5, nog niet beoordeeld).** Lange, rustige scenes met een eigen idee, warm en donker, elke wissel op de klap:
+**Rustige film-stijl (voorbeeld bij Bellingham, proef 5: AFGEKEURD, leek op AI).** Lange, rustige scenes met een eigen idee, warm en donker, elke wissel op de klap:
 speler in de wolken met titel, spotlight met lichtgevend rugnummer, een appje met een woord per tel, groot woord op creme, drie clubs naast elkaar,
 camera langs houten fotolijstjes van zijn loopbaan (rug met nummer per club), speler op de rug voor een projectie, dan snelle clips van een tel, stadion bij nacht als einde.
 Let op: in smalle kolommen geen foto's met armen wijd, en shirt en stadion moeten bij elkaar passen.
+
+**Minder AI (zijn feedback op proef 5: hij wil proef 3 terug, maar echter).** Wat nep lijkt: uitgeknipte speler op een gemaakte achtergrond, gloed en gouden letters,
+getekende tafel of lijstjes, goudstof, lichtspoor, draaiende patronen achter zijn hoofd. Wat echt lijkt: foto's van echt hout, linnen en papier als materiaal,
+foto's als afdruk met witte rand en schaduw, raamlicht over de tafel, camera die een heel klein beetje beweegt, fijne filmkorrel, letters gewoon in de clip zelf.
+Het fotoboek mag dus weer, maar alleen zo. Van een voorbeeldvideo een kleine mix: een of twee scenes, niet alles.
