@@ -76,6 +76,13 @@ Er zaten te veel wissels op kleine tikjes. Dus: grote wissels alleen op de vaste
 Dat is 50 tot 60 wissels in 13 tot 18 s. Bellingham proef 6 had er 25: te traag, afgekeurd. Rustige foto's van een halve seconde of langer niet doen,
 ook niet als een voorbeeldvideo rustig is. Onze stijl gaat voor.
 
+**Songtekst in beeld (gevraagd bij Bellingham proef 7: zonder tekst voelt de edit droog).** Niet het hele liedje, alleen de paar bekende woorden, elk op het moment dat het gezongen wordt.
+Vier manieren, door elkaar: groot achter de speler (vast in het stadion, beweegt mee met de camera), als poster over het hele beeld die in drie foto's openklapt,
+als tekstscherm van een muziekspeler dat per woord wit wordt, en als berichtje dat woord voor woord verschijnt. Daartussen kleine witte letters onderin, een woord tegelijk.
+Woorden timen met whisper op het stukje zelf; woorden die niet zeker te verstaan zijn weglaten.
+
+**Outro nooit plat:** geen stilstaande foto met een naam erboven. Wel een echte clip die op de klap begint (armen open), camera beweegt, letters zitten achter hem in het stadion, hij loopt weg met zijn rugnummer.
+
 ## Snelheid van clips
 - Geen slow motion. Herhalingen terug naar echte snelheid.
 - Maar het mag ook niet versneld lijken: gewoon normaal.
