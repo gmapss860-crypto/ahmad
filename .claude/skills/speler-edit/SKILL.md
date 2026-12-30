@@ -112,7 +112,7 @@ Er zaten te veel wissels op kleine tikjes. Dus: grote wissels alleen op de vaste
 - Alleen de stijl overnemen, met eigen beelden. Nooit naam, logo of slogan van de andere maker.
 
 ## Effecten: rustig houden, gewoon onze stijl
-- Proef 3 van Bellingham (boek, scheurend papier, goudstof, lichtspoor, golven) was te veel en leek op AI. Dat niet meer doen.
+- Bellingham proef 3 (fotoboek): het idee vindt hij goed, maar het leek op AI. Goudstof, lichtspoor en golven niet meer doen. Een boek mag alleen met echte materialen (zie referenties.md, "Minder AI").
 - Voorbeeld is de Neymar x Not You Too edit: polaroids met camera erlangs, titelkaart met groot nummer, groot woord achter de speler,
   kaartjes die groeien, drieluik, snelle foto's en korte clips. Het leuke komt uit de beelden en het ritme, niet uit effecten.
 - Wel: harde wissels op de slag, een kleine zoom op harde klappen en ongeveer 2 zichtbare overgangen (snelle veeg).
