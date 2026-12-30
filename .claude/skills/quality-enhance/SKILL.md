@@ -37,6 +37,13 @@ once from GitHub to `~/.cache/quality-enhance` and are converted without torch.
 - Compare source and result side by side at 100%, above all faces and shirt letters. Show the user.
 - Be honest: this cleans and sharpens, it does not bring back detail that was never recorded. A better source wins.
 
+## Against the plastic look
+- Finish from the `esrgan-4k-upscale` skill: light moving grain on the final export (`noise=c0s=4:c0f=t+u` after `format=yuv420p`).
+  Do not blend the source in again: `enhance.py` already mixes in 25%, more makes it soft (tested side by side).
+- Fast setting for video: feed the network a smaller frame (about .56x), twice as fast, almost no visible difference on soft 1080p.
+- `video2x` needs a graphics card with Vulkan and uses the same models: only useful on a gaming PC.
+- `image-upscaling` (inference.sh) needs an account and sends the files to their server: only when the user asks.
+
 ## Paid or other options (only when the user asks, and after naming the cost)
 - Topaz API (`TopazLabs/topaz-mcp`): paid key, files go to Topaz.
 - VideoUpscaler (`arkyu2077/ai-video-upscaler`): paid API, 1-3 credits per second, files go to their server.
