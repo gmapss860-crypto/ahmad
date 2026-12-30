@@ -87,6 +87,14 @@ Woorden timen met whisper op het stukje zelf; woorden die niet zeker te verstaan
 (felroze shirt, rode of gele tribune, gekleurd gordijn). Ook de kleine foto's in filmrol en fototafel. Bellingham x Dreams: nachtblauw, wit, zwart met goud, warm creme.
 Bij Bellingham geen foto's uit zijn tijd bij Dortmund.
 
+**Op de beat, vaste werkwijze (Bellingham proef 9 was nog niet strak genoeg):**
+1. Meet alle aanslagen apart: kick (35-130 Hz), snare (1,2-4,5 kHz), hi-hat (boven 7,5 kHz). Schrijf ze op in 16e tellen.
+2. Snelle foto's nooit in een los ritme (drie per twee tellen gaat tegen de drum in). Wel lang-kort-kort: 1, 1/2, 1/2 stap. De lange foto landt op de echte slag.
+3. In clips springt het beeld op de slagen naar dichterbij en terug (1,15 tot 1,28x), hoofd en bal blijven in beeld. Contact met de bal op een zware slag.
+4. Bewegingen (fototafel, boek) versnellen tot de slag en stoppen dan hard, met een korte klap in de zoom. Niet zacht uitrollen.
+5. Klikjes op dezelfde plek als de drum, halve stappen zachter. Geluid zo leggen dat de aanslag op het begin van een beeld valt.
+6. Controle op het klare bestand: van alle sterke slagen tellen hoeveel er een sprong of klap in beeld hebben (binnen 35 ms).
+
 ## Snelheid van clips
 - Geen slow motion. Herhalingen terug naar echte snelheid.
 - Maar het mag ook niet versneld lijken: gewoon normaal.
