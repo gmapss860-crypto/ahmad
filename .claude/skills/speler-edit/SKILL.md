@@ -78,10 +78,14 @@ ook niet als een voorbeeldvideo rustig is. Onze stijl gaat voor.
 
 **Songtekst in beeld (gevraagd bij Bellingham proef 7: zonder tekst voelt de edit droog).** Niet het hele liedje, alleen de paar bekende woorden, elk op het moment dat het gezongen wordt.
 Vier manieren, door elkaar: groot achter de speler (vast in het stadion, beweegt mee met de camera), als poster over het hele beeld die in drie foto's openklapt,
-als tekstscherm van een muziekspeler dat per woord wit wordt, en als berichtje dat woord voor woord verschijnt. Daartussen kleine witte letters onderin, een woord tegelijk.
+als tekstscherm van een muziekspeler dat per woord wit wordt, en als berichtje dat woord voor woord verschijnt. Daartussen witte schuine letters onderin (Playfair Display Italic, bijna 10 % van de hoogte, zachte schaduw), een woord tegelijk, nooit over een naam op een shirt of boek.
 Woorden timen met whisper op het stukje zelf; woorden die niet zeker te verstaan zijn weglaten.
 
 **Outro nooit plat:** geen stilstaande foto met een naam erboven. Wel een echte clip die op de klap begint (armen open), camera beweegt, letters zitten achter hem in het stadion, hij loopt weg met zijn rugnummer.
+
+**Foto's op kleur kiezen.** Eerst de sfeer van het liedje in 3 of 4 kleuren vastleggen, dan alle foto's naast elkaar leggen en eruit halen wat vloekt
+(felroze shirt, rode of gele tribune, gekleurd gordijn). Ook de kleine foto's in filmrol en fototafel. Bellingham x Dreams: nachtblauw, wit, zwart met goud, warm creme.
+Bij Bellingham geen foto's uit zijn tijd bij Dortmund.
 
 ## Snelheid van clips
 - Geen slow motion. Herhalingen terug naar echte snelheid.
