@@ -72,6 +72,10 @@ Een rekenraster dat klopt is niet genoeg: elke wissel moet op een klap vallen di
 Er zaten te veel wissels op kleine tikjes. Dus: grote wissels alleen op de vaste klap (elke 1 of 2 tellen), minder en langere scenes
 (ongeveer 15 in 17 s), woorden verschijnen op de tel, het schot valt op de bas. Meet dit na in het echte bestand: beeld binnen ongeveer 2 beeldjes van de klap.
 
+**Tempo van foto's (gemeten in de goedgekeurde edits):** een foto staat 0,10 tot 0,17 s, in reeksen van 5 tot 10, daartussen clips van 0,5 tot 2 s.
+Dat is 50 tot 60 wissels in 13 tot 18 s. Bellingham proef 6 had er 25: te traag, afgekeurd. Rustige foto's van een halve seconde of langer niet doen,
+ook niet als een voorbeeldvideo rustig is. Onze stijl gaat voor.
+
 ## Snelheid van clips
 - Geen slow motion. Herhalingen terug naar echte snelheid.
 - Maar het mag ook niet versneld lijken: gewoon normaal.

@@ -97,3 +97,7 @@ Let op: in smalle kolommen geen foto's met armen wijd, en shirt en stadion moete
 getekende tafel of lijstjes, goudstof, lichtspoor, draaiende patronen achter zijn hoofd. Wat echt lijkt: foto's van echt hout, linnen en papier als materiaal,
 foto's als afdruk met witte rand en schaduw, raamlicht over de tafel, camera die een heel klein beetje beweegt, fijne filmkorrel, letters gewoon in de clip zelf.
 Het fotoboek mag dus weer, maar alleen zo. Van een voorbeeldvideo een kleine mix: een of twee scenes, niet alles.
+
+**Twee grote overgangen (Bellingham, proef 7, nog niet beoordeeld).** Filmrol: het beeld wordt een plaatje op een filmstrip, drie strips schieten langs, de camera duikt op de klap
+in het eerste beeld van de goal. Fototafel: het beeld wordt een afdruk op een houten tafel, de camera schiet per 2 stappen naar de volgende foto en duikt in de slotfoto.
+Belangrijk: echte bewegingsonscherpte (18 tussenstanden per beeld), aankomst precies op de klap, zoef ervoor en bas erop.
