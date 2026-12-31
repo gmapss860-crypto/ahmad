@@ -71,6 +71,17 @@ Stopt het liedje hard, dan stopt het beeld ook hard. Sterft het uit, dan het bee
 - Lever de proef hoger dan 1080 (2160x1620), anders lijkt hij op de telefoon zacht.
 - Kies clips waar de speler groot in beeld is. Verre tv-beelden ogen altijd wazig: hooguit 4 tellen achter elkaar.
 
+## Volgorde, tempo, tekst en overgangen (vaste regel na feedback op Bellingham versie 2)
+- Shirtkleuren in blokken: eerst alles van de ene kleur, dan de volgende (bijvoorbeeld zwart, roze, wit). Nooit een los beeld in een andere kleur ertussen. Foto's en clips samen.
+- Tempo: gemiddeld minstens 4,5 wissels per seconde. Fotoreeksen op halve tellen (rond 0,08 s), de eerste foto van een reeks dubbel zo lang.
+- Geen haperingen: scenepacks hebben vaak dubbele beelden (25 beelden in een 60-bestand). Haal de dubbele weg en maak tussenbeelden op de juiste tijd. Meet het aantal echte beelden per seconde.
+- Bestand voor de telefoon rond 25 tot 30 Mbit, anders hapert het afspelen.
+- Precies 2 grote overgangen per video, elke keer iets moois en anders:
+  1. Speler blijft staan, de wereld achter hem breekt open naar de volgende clip en hij schiet langs de camera.
+  2. Ongeveer 12 foto's in dezelfde houding, gezicht op dezelfde plek, een vlucht naar voren die precies in de clip met die houding landt.
+- Liedtekst: een stijl voor alle woorden. Groot, hoofdletters, creme, achter de speler, met een korte echo bij binnenkomst. Nooit klein onderaan. Woord zo hoog zetten dat het leesbaar blijft naast zijn hoofd.
+- Intro: meteen beeld en woord, 4 foto's in 2 tellen, dan een clip van dichtbij. Niet donker beginnen.
+
 ## Effecten uit de best bekeken voorbeelden (soort effect overnemen, niet hun beeld)
 - Schuif: nieuw beeld schuift in 2 tot 3 beelden binnen met bewegingsonscherpte, daarna haarscherp. Niet op elke korte foto, anders wordt alles wazig.
 - Strook: een verticale strook van het volgende beeld gaat open en wordt het hele beeld, klaar op de slag.
