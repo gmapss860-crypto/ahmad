@@ -108,3 +108,4 @@ Belangrijk: echte bewegingsonscherpte (18 tussenstanden per beeld), aankomst pre
 - Einde: camera trekt terug uit de cijfers, teller rolt naar het nieuwe jaar, vuurwerk en HAPPY NEW YEAR.
 - Beeld van de officiele accounts zelf (studio, bond, club), zonder tekst in beeld.
 - Begin meteen met de grootste bangers (GTA, Avengers, WK), niet op datum. Alleen dingen die iedereen kent en leuk vindt; twijfel = weglaten.
+- Veel verschillende onderwerpen, van elk 1 tot 3 clips (niet 9 van hetzelfde). Vraag ChatGPT om een lijst op hype en zoek per onderwerp de officiele clip.
