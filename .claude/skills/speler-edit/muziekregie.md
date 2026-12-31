@@ -77,9 +77,11 @@ Stopt het liedje hard, dan stopt het beeld ook hard. Sterft het uit, dan het bee
 - Geen haperingen: scenepacks hebben vaak dubbele beelden (25 beelden in een 60-bestand). Haal de dubbele weg en maak tussenbeelden op de juiste tijd. Meet het aantal echte beelden per seconde.
 - Bestand voor de telefoon rond 25 tot 30 Mbit, anders hapert het afspelen.
 - Precies 3 overgangen per video: een kleine die aandacht trekt in de intro, een grote in het midden, een grote bij de outro. Elke video andere. Ideeen die werken:
-  - Intro: 4 schuine stroken met foto's knallen op de halve tellen in beeld en schieten weg naar de eerste clip.
-  - Midden: beeld barst en breekt als glas, precies waar de shirtkleur wisselt (scherven zonder tekst, binnen 0,2 s weg).
-  - Outro: camera vliegt achteruit naar een muur vol foto's en duikt in de laatste clip.
+  - Nooit platte schuif, strook of scherven als grote overgang: dat lijkt op PowerPoint. Altijd diepte, een bewegende camera en echte bewegingswaas (8 tot 10 deelbeelden, sluiter rond 0,5).
+  - Duur 0,6 tot 0,7 s, zodat je hem echt ziet. Rustig beginnen, versnellen, zacht landen op de slag.
+  - Intro: camera vliegt in 3D langs uitgeknipte spelers en door het eerste woord, zo de eerste clip in. Eerste beeld licht en leesbaar.
+  - Midden: speler valt uit elkaar in deeltjes en wordt opgebouwd in het volgende shirt, achtergrond wisselt mee.
+  - Outro: camera trekt terug van een gebogen 3D-wand met alle foto's, vliegt er schuin langs en duikt in de laatste clip.
 - Eerder gebruikt, ook goed:
   1. Speler blijft staan, de wereld achter hem breekt open naar de volgende clip en hij schiet langs de camera.
   2. Ongeveer 12 foto's in dezelfde houding, gezicht op dezelfde plek, een vlucht naar voren die precies in de clip met die houding landt.
