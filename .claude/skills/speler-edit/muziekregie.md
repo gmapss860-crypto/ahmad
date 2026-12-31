@@ -62,3 +62,19 @@ Stopt het liedje hard, dan stopt het beeld ook hard. Sterft het uit, dan het bee
 - Foto komt tot leven: kies een foto met dezelfde houding en hetzelfde soort shirt als de clip. Leg ogen en mond op dezelfde plek,
   laat eerst de achtergrond wisselen en daarna de speler. Ongeveer 15 beelden, klaar precies op de slag.
 - Kleine woorden nooit over de shirtsponsor: snij dichter bij of laat het woord weg.
+
+## Licht en kleur (vaste regel na feedback "te donker en wazig")
+- Meet elk beeld: gemiddeld licht 115 tot 130 van 255, bijna-zwart onder ongeveer 12 % (donkere nachtfoto's mogen meer). Nooit donkerder maken dan de bron.
+- Zwart op nul, midden omhoog met een zachte S, wit net onder het maximum. Speler een klein beetje extra licht met zachte rand; huidskleur blijft echt.
+- Kleuren rustig houden (gras en huid niet opdraaien). Zoeken naar helder en duidelijk, niet naar fel.
+- Geen witte laag over het beeld als flits: dat geeft mist. Laat het beeld zelf 3 tot 5 beelden feller worden en meteen terugkomen.
+- Lever de proef hoger dan 1080 (2160x1620), anders lijkt hij op de telefoon zacht.
+- Kies clips waar de speler groot in beeld is. Verre tv-beelden ogen altijd wazig: hooguit 4 tellen achter elkaar.
+
+## Effecten uit de best bekeken voorbeelden (soort effect overnemen, niet hun beeld)
+- Schuif: nieuw beeld schuift in 2 tot 3 beelden binnen met bewegingsonscherpte, daarna haarscherp. Niet op elke korte foto, anders wordt alles wazig.
+- Strook: een verticale strook van het volgende beeld gaat open en wordt het hele beeld, klaar op de slag.
+- Uitsnijding: de speler van de volgende clip springt al 6 beelden eerder naar voren over de oude clip.
+- Harde slag: zoom, korte schudding, klein beetje kleurverschuiving en even feller. Alleen op de zwaarste slagen.
+- Tempo: goals en lange beweging rustig, dan reeksen foto's van 0,10 tot 0,17 s.
+- Eerste beeld moet meteen helder zijn.
