@@ -101,3 +101,9 @@ Het fotoboek mag dus weer, maar alleen zo. Van een voorbeeldvideo een kleine mix
 **Twee grote overgangen (Bellingham, proef 7, nog niet beoordeeld).** Filmrol: het beeld wordt een plaatje op een filmstrip, drie strips schieten langs, de camera duikt op de klap
 in het eerste beeld van de goal. Fototafel: het beeld wordt een afdruk op een houten tafel, de camera schiet per 2 stappen naar de volgende foto en duikt in de slotfoto.
 Belangrijk: echte bewegingsonscherpte (18 tussenstanden per beeld), aankomst precies op de klap, zoef ervoor en bas erop.
+
+## Jaar-recap (oud en nieuw), niet onze voetbalstijl
+- Opbouw: jaarteller rolt op de tel (2020 tot 2026) met clips in de cijfers, camera vliegt door het cijfer de eerste clip in.
+- Daarna beeld links (70 %) en rechts een filmaftiteling die gelijk loopt met de clips. Elke tel een nieuwe clip, op volgorde van het jaar.
+- Einde: camera trekt terug uit de cijfers, teller rolt naar het nieuwe jaar, vuurwerk en HAPPY NEW YEAR.
+- Beeld van de officiele accounts zelf (studio, bond, club), zonder tekst in beeld.
