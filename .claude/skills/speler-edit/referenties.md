@@ -104,6 +104,7 @@ Belangrijk: echte bewegingsonscherpte (18 tussenstanden per beeld), aankomst pre
 
 ## Jaar-recap (oud en nieuw), niet onze voetbalstijl
 - Opbouw: jaarteller rolt op de tel (2020 tot 2026) met clips in de cijfers, camera vliegt door het cijfer de eerste clip in.
-- Daarna beeld links (70 %) en rechts een filmaftiteling die gelijk loopt met de clips. Elke tel een nieuwe clip, op volgorde van het jaar.
+- Daarna beeld links (70 %) en rechts een filmaftiteling die gelijk loopt met de clips. Elke tel een nieuwe clip, per onderwerp bij elkaar.
 - Einde: camera trekt terug uit de cijfers, teller rolt naar het nieuwe jaar, vuurwerk en HAPPY NEW YEAR.
 - Beeld van de officiele accounts zelf (studio, bond, club), zonder tekst in beeld.
+- Begin meteen met de grootste bangers (GTA, Avengers, WK), niet op datum. Alleen dingen die iedereen kent en leuk vindt; twijfel = weglaten.
