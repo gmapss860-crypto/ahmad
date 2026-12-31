@@ -76,7 +76,11 @@ Stopt het liedje hard, dan stopt het beeld ook hard. Sterft het uit, dan het bee
 - Tempo: gemiddeld minstens 4,5 wissels per seconde. Fotoreeksen op halve tellen (rond 0,08 s), de eerste foto van een reeks dubbel zo lang.
 - Geen haperingen: scenepacks hebben vaak dubbele beelden (25 beelden in een 60-bestand). Haal de dubbele weg en maak tussenbeelden op de juiste tijd. Meet het aantal echte beelden per seconde.
 - Bestand voor de telefoon rond 25 tot 30 Mbit, anders hapert het afspelen.
-- Precies 2 grote overgangen per video, elke keer iets moois en anders:
+- Precies 3 overgangen per video: een kleine die aandacht trekt in de intro, een grote in het midden, een grote bij de outro. Elke video andere. Ideeen die werken:
+  - Intro: 4 schuine stroken met foto's knallen op de halve tellen in beeld en schieten weg naar de eerste clip.
+  - Midden: beeld barst en breekt als glas, precies waar de shirtkleur wisselt (scherven zonder tekst, binnen 0,2 s weg).
+  - Outro: camera vliegt achteruit naar een muur vol foto's en duikt in de laatste clip.
+- Eerder gebruikt, ook goed:
   1. Speler blijft staan, de wereld achter hem breekt open naar de volgende clip en hij schiet langs de camera.
   2. Ongeveer 12 foto's in dezelfde houding, gezicht op dezelfde plek, een vlucht naar voren die precies in de clip met die houding landt.
 - Liedtekst: een stijl voor alle woorden. Groot, hoofdletters, creme, achter de speler, met een korte echo bij binnenkomst. Nooit klein onderaan. Woord zo hoog zetten dat het leesbaar blijft naast zijn hoofd.
