@@ -109,3 +109,5 @@ Belangrijk: echte bewegingsonscherpte (18 tussenstanden per beeld), aankomst pre
 - Beeld van de officiele accounts zelf (studio, bond, club), zonder tekst in beeld.
 - Begin meteen met de grootste bangers (GTA, Avengers, WK), niet op datum. Alleen dingen die iedereen kent en leuk vindt; twijfel = weglaten.
 - Veel verschillende onderwerpen, van elk 1 tot 3 clips (niet 9 van hetzelfde). Vraag ChatGPT om een lijst op hype en zoek per onderwerp de officiele clip.
+- Verdrietig of nostalgisch gevraagd: liedje slowed (0,9x) met reverb, warm filmlicht, langzame zoom, kleine aftitelregels met gevoel, laatste clip iemand die alleen wegloopt, GOODBYE onder het oude jaar.
+- Op de beat = op de drumklappen knippen, niet zomaar op elke tel. Meet eerst waar de harde klappen zitten (bijvoorbeeld lang, kort, lang) en leg de wissels daar.
