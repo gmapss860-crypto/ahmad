@@ -6,7 +6,7 @@ description: Vaste stijl en werkwijze voor alle voetbal-edits (TikTok) van elke 
 # Speler-edit: de vaste stijl
 
 De gebruiker hoeft dit niet opnieuw uit te leggen. Noemt hij alleen een speler en een liedje, dan is dat genoeg:
-lees ook sjabloon.md en referenties.md, begin meteen en gebruik alles hieronder. Vraag alleen iets als het echt niet zelf te kiezen is.
+lees ook muziekregie.md, sjabloon.md en referenties.md, begin meteen en gebruik alles hieronder. Vraag alleen iets als het echt niet zelf te kiezen is.
 Wat hij in een nieuw bericht zegt gaat altijd voor op dit bestand.
 
 ## Belangrijkste regel: het blijft ONZE stijl
@@ -20,6 +20,7 @@ schone natuurlijke kleuren, luxe en aesthetic, naam groot achter de speler, rust
 Twijfel je tussen iets nieuws en onze stijl, kies dan onze stijl. Nooit een heel ander soort edit maken, tenzij hij erom vraagt.
 
 **Soort edit:** gebruik [sjabloon.md](sjabloon.md) als basis voor tempo en opbouw. De intro, overgangen en effecten wisselen per edit.
+**Muziek en beeld:** maak voor elke edit eerst het tijdschema uit [muziekregie.md](muziekregie.md). Pas daarna monteren.
 **Welke stijl:** kies zelf met [referenties.md](referenties.md), op basis van het liedje en de speler. Vraag niet om een referentie.
 
 ## Altijd doen (elke video)

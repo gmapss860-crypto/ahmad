@@ -1,0 +1,57 @@
+# Muziekregie: elk belangrijk moment in het liedje krijgt beeld
+
+Door de gebruiker gevraagd voor ELKE edit. Doel: de kijker voelt het liedje door de beelden.
+Goede timing gaat voor effecten. Kwaliteit gaat voor drukte.
+
+## 1. Eerst het tijdschema, dan pas monteren
+Luister en meet het hele stuk (`scripts/slag.py`, woorden met whisper) en vul deze tabel in. Nooit tijden verzinnen of schatten.
+
+| Tijd | Wat gebeurt er in het liedje | Woord, slag of bas | Foto of clip | Hoe lang | Beweging | Overgang | Gevoel |
+|---|---|---|---|---|---|---|---|
+
+Markeer: tellen, zware bas, kick, snare, drop, stilte, wissel van instrument, nadruk in de stem, belangrijke woorden, wissel van energie.
+Elke rij heeft een reden. Kun je niet zeggen waarom een beeld daar staat, haal het weg.
+
+## 2. Wat hoort bij welk geluid
+| In het liedje | In beeld |
+|---|---|
+| Zware bas | harde wissel of grote klap |
+| Belangrijk woord | foto of clip die precies dat woord laat zien |
+| Drop | de grote onthulling: goal, titel of verandering |
+| Stilte | beeld houdt heel even in, dan verder op de klap |
+| Snelle drums | snelle fotowissels |
+| Emotionele stem | gezicht, blik, juichen |
+| Ander instrument | andere scene, stijl of tempo |
+| Opbouw | wissels gaan steeds sneller |
+
+Niet op elke tel een effect. Een schone harde wissel is vaak sterker.
+
+## 3. Tempo
+- Een rustig liedje is geen trage edit: juist vlotte foto's met soepele beweging.
+- Niet elke foto even lang. Snel en iets rustiger wisselen elkaar af, close-up en ver weg ook, foto en clip ook.
+- "Rustiger" betekent een langere clip op echte snelheid, geen slow motion.
+
+## 4. Fotoreeks
+Andere hoek, blik en moment per foto, nooit twee bijna dezelfde na elkaar. Kleine beweging, niet steeds in- en uitzoomen.
+De reeks bouwt op en de laatste foto is de mooiste. Het mag nooit een diavoorstelling lijken.
+
+## 5. Laatste foto komt tot leven (vast onderdeel, minstens 1 keer per edit)
+Na een snelle reeks gaat de laatste foto over in een echte clip van dezelfde speler. Geen gewone wissel.
+- Zoek foto en clip bij elkaar: zelfde houding, kijkrichting, shirt en liefst zelfde wedstrijd.
+- Leg hoofd en schouders op dezelfde plek en even groot. De camerabeweging van de foto loopt door in de clip.
+- Kleur en licht vloeien in elkaar, of de achtergrond verandert eerst en daarna gaat de speler bewegen.
+- Kort en schoon (14 tot 18 beelden), klaar op de slag.
+- Alleen echte foto's en echte clips. Nooit een foto met AI laten bewegen.
+
+## 6. Intro
+Wekt meteen nieuwsgierigheid, begint niet met een willekeurige foto of clip en duurt niet onnodig lang.
+Sfeer van de speler, dan een thema dat bij het liedje past, dan spanning, dan hij in beeld op een belangrijk moment in het liedje, dan door naar de fotoreeks.
+
+## 7. Outro
+Voelt af. Sterk laatste moment, camera die wegtrekt, silhouet, slotportret of naam, precies op het einde van het liedje.
+Stopt het liedje hard, dan stopt het beeld ook hard. Sterft het uit, dan het beeld ook.
+
+## 8. Controle erbij
+- Elke rij uit het tijdschema nalopen in het klare bestand: gebeurt het echt op die tijd?
+- Weinig flitsen, geen herhaling van dezelfde zoom, speler blijft de hoofdpersoon, een kleur door de hele edit.
+- Kijk hem een keer als kijker: waar wordt het saai of druk? Dat stuk aanpassen.
