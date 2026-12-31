@@ -55,3 +55,10 @@ Stopt het liedje hard, dan stopt het beeld ook hard. Sterft het uit, dan het bee
 - Elke rij uit het tijdschema nalopen in het klare bestand: gebeurt het echt op die tijd?
 - Weinig flitsen, geen herhaling van dezelfde zoom, speler blijft de hoofdpersoon, een kleur door de hele edit.
 - Kijk hem een keer als kijker: waar wordt het saai of druk? Dat stuk aanpassen.
+
+## Geleerd bij Bellingham (nieuwe versie)
+- Begin bij de bron: alleen scenepacks met echt veel beeldinformatie (4K, 20 Mbit of meer). Een wazige bron wordt nooit mooi.
+- Controleer bij elke goal wie er scoort (rugnummer of gezicht op ware grootte). In scenepacks zitten ook goals van ploeggenoten.
+- Foto komt tot leven: kies een foto met dezelfde houding en hetzelfde soort shirt als de clip. Leg ogen en mond op dezelfde plek,
+  laat eerst de achtergrond wisselen en daarna de speler. Ongeveer 15 beelden, klaar precies op de slag.
+- Kleine woorden nooit over de shirtsponsor: snij dichter bij of laat het woord weg.
