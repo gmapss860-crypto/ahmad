@@ -10,7 +10,9 @@ Het moet lijken alsof een leerling hem zelf heeft geknipt, niet op reclame of ee
 ## Stijl
 - Eigen filmpjes schermvullend, in het formaat waarin ze gefilmd zijn.
 - Witte tekst met dun zwart randje. Eén lettertype. Titel bovenin, ondertiteling en lijstjes onderin, nooit over een gezicht.
-- Voorblad: gewoon een beeld uit de eigen video met titel, opdracht en naam. Daarna meteen de persoon die begint te praten.
+- Intro: meteen bewegend beeld. Drie of vier korte actiestukjes uit de eigen video op de beat (samen ongeveer 5 seconden), met titel, klas en naam erover. Daarna begint hij te praten.
+- Outro: ook bewegend beeld en anders dan de intro. Liefst een echt moment, zoals lachen en de camera uitzetten, met "Bedankt voor het kijken".
+- Nooit een stilstaande foto als begin of einde.
 - Tussen onderdelen een korte fade. Binnen een onderdeel gewone knippen.
 - Weinig beelden: per onderdeel de uitleg en één keer op snelheid.
 - Eigen stem. Zachte, rechtenvrije muziek eronder.
