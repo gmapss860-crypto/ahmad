@@ -13,7 +13,9 @@ Het moet lijken alsof een leerling hem zelf heeft geknipt, niet op reclame of ee
 - Voorblad: gewoon een beeld uit de eigen video met titel, opdracht en naam. Daarna meteen de persoon die begint te praten.
 - Tussen onderdelen een korte fade. Binnen een onderdeel gewone knippen.
 - Weinig beelden: per onderdeel de uitleg en één keer op snelheid.
-- Eigen stem. Zachte, rechtenvrije muziek eronder, maker noemen aan het einde.
+- Eigen stem. Zachte, rechtenvrije muziek eronder.
+- Tekst in simpele woorden, zoals hij het zelf zou zeggen. Geen komma's, punten of dubbele punten in beeld.
+- Muziekmaker niet in beeld zetten, maar hem de regel geven voor bij het inleveren.
 
 **Niet doen:** panelen naast het beeld, gekleurde titelkaarten, uitgeknipte personen, snelle flitsintro, zoom op de klap,
 slow motion met grote woorden, AI-stem, AI-beelden. De gebruiker vond dat te AI-achtig.
